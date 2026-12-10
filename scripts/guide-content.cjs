@@ -96,11 +96,4 @@ module.exports=[
   faqs:[['Will the exported image match the selected theme?','Yes. The chart palette, branch labels, text size and layout are included in the generated diagram. The editor’s interface theme is a separate preference.'],['Does the PDF have to be A4?','No. The PDF page follows the diagram’s aspect ratio. Wide diagrams get wide pages and tall diagrams get tall pages, within the PDF format’s size limits.'],['Can I download without an account or watermark?','Guest users can export SVG, PNG and PDF without signing in. The generated chart does not add a promotional watermark.']],
   related:['c-to-flowchart','java-to-flowchart','code-to-algorithm-and-pseudocode']
  }
-,
-
- {
-  slug:'c-programming-theory-pyqs',tag:'C · PYQs',heading:'Revise 11 C programming theory questions.',
-  intro:'Review exam-ready answers on strings, unions, storage classes, memory, pointers, structures and recursion.',
-  customFile:true
- }
 ];

@@ -783,7 +783,9 @@ if(q.some(t=>t.t=='++'||t.t=='--')&&q.some(t=>protectedNames.has(t.t)))unsafe=tr
 if(n.k=='in')unsafe=true;
 }if(n.rf&&protectedNames.has(n.rf[0]))unsafe=true;});
 if(unsafe)return null;
-return 'Repeat for '+code(v+' = '+fmt(start))+' '+(step>0?'to ':'down to ')+expr(bound)+(ct[1].t.length==1?' (exclusive)':'')+(Math.abs(step)!=1?', in steps of '+Math.abs(step):'')+':';}
+const strict=ct[1].t=='<'||ct[1].t=='>';
+const end=strict?'('+fmt(bound)+(step>0?' - 1':' + 1')+')':expr(bound);
+return 'Repeat for '+code(v+' = '+fmt(start))+' '+(step>0?'to ':'down to ')+end+(Math.abs(step)!=1?', in steps of '+Math.abs(step):'')+':';}
 const hasBranchExit=l=>l.some(s=>/^(ret|brk|cnt)$/.test(s.k)||(s.k=='if'&&hasBranchExit(s.y)&&s.e&&hasBranchExit(s.e)));
 function branches(s,cx){const out=[];let n=s,firstBranch=true;
 while(n){const ops=sequence(n.y,cx),label=(firstBranch?'If ':'Otherwise, if ')+expr(n.ct);

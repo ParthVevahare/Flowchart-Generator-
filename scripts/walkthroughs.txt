@@ -1,0 +1,933 @@
+# Decisions and boundaries
+
+even-or-odd|How does a flowchart distinguish even and odd integers?|Test the remainder after division by two. Zero follows the even branch, including when the input itself is zero. A negative odd number still takes the other path.|odd|n = 0|even
+n = -7
+if n % 2 == 0:
+    print("even")
+else:
+    print("odd")
+
+number-sign|How do you separate negative, positive and zero values?|Check for a negative number first. Only the remaining values reach the positive test. If both comparisons fail, the number must be zero.|zero|n = -3|negative
+n = 0
+if n < 0:
+    print("negative")
+elif n > 0:
+    print("positive")
+else:
+    print("zero")
+
+absolute-value|Where do the branches rejoin when finding an absolute value?|Negate the input only on the negative path. Both paths lead to one output, so put the print statement outside the decision. Zero passes through unchanged.|8|n = 5|5
+n = -8
+if n < 0:
+    n = -n
+print(n)
+
+largest-of-three|How do you find the largest of three numbers without nested decisions?|Start with the first candidate and compare each remaining value to the current best. Keep the second test independent so the third number can beat a new leader.|9|a, b, c = 5, 5, 1|5
+a, b, c = 2, 6, 9
+best = a
+if b > best:
+    best = b
+if c > best:
+    best = c
+print(best)
+
+leap-year|How do you draw the Gregorian leap year rule?|Check multiples of 400 before the century exception. Other years divisible by 100 have 365 days, even though they also pass the ordinary four-year test.|366|year = 1900|365
+year = 2000
+if year % 400 == 0:
+    print(366)
+elif year % 100 == 0:
+    print(365)
+elif year % 4 == 0:
+    print(366)
+else:
+    print(365)
+
+triangle-inequality|Can three sorted side lengths form a triangle?|For positive lengths in ascending order, compare the sum of the two shorter sides with the longest. Equality puts all three vertices on a line, so the test must be strict.|flat or impossible|a, b, c = 3, 4, 5|triangle
+a, b, c = 2, 3, 5
+if a + b > c:
+    print("triangle")
+else:
+    print("flat or impossible")
+
+clamp|How do you constrain a number to a closed interval?|Send values below zero to the lower endpoint and values above ten to the upper endpoint. The remaining path skips both assignments and preserves the original number.|10|x = 6|6
+x = 14
+if x < 0:
+    x = 0
+elif x > 10:
+    x = 10
+print(x)
+
+interval-overlap|When do two half-open intervals overlap?|For intervals closed on the left and open on the right, each start must precede the other end. Assume both intervals are nonempty. Touching endpoints fail because the earlier interval excludes its right endpoint.|separate|a, b, c, d = 1, 5, 4, 8|overlap
+a, b, c, d = 1, 4, 4, 8
+if a < d and c < b:
+    print("overlap")
+else:
+    print("separate")
+
+safe-division|Where should a zero divisor check go in a flowchart?|Put the divisor test before the division. The zero path prints a message and bypasses the calculation entirely. A zero numerator is safe whenever the divisor is nonzero.|undefined|a, b = 0, 4|0.0
+a, b = 9, 0
+if b == 0:
+    print("undefined")
+else:
+    print(a / b)
+
+quadratic-roots|How many distinct real roots does a quadratic have?|For a nonzero leading coefficient, use the sign of the discriminant. A positive value gives two real roots, zero gives one repeated root and a negative value gives no real roots.|1|a, b, c = 1, 0, 1|0
+a, b, c = 1, -4, 4
+delta = b * b - 4 * a * c
+if delta > 0:
+    print(2)
+elif delta == 0:
+    print(1)
+else:
+    print(0)
+
+# Counting and accumulation
+
+sum-first-n|How do you sum integers from one through n?|Initialize a running total before the loop. Python excludes the stop value, so use n plus one to include n. An empty range leaves the total at zero.|15|n = 0|0
+n = 5
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)
+
+factorial|Why does a factorial flowchart start with one?|Use one as the starting product because multiplying by one preserves every factor. For a nonnegative input below two, skip the loop completely. This also gives the correct value of zero factorial.|120|n = 0|1
+n = 5
+product = 1
+while n > 1:
+    product *= n
+    n -= 1
+print(product)
+
+fibonacci|How do two variables generate a Fibonacci number?|Keep consecutive terms together. Each step moves the second term into the first position and computes their sum from the old pair. The first term holds the answer after n steps, counting from index zero.|8|n = 1|1
+n = 6
+a, b = 0, 1
+for i in range(n):
+    a, b = b, a + b
+print(a)
+
+countdown|How does a countdown loop terminate?|Test the counter before appending it, then subtract one on every pass. The exit path appends a single zero. Starting at zero goes straight to that final step.|[3, 2, 1, 0]|n = 0|[0]
+n = 3
+steps = []
+while n > 0:
+    steps.append(n)
+    n -= 1
+steps.append(0)
+print(steps)
+
+sum-squares|How do you accumulate squares in a loop?|Square each index inside the loop before adding it. Squaring the running total would repeatedly change earlier contributions. At four, the final addition is sixteen to the previous fourteen.|30|n = 2|5
+n = 4
+total = 0
+for i in range(1, n + 1):
+    total += i * i
+print(total)
+
+alternating-sum|How can a flowchart alternate addition and subtraction?|Multiply each term by a sign that starts at one. Negating that sign after the update makes the next term subtract. One extra term after a complete pair contributes positively.|3|n = 4|-2
+n = 5
+sign = 1
+total = 0
+for i in range(1, n + 1):
+    total += sign * i
+    sign = -sign
+print(total)
+
+multiplication-table|How do you generate one row of a multiplication table?|Keep the multiplicand fixed and advance only the multiplier. Append each product in order, then print the completed row once. A zero multiplicand still produces five entries.|[3, 6, 9, 12, 15]|n = 0|[0, 0, 0, 0, 0]
+n = 3
+row = []
+for i in range(1, 6):
+    row.append(n * i)
+print(row)
+
+repeat-addition|How do you multiply using repeated addition?|Treat the nonnegative second operand as a count of remaining additions. Each pass adds the same first operand and removes one unit of work. A negative first operand works without a separate branch.|-12|a, b = 5, 0|0
+a, b = -3, 4
+total = 0
+while b > 0:
+    total += a
+    b -= 1
+print(total)
+
+ceiling-batches|How many fixed-size batches cover a quantity?|Subtract one positive batch capacity per pass until the remaining demand reaches zero or less. Count the last partial batch as a full trip. Exact multiples exit without an extra trip.|3|items, size = 8, 4|2
+items, size = 9, 4
+trips = 0
+while items > 0:
+    items -= size
+    trips += 1
+print(trips)
+
+first-triangular|Which triangular number first reaches a target?|Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches. The output gives both the number of terms and the resulting sum.|4 10|target = 6|3 6
+target = 8
+k = 0
+total = 0
+while total < target:
+    k += 1
+    total += k
+print(k, total)
+
+# Digits and number bases
+
+digit-sum|How do you add the digits of a nonnegative integer?|Take the remainder modulo ten to isolate the last digit. Add it before removing that digit with integer division. An internal zero contributes nothing but still needs its own pass.|11|n = 0|0
+n = 407
+total = 0
+while n > 0:
+    total += n % 10
+    n //= 10
+print(total)
+
+digit-count|How many decimal digits does an integer contain?|Count the first digit up front and divide the magnitude by ten until only one digit remains. This treats zero as one digit and ignores a leading minus sign.|3|n = 0|1
+n = -105
+n = abs(n)
+digits = 1
+while n >= 10:
+    digits += 1
+    n //= 10
+print(digits)
+
+reverse-integer|How do you reverse a nonnegative integer?|Shift the reversed value one decimal place left before adding the next remainder. Trailing zeros in the input become leading zeros and disappear from the integer result.|21|n = 305|503
+n = 120
+rev = 0
+while n > 0:
+    rev = rev * 10 + n % 10
+    n //= 10
+print(rev)
+
+numeric-palindrome|How do you check whether a number reads the same backwards?|Save the original nonnegative number before the loop consumes its digits. Compare it with the reversed number only after the loop exits. A trailing zero breaks symmetry for a positive integer.|True|n = 10|False
+n = 1221
+original = n
+rev = 0
+while n > 0:
+    rev = rev * 10 + n % 10
+    n //= 10
+print(rev == original)
+
+armstrong-number|How do you test a three-digit Armstrong number?|Cube each decimal digit and compare the sum with the original three-digit value. The exponent is three because the input has three digits. Longer inputs require a different exponent.|True|n = 154|False
+n = 153
+remaining = n
+total = 0
+while remaining > 0:
+    total += (remaining % 10) ** 3
+    remaining //= 10
+print(total == n)
+
+largest-digit|How do you find the largest decimal digit?|Compare each extracted digit with a running maximum. Stop as soon as nine appears because no remaining decimal digit can improve that answer. Zero is a valid starting maximum for nonnegative inputs.|9|n = 206|6
+n = 391
+best = 0
+while n > 0:
+    digit = n % 10
+    if digit > best:
+        best = digit
+    if best == 9:
+        break
+    n //= 10
+print(best)
+
+decimal-to-binary|How do you convert a nonnegative integer to binary?|Divide by two repeatedly and prepend each remainder to the result. The least significant bit comes out first. Give zero a separate representation because it never enters the loop.|1101|n = 0|0
+n = 13
+bits = ""
+if n == 0:
+    bits = "0"
+while n > 0:
+    bits = str(n % 2) + bits
+    n //= 2
+print(bits)
+
+binary-to-decimal|How do you read a binary string from left to right?|Double the accumulated value before adding the next bit. This shifts all earlier bits one position left. Leading zeros leave the value unchanged. The input must contain only zeros and ones.|11|bits = "0010"|2
+bits = "1011"
+value = 0
+for bit in bits:
+    value = value * 2 + int(bit)
+print(value)
+
+digital-root|How do you sum digits until only one remains?|Use an outer loop to decide whether another round is needed and an inner loop to consume the digits. Reset the sum at the start of each round. A single digit skips both loops.|2|n = 8|8
+n = 785
+while n >= 10:
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    n = total
+print(n)
+
+binary-weight|How many ones appear in a binary representation?|Inspect the remainder modulo two before halving the nonnegative integer. Each odd intermediate value contributes exactly one set bit. A power of two contributes only at the final pass.|3|n = 8|1
+n = 13
+ones = 0
+while n > 0:
+    if n % 2 == 1:
+        ones += 1
+    n //= 2
+print(ones)
+
+# Factors and powers
+
+gcd|How does Euclid’s algorithm find the greatest common divisor?|Replace a pair of nonnegative integers with the second number and the remainder. The common divisors stay the same as the second number shrinks. When it reaches zero, read the first number.|6|a, b = 9, 0|9
+a, b = 48, 18
+while b != 0:
+    a, b = b, a % b
+print(a)
+
+lcm|How do you compute the least common multiple using a GCD?|Save the product before the remainder loop overwrites its inputs. Divide that product by the final greatest common divisor. Handle a zero operand first to avoid dividing by zero when both inputs are zero.|24|a, b = 0, 0|0
+a, b = 6, 8
+product = a * b
+if product == 0:
+    print(0)
+else:
+    while b != 0:
+        a, b = b, a % b
+    print(abs(product // a))
+
+prime-test|When can a prime test stop checking divisors?|Try divisors while their squares are at most the candidate. A composite number has a factor in this range. Include equality to catch perfect squares, and reject numbers below two before testing.|True|n = 25|False
+n = 17
+prime = n >= 2
+d = 2
+while d * d <= n:
+    if n % d == 0:
+        prime = False
+        break
+    d += 1
+print(prime)
+
+list-divisors|How do you list all positive divisors in order?|Try every integer from one through the positive input. Append a candidate only when the remainder is zero. Advancing the candidate on both paths keeps the list ordered and prevents a stalled loop.|[1, 2, 3, 4, 6, 12]|n = 1|[1]
+n = 12
+factors = []
+for d in range(1, n + 1):
+    if n % d == 0:
+        factors.append(d)
+print(factors)
+
+perfect-number|How do you check a perfect number?|Sum only the positive divisors smaller than the input. Excluding the number itself is essential because a perfect number equals the sum of its proper divisors. Compare once after all candidates have been checked.|True|n = 1|False
+n = 6
+total = 0
+for d in range(1, n):
+    if n % d == 0:
+        total += d
+print(total == n)
+
+prime-factors|How do repeated prime factors appear in a loop?|Keep dividing by the same candidate while it divides evenly. Advance only after a nonzero remainder. Smaller factors have already been removed, so a composite candidate cannot enter the result. Use positive integers.|[2, 2, 3]|n = 7|[7]
+n = 12
+d = 2
+parts = []
+while n > 1:
+    if n % d == 0:
+        parts.append(d)
+        n //= d
+    else:
+        d += 1
+print(parts)
+
+integer-square-root|How do you find the floor of a square root?|For a nonnegative integer, advance the root while the next square still fits. The exit test proves the current square fits and the next one is too large. Equality admits an exact root.|4|n = 25|5
+n = 23
+root = 0
+while (root + 1) ** 2 <= n:
+    root += 1
+print(root)
+
+power-of-two|How do you recognize an exact power of two?|Halve a positive even input until it becomes odd. Only a final value of one qualifies. The lower bound on the loop also prevents zero from being halved indefinitely.|False|n = 16|True
+n = 12
+while n > 1 and n % 2 == 0:
+    n //= 2
+print(n == 1)
+
+fast-power|How does exponentiation by squaring reduce the work?|When a nonnegative exponent is odd, move one factor into the result. Square the base and halve the exponent using integer division on every pass. The remaining exponent loses one binary digit per step.|243|base, exp = 7, 0|1
+base, exp = 3, 5
+result = 1
+while exp > 0:
+    if exp % 2 == 1:
+        result *= base
+    base *= base
+    exp //= 2
+print(result)
+
+reduce-fraction|How do you simplify a fraction without changing its value?|Find the common divisor of the absolute numerator and positive denominator using working copies. Divide both original values by that divisor to preserve the sign. A zero numerator reduces to zero over one.|-3 4|top, bottom = 0, 6|0 1
+top, bottom = -9, 12
+a, b = abs(top), bottom
+while b > 0:
+    a, b = b, a % b
+print(top // a, bottom // a)
+
+# Searching and scanning
+
+linear-search|How does linear search find the first match?|Start with an index of minus one to signal absence. Visit positions from left to right and break at the first match. A later duplicate never overwrites the earliest position.|1|values, key = [2, 5], 8|-1
+values, key = [2, 8, 8], 8
+found = -1
+for i in range(len(values)):
+    if values[i] == key:
+        found = i
+        break
+print(found)
+
+binary-search|How does binary search choose which half to discard?|Search an ascending list between two inclusive indices. Compare the middle element with the key and exclude the middle position from the next interval after a miss. Crossed bounds mean no match exists.|3|values, key = [1, 3, 5], 4|-1
+values, key = [1, 3, 5, 7, 9], 7
+lo, hi = 0, len(values) - 1
+found = -1
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if values[mid] == key:
+        found = mid
+        break
+    if values[mid] < key:
+        lo = mid + 1
+    else:
+        hi = mid - 1
+print(found)
+
+lower-bound|Where should a value be inserted before equal elements?|Keep the upper bound exclusive in an ascending list. Move right only for a strictly smaller middle value. Equality narrows the upper bound, preserving the first equal position as a possible answer.|1|values, key = [1, 3], 8|2
+values, key = [1, 3, 3, 7], 3
+lo, hi = 0, len(values)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if values[mid] < key:
+        lo = mid + 1
+    else:
+        hi = mid
+print(lo)
+
+last-occurrence|How do you find the last occurrence of a value?|Scan indices backwards from the final position. The first match on this reversed path is the rightmost one. A negative stop bound allows the loop to check index zero too.|2|values, key = [3, 1], 3|0
+values, key = [3, 1, 3, 2], 3
+found = -1
+for i in range(len(values) - 1, -1, -1):
+    if values[i] == key:
+        found = i
+        break
+print(found)
+
+minimum|Why initialize a minimum with the first element?|Take the first value of a nonempty list as a real candidate. Each smaller value replaces it. Starting at zero would give a false minimum for a list made entirely of positive numbers.|3|values = [-4]|-4
+values = [8, 3, 5]
+least = values[0]
+for x in values:
+    if x < least:
+        least = x
+print(least)
+
+min-max-range|How do you measure the spread of a list in one pass?|Keep the smallest and largest values seen so far in a nonempty list. Compare each item with both bounds and subtract the minimum from the maximum at the exit. Equal values give zero spread.|11|values = [6, 6]|0
+values = [4, -2, 9, 1]
+low = values[0]
+high = values[0]
+for x in values:
+    if x < low:
+        low = x
+    if x > high:
+        high = x
+print(high - low)
+
+count-matches|How do you count every occurrence of a target?|Increment a counter on equality and return to the loop on both paths. A match must leave the scan active because the next item may also match. The empty list needs no extra branch.|3|values, key = [], 4|0
+values, key = [4, 4, 1, 4], 4
+count = 0
+for x in values:
+    if x == key:
+        count += 1
+print(count)
+
+sorted-check|How can one comparison disprove sorted order?|Compare each value with its predecessor starting at index one. A strict decrease disproves nondecreasing order, so exit immediately. Equal neighbors pass, and a singleton needs no comparison.|False|values = [2, 2, 3]|True
+values = [1, 4, 3, 8]
+ordered = True
+for i in range(1, len(values)):
+    if values[i] < values[i - 1]:
+        ordered = False
+        break
+print(ordered)
+
+closest-value|How do you find the list value closest to a target?|Compare absolute distances from the target using a nonempty list. Replace the current choice only on strict improvement. In a tie, this rule keeps the earliest candidate even if the other is smaller.|7|values, key = [10, 4, 8], 5|4
+values, key = [7, 3, 12], 5
+best = values[0]
+for x in values:
+    if abs(x - key) < abs(best - key):
+        best = x
+print(best)
+
+first-duplicate|How do you stop when a value repeats?|Check membership before adding the current value to the seen list. The first successful test identifies the earliest second appearance. A message remains in the result if the entire scan finishes without a repeat.|2|values = [1, 2, 3]|none
+values = [1, 2, 2, 1]
+seen = []
+result = "none"
+for x in values:
+    if x in seen:
+        result = x
+        break
+    seen.append(x)
+print(result)
+
+# Rearranging lists
+
+bubble-sort|How does bubble sort shrink its unsorted region?|Compare adjacent values from the left and swap inverted pairs. Each complete pass puts the largest remaining value at the right boundary. Move that boundary left so the next pass skips the sorted suffix.|[1, 2, 3, 4]|a = [2, 2, 1]|[1, 2, 2]
+a = [4, 1, 3, 2]
+for end in range(len(a) - 1, 0, -1):
+    for i in range(end):
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+print(a)
+
+selection-sort|Where does selection sort perform its swap?|Scan the unsorted suffix for the position of its minimum. Swap only after the inner loop has finished. The prefix grows by one element even when the smallest candidate was already in place.|[1, 2, 3]|a = [1]|[1]
+a = [2, 3, 1]
+for i in range(len(a)):
+    least = i
+    for j in range(i + 1, len(a)):
+        if a[j] < a[least]:
+            least = j
+    a[i], a[least] = a[least], a[i]
+print(a)
+
+insertion-sort|How does insertion sort avoid losing the current item?|Save the item before shifting larger neighbors one place right. Test the left boundary before reading the previous slot. When shifting stops, fill the gap with the saved item.|[1, 2, 4, 5]|a = [3, 2, 1]|[1, 2, 3]
+a = [2, 5, 1, 4]
+for i in range(1, len(a)):
+    item = a[i]
+    j = i
+    while j > 0 and a[j - 1] > item:
+        a[j] = a[j - 1]
+        j -= 1
+    a[j] = item
+print(a)
+
+reverse-list|When should an in-place list reversal stop?|Swap the two outer values and move both indices inward. Stop when the indices meet or cross. An odd-length list has a middle element that never needs to move.|[5, 4, 3, 2, 1]|a = [4, 9]|[9, 4]
+a = [1, 2, 3, 4, 5]
+i, j = 0, len(a) - 1
+while i < j:
+    a[i], a[j] = a[j], a[i]
+    i += 1
+    j -= 1
+print(a)
+
+rotate-left|How do you rotate a list left by any number of positions?|Read each output position from an input index shifted by the rotation amount. Modulo wraps that index around the list. For empty input the loop skips the modulo operation entirely.|[3, 4, 1, 2]|a, k = [], 3|[]
+a, k = [1, 2, 3, 4], 6
+out = []
+for i in range(len(a)):
+    out.append(a[(i + k) % len(a)])
+print(out)
+
+remove-duplicates|How do you remove duplicates while preserving order?|Build a new list in encounter order. Append an item only if the output does not contain it yet. Membership scans may repeat, but the first appearance of each item stays in its original order.|[3, 1, 2]|a = [7, 7]|[7]
+a = [3, 1, 3, 2, 1]
+out = []
+for x in a:
+    if x not in out:
+        out.append(x)
+print(out)
+
+partition-sign|How can you group negative values before other numbers?|Use two lists and route each input to exactly one of them. Concatenate after the scan. Zero belongs to the second group, and the original order inside each group survives.|[-2, -1, 4, 0]|a = [0, 2]|[0, 2]
+a = [4, -2, 0, -1]
+negative = []
+rest = []
+for x in a:
+    if x < 0:
+        negative.append(x)
+    else:
+        rest.append(x)
+print(negative + rest)
+
+merge-sorted|How do two sorted lists merge into one sorted result?|Compare the first unused item on each side and advance only the side that supplied the smaller value. Once either side runs out, append both remaining slices. At least one slice is empty.|[1, 2, 3, 3, 5]|a, b = [], [2, 4]|[2, 4]
+a, b = [1, 3, 5], [2, 3]
+i, j = 0, 0
+out = []
+while i < len(a) and j < len(b):
+    if a[i] <= b[j]:
+        out.append(a[i])
+        i += 1
+    else:
+        out.append(b[j])
+        j += 1
+print(out + a[i:] + b[j:])
+
+move-zeros|How do you move zeros to the end in place?|Use a write index for the next nonzero value. It never overtakes the reading position, so unread data stays intact. Fill the remaining positions with zeros only after the scan finishes.|[4, 2, 0, 0]|a = [0, 0]|[0, 0]
+a = [0, 4, 0, 2]
+write = 0
+for x in a:
+    if x != 0:
+        a[write] = x
+        write += 1
+while write < len(a):
+    a[write] = 0
+    write += 1
+print(a)
+
+interleave|How do you alternate values from unequal lists?|Walk up to the longer length and test each list independently before reading its item. Both tests can succeed in the same pass. The remaining tail continues when one side ends.|[1, 8, 2, 9, 3]|a, b = [], [8]|[8]
+a, b = [1, 2, 3], [8, 9]
+out = []
+for i in range(max(len(a), len(b))):
+    if i < len(a):
+        out.append(a[i])
+    if i < len(b):
+        out.append(b[i])
+print(out)
+
+# Text and character processing
+
+vowel-count|How do you count vowels regardless of letter case?|Convert each letter to lowercase for a membership test against the five English vowel letters. Increment once per match. Spaces and punctuation follow the same skip path as consonants.|3|text = "rhythm"|0
+text = "OrAnge"
+count = 0
+for ch in text:
+    if ch.lower() in "aeiou":
+        count += 1
+print(count)
+
+word-count|How can a loop count words across repeated spaces?|Treat each run of non-whitespace characters as one word. Count transitions from outside to inside a word. Whitespace resets the flag, so several spaces in a row produce no extra words.|2|text = "   "|0
+text = "  red   blue "
+inside = False
+count = 0
+for ch in text:
+    if ch.isspace():
+        inside = False
+    elif not inside:
+        count += 1
+        inside = True
+print(count)
+
+text-palindrome|How can a palindrome check ignore punctuation and case?|Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy. This example uses simple lowercase matching for English text.|True|text = "Code!"|False
+text = "Madam!"
+clean = ""
+for ch in text:
+    if ch.isalnum():
+        clean += ch.lower()
+print(clean == clean[::-1])
+
+reverse-words|How do you reverse word order without reversing letters?|Split on whitespace, then visit word positions from right to left. Joining with a single space normalizes repeated spaces. Each word reaches the output with its own characters in order.|blue red|text = "one"|one
+text = "red   blue"
+words = text.split()
+out = []
+for i in range(len(words) - 1, -1, -1):
+    out.append(words[i])
+print(" ".join(out))
+
+first-unique|How do you find the first character that occurs once?|Scan the original string in order and check each character against the entire string. Stop on a count of one. Repeated counting is simple for short examples but can require a quadratic number of comparisons.|w|text = "aabb"|none
+text = "swiss"
+result = "none"
+for ch in text:
+    if text.count(ch) == 1:
+        result = ch
+        break
+print(result)
+
+substring-count|How do you count overlapping substring matches?|Move the starting position one character at a time, even after a match. Stop at the last position with enough characters left for the nonempty pattern. This lets two matches share characters.|3|text, part = "ab", "abc"|0
+text, part = "aaaa", "aa"
+count = 0
+for i in range(len(text) - len(part) + 1):
+    if text[i:i + len(part)] == part:
+        count += 1
+print(count)
+
+run-length|How do you encode repeated letters as runs?|Count consecutive equal letters in a nonempty string. When the letter changes, write the previous letter and count, then reset the counter. Flush the final run separately because no later change will trigger it.|a3b2c1|text = "z"|z1
+text = "aaabbc"
+out = ""
+count = 1
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
+        count += 1
+    else:
+        out += text[i - 1] + str(count)
+        count = 1
+out += text[-1] + str(count)
+print(out)
+
+balanced-parentheses|How do you detect an unmatched closing parenthesis?|Track the number of open pairs. An early negative balance means a closing parenthesis arrived without a partner, so stop immediately. Otherwise the final balance must be zero for the expression to be balanced.|False|text = "(a(b))"|True
+text = ")("
+depth = 0
+for ch in text:
+    if ch == "(":
+        depth += 1
+    elif ch == ")":
+        depth -= 1
+    if depth < 0:
+        break
+print(depth == 0)
+
+longest-word|How do you choose the longest word in a sentence?|Split the sentence into whitespace-delimited tokens. Replace the saved token only when a longer one appears. This keeps the first token on a tie and counts punctuation as part of its token.|green|text = "red sky"|red
+text = "a green leaf"
+best = ""
+for word in text.split():
+    if len(word) > len(best):
+        best = word
+print(best)
+
+common-prefix|Where does the common prefix of two strings end?|Compare aligned characters only while both positions exist. Stop at the first mismatch and slice up to that index. If the shorter string ends first, the entire shorter string is the prefix.|flow|a, b = "car", "carpet"|car
+a, b = "flowchart", "flower"
+i = 0
+while i < len(a) and i < len(b):
+    if a[i] != b[i]:
+        break
+    i += 1
+print(a[:i])
+
+# Running statistics
+
+mean|How do you calculate a mean for a possibly empty list?|Accumulate a sum, then check the number of observations before dividing. An empty list has no arithmetic mean. A list containing a single zero has a defined mean of zero.|4.0|a = []|undefined
+a = [2, 3, 7]
+total = 0
+for x in a:
+    total += x
+if len(a) == 0:
+    print("undefined")
+else:
+    print(total / len(a))
+
+median|Which middle values determine the median?|Sort a nonempty list and compute the middle index with integer division. An odd length selects a single item. An even length uses the average of that item and the one immediately before it.|4.5|a = [8, 2, 4]|4
+a = [8, 2, 3, 6]
+a = sorted(a)
+mid = len(a) // 2
+if len(a) % 2 == 1:
+    print(a[mid])
+else:
+    print((a[mid - 1] + a[mid]) / 2)
+
+mode|How do you choose a mode when frequencies tie?|Count the frequency of each candidate in a nonempty list. Replace the leader only when a larger frequency appears. This version resolves ties by encounter order and trades speed for a short loop.|4|a = [7, 3, 3, 7]|7
+a = [2, 4, 4, 1]
+best = a[0]
+frequency = 0
+for x in a:
+    count = a.count(x)
+    if count > frequency:
+        best = x
+        frequency = count
+print(best)
+
+weighted-mean|How do weights change an average?|Multiply each observation by its corresponding nonnegative weight. Accumulate the products and weights separately, then divide by total weight. The lists must align and at least one weight must be positive for a defined result.|8.0|a, w = [4, 8], [0, 0]|undefined
+a, w = [5, 9], [1, 3]
+total = 0
+weight = 0
+for i in range(len(a)):
+    total += a[i] * w[i]
+    weight += w[i]
+if weight > 0:
+    print(total / weight)
+else:
+    print("undefined")
+
+prefix-sums|Why start a prefix sum list with zero?|Store the sum before any items as entry zero. Each new entry adds the next item to the previous sum. The difference of two entries then gives the sum between those two boundaries.|[0, 3, 2, 6]|a = []|[0]
+a = [3, -1, 4]
+prefix = [0]
+for x in a:
+    prefix.append(prefix[-1] + x)
+print(prefix)
+
+moving-average|How does a sliding average reuse the previous sum?|Add the incoming value and remove the value that just left the positive-width window. Emit an average only after a complete window exists. A short list produces an empty result.|[2.0, 4.0, 6.0]|a, k = [5], 2|[]
+a, k = [1, 3, 5, 7], 2
+total = 0
+out = []
+for i in range(len(a)):
+    total += a[i]
+    if i >= k:
+        total -= a[i - k]
+    if i + 1 >= k:
+        out.append(total / k)
+print(out)
+
+longest-streak|How do you measure the longest streak of positive values?|Extend the current streak on positive readings and reset it on zero or a negative reading. Keep a separate record of the longest streak so a late reset cannot erase an earlier peak.|3|a = [0, -1]|0
+a = [1, 0, 2, 3, 4, -1]
+run = 0
+best = 0
+for x in a:
+    if x > 0:
+        run += 1
+        best = max(best, run)
+    else:
+        run = 0
+print(best)
+
+maximum-subarray|How does Kadane’s algorithm handle an all-negative list?|Start with the first element of a nonempty list. At each position, choose between extending the previous sum and starting again. Keeping the best nonempty sum separately preserves a negative answer when every item is negative.|6|a = [-4, -1, -3]|-1
+a = [-2, 4, -1, 3, -8]
+ending = a[0]
+best = ending
+for i in range(1, len(a)):
+    ending = max(a[i], ending + a[i])
+    best = max(best, ending)
+print(best)
+
+running-records|When does a reading set a new record?|Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high. A tied reading keeps the current record and does not create a second entry.|[3, 5, 7]|a = [8, 7, 6]|[8]
+a = [3, 5, 5, 2, 7]
+records = [a[0]]
+for x in a:
+    if x > records[-1]:
+        records.append(x)
+print(records)
+
+histogram|How do you build a frequency table with fixed bins?|Allocate one counter per category. Use each category number as the index of the counter to increment. This version accepts only categories zero through three. Missing categories retain their zero counts.|[1, 0, 2, 1]|a = []|[0, 0, 0, 0]
+a = [2, 0, 3, 2]
+bins = [0, 0, 0, 0]
+for x in a:
+    bins[x] += 1
+print(bins)
+
+# Matrices and nested loops
+
+matrix-sum|How do nested loops total a matrix?|Visit one row at a time and add each entry to a shared accumulator. Initialize it outside both loops so earlier rows survive. Even rows of unequal length work because each row supplies its own items.|10|a = [[], [2, 3]]|5
+a = [[1, 2], [3, 4]]
+total = 0
+for row in a:
+    for x in row:
+        total += x
+print(total)
+
+row-sums|Where should the accumulator reset for row sums?|Reset the sum inside the outer loop before reading a row. Append the sum after its inner loop completes. An empty row still contributes a zero, preserving the number of output entries.|[3, 7]|a = [[], [5]]|[0, 5]
+a = [[1, 2], [3, 4]]
+out = []
+for row in a:
+    total = 0
+    for x in row:
+        total += x
+    out.append(total)
+print(out)
+
+column-sums|How do you total columns without transposing a matrix?|Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index. The counters persist across the outer loop.|[4, 6]|a = [[2], [5], [1]]|[8]
+a = [[1, 2], [3, 4]]
+totals = [0] * len(a[0])
+for row in a:
+    for j in range(len(row)):
+        totals[j] += row[j]
+print(totals)
+
+transpose|How do you turn columns into rows?|Loop over column indices first, then visit every row at that column. Build a fresh output row on each outer pass. A nonempty rectangular matrix with two rows and three columns becomes three rows of two.|[[1, 4], [2, 5], [3, 6]]|a = [[7, 8]]|[[7], [8]]
+a = [[1, 2, 3], [4, 5, 6]]
+out = []
+for j in range(len(a[0])):
+    column = []
+    for row in a:
+        column.append(row[j])
+    out.append(column)
+print(out)
+
+matrix-trace|Why does the trace of a square matrix need only one loop?|Read entries whose row and column indices match. A single counter supplies both indices, visiting the main diagonal exactly once. All other entries can change without affecting the sum.|5|a = [[9]]|9
+a = [[1, 8], [7, 4]]
+total = 0
+for i in range(len(a)):
+    total += a[i][i]
+print(total)
+
+diagonal-sum|How do you sum both diagonals without counting the center twice?|Use the row index for the main diagonal and its reflected index for the other diagonal of a square matrix. Add the second entry only when those indices differ. Odd sizes share a center.|25|a = [[1, 2], [3, 4]]|10
+a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+total = 0
+for i in range(len(a)):
+    j = len(a) - 1 - i
+    total += a[i][i]
+    if i != j:
+        total += a[i][j]
+print(total)
+
+symmetric-matrix|How many entries must a symmetry check compare?|Compare each entry above the main diagonal with its reflected partner below it. Restrict the inner loop to columns greater than the row index. One mismatch is enough to exit both loops for a square matrix.|True|a = [[1, 3], [2, 1]]|False
+a = [[1, 2], [2, 4]]
+ok = True
+for i in range(len(a)):
+    for j in range(i + 1, len(a)):
+        if a[i][j] != a[j][i]:
+            ok = False
+            break
+    if not ok:
+        break
+print(ok)
+
+matrix-product|Why does matrix multiplication use three loops?|Choose an output row and column with the outer loops. The innermost loop pairs one row with one column and sums their products. Use nonempty rectangular matrices where the first width equals the second height.|[[17], [39]]|a, b = [[2]], [[3, 4]]|[[6, 8]]
+a, b = [[1, 2], [3, 4]], [[5], [6]]
+out = []
+for row in a:
+    result = []
+    for j in range(len(b[0])):
+        total = 0
+        for k in range(len(row)):
+            total += row[k] * b[k][j]
+        result.append(total)
+    out.append(result)
+print(out)
+
+flatten|How do you flatten a list of rows in reading order?|Keep one output list for the entire traversal. Append items individually inside the inner loop. The outer loop handles row transitions and skips empty rows without adding placeholders.|[1, 2, 3]|a = [[], []]|[]
+a = [[1, 2], [], [3]]
+out = []
+for row in a:
+    for x in row:
+        out.append(x)
+print(out)
+
+grid-search|How can a search leave two nested loops after one match?|Record the coordinates before leaving the inner loop. Test the saved row immediately afterward to decide whether to leave the outer loop too. The first match in row order wins, using zero-based coordinates.|0 1|a, key = [[1], [2]], 3|-1 -1
+a, key = [[1, 7], [7, 2]], 7
+r, c = -1, -1
+for i in range(len(a)):
+    for j in range(len(a[i])):
+        if a[i][j] == key:
+            r, c = i, j
+            break
+    if r != -1:
+        break
+print(r, c)
+
+# Loop exits and state changes
+
+sentinel-sum|How does a sentinel end a sequence of inputs?|Test for the reserved stop value before adding each item. A break leaves the loop immediately, excluding both the sentinel and anything after it. Use this convention only if minus one is reserved.|7|a = [-1, 8]|0
+a = [3, 4, -1, 8]
+total = 0
+for x in a:
+    if x == -1:
+        break
+    total += x
+print(total)
+
+continue-filter|Where does continue send a loop that skips invalid readings?|Send negative readings directly to the next iteration. Valid values reach the append step, including zero. In a for loop the iterator advances even when the rest of the body is skipped.|[0, 4]|a = [-2, -3]|[]
+a = [-1, 0, 4, -2]
+valid = []
+for x in a:
+    if x < 0:
+        continue
+    valid.append(x)
+print(valid)
+
+bounded-retry|How do you cap retries while allowing early success?|Count each attempt before testing its result. Break as soon as an attempt succeeds, otherwise continue up to the limit or the end of the available results. A success beyond the cap is ignored.|2 True|results = [False, False, False, True]|3 False
+results = [False, True, False]
+tries = 0
+done = False
+while tries < 3 and tries < len(results):
+    tries += 1
+    if results[tries - 1]:
+        done = True
+        break
+print(tries, done)
+
+repeat-until|How can Python represent a post-test loop?|Enter an unconditional loop and test the exit condition after the update. The body runs once even if the starting value already meets the target. The break provides the exit from the loop.|6|x = 6|8
+x = 0
+while True:
+    x += 2
+    if x >= 5:
+        break
+print(x)
+
+cycle-index|How do you wrap a position around a circular list?|Add each signed movement to the current zero-based position and reduce it modulo the positive list size. Moving left from zero wraps to the last position. Large moves can cross the boundary repeatedly.|1|moves = [-1]|4
+moves = [4, 3, -1]
+position = 0
+for move in moves:
+    position = (position + move) % 5
+print(position)
+
+toggle|How does a two-state switch respond to events?|Invert the stored Boolean only when a press arrives. Ignored events preserve the previous state. Starting from off, an even number of presses returns the switch to off.|False|events = ["press", "wait"]|True
+events = ["press", "wait", "press"]
+on = False
+for event in events:
+    if event == "press":
+        on = not on
+print(on)
+
+threshold-crossing|How do you count upward threshold crossings?|Compare each reading with its predecessor. Count only transitions from below the threshold to at least the threshold. Consecutive readings at the threshold describe one arrival, and the first reading has no predecessor.|2|a = [5, 6, 7]|0
+a = [3, 5, 5, 2, 6]
+count = 0
+for i in range(1, len(a)):
+    if a[i - 1] < 5 and a[i] >= 5:
+        count += 1
+print(count)
+
+stack-operations|How does a stack handle removal when empty?|Push ordinary values onto the end of a list. Treat the reserved word pop as a removal request and check the stack first. A successful removal takes the most recently added value.|[2]|events = ["pop", 7]|[7]
+events = [2, 4, "pop"]
+stack = []
+for event in events:
+    if event == "pop":
+        if len(stack) > 0:
+            stack.pop()
+    else:
+        stack.append(event)
+print(stack)
+
+queue-operations|How does a queue preserve arrival order?|Append arrivals at the end and remove the first item on a serve event when the queue has entries. The reserved word serve represents an action. Removing from the front shifts the remaining list items.|[4]|events = ["serve", 7]|[7]
+events = [2, 4, "serve"]
+queue = []
+for event in events:
+    if event == "serve":
+        if len(queue) > 0:
+            queue.pop(0)
+    else:
+        queue.append(event)
+print(queue)
+
+greedy-change|How does a greedy algorithm break a number into units?|Visit positive unit sizes in descending order. Integer division gives the number of whole units that fit and the remainder becomes the next input. Including one guarantees an exact result. Arbitrary unit systems may need fewer pieces with another strategy.|[2, 1, 1]|amount = 0|[0, 0, 0]
+amount = 26
+counts = []
+for unit in [10, 5, 1]:
+    counts.append(amount // unit)
+    amount %= unit
+print(counts)

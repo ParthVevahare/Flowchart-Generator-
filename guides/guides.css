@@ -7,3 +7,21 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.guide-card:hover{transform:none}}
 @media(forced-colors:active){:root{scrollbar-color:auto}.button{border:1px solid ButtonText}.guide-card{border:1px solid CanvasText}}
 @media print{.guide-header,.contents,.guide-footer,.button,.guide-cta,.related{display:none}main,.breadcrumbs{width:100%}body{background:#fff;color:#000}.article-layout{display:block}.article-hero{padding:20px 0}.article-body section{break-inside:avoid}details p{display:block}pre{white-space:pre-wrap}a{color:inherit}}
+
+/* Worked examples and their static traces */
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:24px 48px}
+.directory section{border-top:1px solid var(--bd);padding-top:24px}
+.directory ul{padding-left:20px}
+.directory li{margin:8px 0}
+.numbered{counter-reset:line}
+.numbered span::before{counter-increment:line;content:counter(line);display:inline-block;text-align:right;width:2ch;margin-right:2ch;color:var(--mu);user-select:none}
+.runs{width:100%;border-collapse:collapse;text-align:left;font-size:14px;background:var(--surface)}
+.runs td,.runs th{padding:12px;border:1px solid var(--bd);vertical-align:top;overflow-wrap:anywhere}
+.runs thead th{background:var(--soft)}
+.runs code,.states code{font:13px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.states{list-style:none;padding:0}
+.states li{display:grid;grid-template-columns:64px minmax(0,1fr);border-left:2px solid var(--bd);padding:6px 12px}
+.states span{color:var(--mu);font-size:12px}
+.article-hero h1,summary{overflow-wrap:anywhere}
+@media(max-width:540px){.runs td,.runs th{padding:6px;font-size:12px}.runs code{font-size:12px}.runs{table-layout:fixed}.runs th:first-child{width:38%}#compare th:first-child{width:16%}}
+@media print{.numbered span::before{color:#333}.states{break-inside:auto}}

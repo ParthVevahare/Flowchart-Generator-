@@ -64,7 +64,7 @@ test('sitemap and structured data identify only canonical public content',async(
     const xml=await (await p.request.get(origin+base+'sitemap.xml')).text();
     const parsed=await p.evaluate(text=>{const d=new DOMParser().parseFromString(text,'application/xml');return {errors:d.querySelectorAll('parsererror').length,namespace:d.documentElement.namespaceURI,urls:[...d.querySelectorAll('loc')].map(x=>x.textContent),dates:d.querySelectorAll('lastmod').length};},xml);
     assert.equal(parsed.errors,0);assert.equal(parsed.namespace,'http://www.sitemaps.org/schemas/sitemap/0.9');
-    assert.deepEqual(parsed.urls,[...pages,'guides/',...require('../scripts/guide-content.cjs').map(g=>'guides/'+g.slug+'.html')].map(x=>canonical+x));assert.equal(parsed.dates,0);
+    assert.deepEqual(parsed.urls,[...pages,'guides/',...require('../scripts/guide-content.cjs').map(g=>'guides/'+g.slug+'.html'),...require('../scripts/walkthroughs.cjs').examples.map(e=>e.file)].map(x=>canonical+x));assert.equal(parsed.dates,0);
   }finally{await p.close();}
 });
 

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How can a palindrome check ignore punctuation and case? | Python Flowchart</title>
+<meta name="description" content="Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy.">
+<link rel="canonical" href="https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html"><meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flowchart Generator"><meta property="og:title" content="How can a palindrome check ignore punctuation and case? | Python Flowchart"><meta property="og:description" content="Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy."><meta property="og:url" content="https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html">
+<meta property="og:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta property="og:image:alt" content="Flowchart Generator decision diamond logo">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="How can a palindrome check ignore punctuation and case? | Python Flowchart"><meta name="twitter:description" content="Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy."><meta name="twitter:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta name="twitter:image:alt" content="Flowchart Generator decision diamond logo">
+<link rel="icon" href="../assets/logo-light.svg" type="image/svg+xml"><link rel="stylesheet" href="guides.css?v=8e19c08a4ef3"><link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html#article",
+      "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html",
+      "headline": "How can a palindrome check ignore punctuation and case?",
+      "description": "Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy. This example uses simple lowercase matching for English text.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/#guides"
+      },
+      "mainEntityOfPage": "https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html",
+      "about": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/#application"
+      },
+      "articleSection": "Text and character processing",
+      "hasPart": {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "Python",
+        "name": "How can a palindrome check ignore punctuation and case?",
+        "text": "text = \"Madam!\"\nclean = \"\"\nfor ch in text:\n    if ch.isalnum():\n        clean += ch.lower()\nprint(clean == clean[::-1])",
+        "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html#source"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Generator",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How can a palindrome check ignore punctuation and case?",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body><a class="skip-link" href="#content">Skip to content</a>
+<header class="guide-header"><a class="guide-brand" href="../"><img src="../assets/logo-light.svg" width="32" height="32" alt="">Flowchart Generator</a><nav aria-label="Main navigation"><a href="./">Guides</a><a class="button small" href="../">Open generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></nav></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Generator</a> / <a href="./#examples">Examples</a> / <span aria-current="page">Text and character processing</span></nav>
+<main id="content"><article>
+<header class="article-hero"><p class="eyebrow">Python flowcharts · Text and character processing</p>
+<h1>How can a palindrome check ignore punctuation and case?</h1><p class="lede">Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy. This example uses simple lowercase matching for English text.</p>
+<a class="button" href="../?example=text-palindrome#generator">Open in generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<p class="hero-note">The generator draws the structure of the code. Both sample runs below were checked separately in Python.</p></header>
+<div class="article-layout"><aside class="contents"><nav aria-label="On this page"><strong>In this example</strong>
+<a href="#source">Python source</a><a href="#compare">Inputs and outputs</a><a href="#paths">Decisions and loops</a><a href="#trace">Step-by-step trace</a><a href="#more">Related examples</a></nav></aside>
+<div class="article-body">
+<section id="source"><h2>Python source</h2><pre data-language="python" class="numbered"><code><span>text = &quot;Madam!&quot;</span>
+<span>clean = &quot;&quot;</span>
+<span>for ch in text:</span>
+<span>    if ch.isalnum():</span>
+<span>        clean += ch.lower()</span>
+<span>print(clean == clean[::-1])</span></code></pre>
+<a class="text-link" href="../?example=text-palindrome#generator">Generate this flowchart <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<section id="compare"><h2>What does the program print?</h2>
+<p>Run A uses the code above. For run B, replace only the first line and keep the rest of the program unchanged.</p>
+<table class="runs"><thead><tr><th scope="col">Run</th><th scope="col">First line</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td><code>text = &quot;Madam!&quot;</code></td><td><code>True</code></td></tr>
+<tr><th scope="row">B</th><td><code>text = &quot;Code!&quot;</code></td><td><code>False</code></td></tr></tbody></table></section>
+<section id="paths"><h2>Which paths does each run take?</h2><p>Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.</p>
+<table class="runs"><thead><tr><th scope="col">Line and test</th><th scope="col">Run A</th><th scope="col">Run B</th></tr></thead><tbody>
+<tr><th scope="row"><code>3 · for ch in text:</code></th><td>6 iterations</td><td>5 iterations</td></tr>
+<tr><th scope="row"><code>4 · if ch.isalnum():</code></th><td>5 true, 1 false</td><td>4 true, 1 false</td></tr></tbody></table></section>
+<section id="trace"><h2>Step-by-step trace</h2><p>The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.</p>
+<details open><summary>Run A · True</summary><ol class="states"><li><span>Line 1</span><code>text = &#39;Madam!&#39;</code></li><li><span>Line 2</span><code>clean = &#39;&#39;</code></li><li><span>Line 5</span><code>clean = &#39;m&#39;</code></li><li><span>Line 5</span><code>clean = &#39;ma&#39;</code></li><li><span>Line 5</span><code>clean = &#39;mad&#39;</code></li><li><span>Line 5</span><code>clean = &#39;mada&#39;</code></li><li><span>Line 5</span><code>clean = &#39;madam&#39;</code></li></ol></details>
+<details><summary>Run B · False</summary><ol class="states"><li><span>Line 1</span><code>text = &#39;Code!&#39;</code></li><li><span>Line 2</span><code>clean = &#39;&#39;</code></li><li><span>Line 5</span><code>clean = &#39;c&#39;</code></li><li><span>Line 5</span><code>clean = &#39;co&#39;</code></li><li><span>Line 5</span><code>clean = &#39;cod&#39;</code></li><li><span>Line 5</span><code>clean = &#39;code&#39;</code></li></ol></details></section>
+<section id="more"><h2>Related examples</h2><ul><li><a href="word-count.html">How can a loop count words across repeated spaces?</a></li><li><a href="reverse-words.html">How do you reverse word order without reversing letters?</a></li>
+<li><a href="python-to-flowchart.html">Read the Python conversion guide</a></li><li><a href="./#examples">Browse all worked examples</a></li></ul></section>
+</div></div></article></main><footer class="guide-footer"><p>Flowchart Generator · by Parth V</p><nav aria-label="Site information"><a href="../">Generator</a><a href="./">All guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a><a href="../llms.txt">LLM index</a></nav></footer></body></html>

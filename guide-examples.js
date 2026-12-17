@@ -27,5 +27,405 @@ const GuideExamples={
   "export-flowcharts": {
     "language": "c",
     "source": "int main() {\n    int score = 72;\n    if (score >= 50) {\n        score += 5;\n    } else {\n        score = 50;\n    }\n    return score;\n}"
+  },
+  "even-or-odd": {
+    "language": "python",
+    "source": "n = -7\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")"
+  },
+  "number-sign": {
+    "language": "python",
+    "source": "n = 0\nif n \u003c 0:\n    print(\"negative\")\nelif n > 0:\n    print(\"positive\")\nelse:\n    print(\"zero\")"
+  },
+  "absolute-value": {
+    "language": "python",
+    "source": "n = -8\nif n \u003c 0:\n    n = -n\nprint(n)"
+  },
+  "largest-of-three": {
+    "language": "python",
+    "source": "a, b, c = 2, 6, 9\nbest = a\nif b > best:\n    best = b\nif c > best:\n    best = c\nprint(best)"
+  },
+  "leap-year": {
+    "language": "python",
+    "source": "year = 2000\nif year % 400 == 0:\n    print(366)\nelif year % 100 == 0:\n    print(365)\nelif year % 4 == 0:\n    print(366)\nelse:\n    print(365)"
+  },
+  "triangle-inequality": {
+    "language": "python",
+    "source": "a, b, c = 2, 3, 5\nif a + b > c:\n    print(\"triangle\")\nelse:\n    print(\"flat or impossible\")"
+  },
+  "clamp": {
+    "language": "python",
+    "source": "x = 14\nif x \u003c 0:\n    x = 0\nelif x > 10:\n    x = 10\nprint(x)"
+  },
+  "interval-overlap": {
+    "language": "python",
+    "source": "a, b, c, d = 1, 4, 4, 8\nif a \u003c d and c \u003c b:\n    print(\"overlap\")\nelse:\n    print(\"separate\")"
+  },
+  "safe-division": {
+    "language": "python",
+    "source": "a, b = 9, 0\nif b == 0:\n    print(\"undefined\")\nelse:\n    print(a / b)"
+  },
+  "quadratic-roots": {
+    "language": "python",
+    "source": "a, b, c = 1, -4, 4\ndelta = b * b - 4 * a * c\nif delta > 0:\n    print(2)\nelif delta == 0:\n    print(1)\nelse:\n    print(0)"
+  },
+  "sum-first-n": {
+    "language": "python",
+    "source": "n = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)"
+  },
+  "factorial": {
+    "language": "python",
+    "source": "n = 5\nproduct = 1\nwhile n > 1:\n    product *= n\n    n -= 1\nprint(product)"
+  },
+  "fibonacci": {
+    "language": "python",
+    "source": "n = 6\na, b = 0, 1\nfor i in range(n):\n    a, b = b, a + b\nprint(a)"
+  },
+  "countdown": {
+    "language": "python",
+    "source": "n = 3\nsteps = []\nwhile n > 0:\n    steps.append(n)\n    n -= 1\nsteps.append(0)\nprint(steps)"
+  },
+  "sum-squares": {
+    "language": "python",
+    "source": "n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total += i * i\nprint(total)"
+  },
+  "alternating-sum": {
+    "language": "python",
+    "source": "n = 5\nsign = 1\ntotal = 0\nfor i in range(1, n + 1):\n    total += sign * i\n    sign = -sign\nprint(total)"
+  },
+  "multiplication-table": {
+    "language": "python",
+    "source": "n = 3\nrow = []\nfor i in range(1, 6):\n    row.append(n * i)\nprint(row)"
+  },
+  "repeat-addition": {
+    "language": "python",
+    "source": "a, b = -3, 4\ntotal = 0\nwhile b > 0:\n    total += a\n    b -= 1\nprint(total)"
+  },
+  "ceiling-batches": {
+    "language": "python",
+    "source": "items, size = 9, 4\ntrips = 0\nwhile items > 0:\n    items -= size\n    trips += 1\nprint(trips)"
+  },
+  "first-triangular": {
+    "language": "python",
+    "source": "target = 8\nk = 0\ntotal = 0\nwhile total \u003c target:\n    k += 1\n    total += k\nprint(k, total)"
+  },
+  "digit-sum": {
+    "language": "python",
+    "source": "n = 407\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n //= 10\nprint(total)"
+  },
+  "digit-count": {
+    "language": "python",
+    "source": "n = -105\nn = abs(n)\ndigits = 1\nwhile n >= 10:\n    digits += 1\n    n //= 10\nprint(digits)"
+  },
+  "reverse-integer": {
+    "language": "python",
+    "source": "n = 120\nrev = 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint(rev)"
+  },
+  "numeric-palindrome": {
+    "language": "python",
+    "source": "n = 1221\noriginal = n\nrev = 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint(rev == original)"
+  },
+  "armstrong-number": {
+    "language": "python",
+    "source": "n = 153\nremaining = n\ntotal = 0\nwhile remaining > 0:\n    total += (remaining % 10) ** 3\n    remaining //= 10\nprint(total == n)"
+  },
+  "largest-digit": {
+    "language": "python",
+    "source": "n = 391\nbest = 0\nwhile n > 0:\n    digit = n % 10\n    if digit > best:\n        best = digit\n    if best == 9:\n        break\n    n //= 10\nprint(best)"
+  },
+  "decimal-to-binary": {
+    "language": "python",
+    "source": "n = 13\nbits = \"\"\nif n == 0:\n    bits = \"0\"\nwhile n > 0:\n    bits = str(n % 2) + bits\n    n //= 2\nprint(bits)"
+  },
+  "binary-to-decimal": {
+    "language": "python",
+    "source": "bits = \"1011\"\nvalue = 0\nfor bit in bits:\n    value = value * 2 + int(bit)\nprint(value)"
+  },
+  "digital-root": {
+    "language": "python",
+    "source": "n = 785\nwhile n >= 10:\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    n = total\nprint(n)"
+  },
+  "binary-weight": {
+    "language": "python",
+    "source": "n = 13\nones = 0\nwhile n > 0:\n    if n % 2 == 1:\n        ones += 1\n    n //= 2\nprint(ones)"
+  },
+  "gcd": {
+    "language": "python",
+    "source": "a, b = 48, 18\nwhile b != 0:\n    a, b = b, a % b\nprint(a)"
+  },
+  "lcm": {
+    "language": "python",
+    "source": "a, b = 6, 8\nproduct = a * b\nif product == 0:\n    print(0)\nelse:\n    while b != 0:\n        a, b = b, a % b\n    print(abs(product // a))"
+  },
+  "prime-test": {
+    "language": "python",
+    "source": "n = 17\nprime = n >= 2\nd = 2\nwhile d * d \u003c= n:\n    if n % d == 0:\n        prime = False\n        break\n    d += 1\nprint(prime)"
+  },
+  "list-divisors": {
+    "language": "python",
+    "source": "n = 12\nfactors = []\nfor d in range(1, n + 1):\n    if n % d == 0:\n        factors.append(d)\nprint(factors)"
+  },
+  "perfect-number": {
+    "language": "python",
+    "source": "n = 6\ntotal = 0\nfor d in range(1, n):\n    if n % d == 0:\n        total += d\nprint(total == n)"
+  },
+  "prime-factors": {
+    "language": "python",
+    "source": "n = 12\nd = 2\nparts = []\nwhile n > 1:\n    if n % d == 0:\n        parts.append(d)\n        n //= d\n    else:\n        d += 1\nprint(parts)"
+  },
+  "integer-square-root": {
+    "language": "python",
+    "source": "n = 23\nroot = 0\nwhile (root + 1) ** 2 \u003c= n:\n    root += 1\nprint(root)"
+  },
+  "power-of-two": {
+    "language": "python",
+    "source": "n = 12\nwhile n > 1 and n % 2 == 0:\n    n //= 2\nprint(n == 1)"
+  },
+  "fast-power": {
+    "language": "python",
+    "source": "base, exp = 3, 5\nresult = 1\nwhile exp > 0:\n    if exp % 2 == 1:\n        result *= base\n    base *= base\n    exp //= 2\nprint(result)"
+  },
+  "reduce-fraction": {
+    "language": "python",
+    "source": "top, bottom = -9, 12\na, b = abs(top), bottom\nwhile b > 0:\n    a, b = b, a % b\nprint(top // a, bottom // a)"
+  },
+  "linear-search": {
+    "language": "python",
+    "source": "values, key = [2, 8, 8], 8\nfound = -1\nfor i in range(len(values)):\n    if values[i] == key:\n        found = i\n        break\nprint(found)"
+  },
+  "binary-search": {
+    "language": "python",
+    "source": "values, key = [1, 3, 5, 7, 9], 7\nlo, hi = 0, len(values) - 1\nfound = -1\nwhile lo \u003c= hi:\n    mid = (lo + hi) // 2\n    if values[mid] == key:\n        found = mid\n        break\n    if values[mid] \u003c key:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(found)"
+  },
+  "lower-bound": {
+    "language": "python",
+    "source": "values, key = [1, 3, 3, 7], 3\nlo, hi = 0, len(values)\nwhile lo \u003c hi:\n    mid = (lo + hi) // 2\n    if values[mid] \u003c key:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)"
+  },
+  "last-occurrence": {
+    "language": "python",
+    "source": "values, key = [3, 1, 3, 2], 3\nfound = -1\nfor i in range(len(values) - 1, -1, -1):\n    if values[i] == key:\n        found = i\n        break\nprint(found)"
+  },
+  "minimum": {
+    "language": "python",
+    "source": "values = [8, 3, 5]\nleast = values[0]\nfor x in values:\n    if x \u003c least:\n        least = x\nprint(least)"
+  },
+  "min-max-range": {
+    "language": "python",
+    "source": "values = [4, -2, 9, 1]\nlow = values[0]\nhigh = values[0]\nfor x in values:\n    if x \u003c low:\n        low = x\n    if x > high:\n        high = x\nprint(high - low)"
+  },
+  "count-matches": {
+    "language": "python",
+    "source": "values, key = [4, 4, 1, 4], 4\ncount = 0\nfor x in values:\n    if x == key:\n        count += 1\nprint(count)"
+  },
+  "sorted-check": {
+    "language": "python",
+    "source": "values = [1, 4, 3, 8]\nordered = True\nfor i in range(1, len(values)):\n    if values[i] \u003c values[i - 1]:\n        ordered = False\n        break\nprint(ordered)"
+  },
+  "closest-value": {
+    "language": "python",
+    "source": "values, key = [7, 3, 12], 5\nbest = values[0]\nfor x in values:\n    if abs(x - key) \u003c abs(best - key):\n        best = x\nprint(best)"
+  },
+  "first-duplicate": {
+    "language": "python",
+    "source": "values = [1, 2, 2, 1]\nseen = []\nresult = \"none\"\nfor x in values:\n    if x in seen:\n        result = x\n        break\n    seen.append(x)\nprint(result)"
+  },
+  "bubble-sort": {
+    "language": "python",
+    "source": "a = [4, 1, 3, 2]\nfor end in range(len(a) - 1, 0, -1):\n    for i in range(end):\n        if a[i] > a[i + 1]:\n            a[i], a[i + 1] = a[i + 1], a[i]\nprint(a)"
+  },
+  "selection-sort": {
+    "language": "python",
+    "source": "a = [2, 3, 1]\nfor i in range(len(a)):\n    least = i\n    for j in range(i + 1, len(a)):\n        if a[j] \u003c a[least]:\n            least = j\n    a[i], a[least] = a[least], a[i]\nprint(a)"
+  },
+  "insertion-sort": {
+    "language": "python",
+    "source": "a = [2, 5, 1, 4]\nfor i in range(1, len(a)):\n    item = a[i]\n    j = i\n    while j > 0 and a[j - 1] > item:\n        a[j] = a[j - 1]\n        j -= 1\n    a[j] = item\nprint(a)"
+  },
+  "reverse-list": {
+    "language": "python",
+    "source": "a = [1, 2, 3, 4, 5]\ni, j = 0, len(a) - 1\nwhile i \u003c j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)"
+  },
+  "rotate-left": {
+    "language": "python",
+    "source": "a, k = [1, 2, 3, 4], 6\nout = []\nfor i in range(len(a)):\n    out.append(a[(i + k) % len(a)])\nprint(out)"
+  },
+  "remove-duplicates": {
+    "language": "python",
+    "source": "a = [3, 1, 3, 2, 1]\nout = []\nfor x in a:\n    if x not in out:\n        out.append(x)\nprint(out)"
+  },
+  "partition-sign": {
+    "language": "python",
+    "source": "a = [4, -2, 0, -1]\nnegative = []\nrest = []\nfor x in a:\n    if x \u003c 0:\n        negative.append(x)\n    else:\n        rest.append(x)\nprint(negative + rest)"
+  },
+  "merge-sorted": {
+    "language": "python",
+    "source": "a, b = [1, 3, 5], [2, 3]\ni, j = 0, 0\nout = []\nwhile i \u003c len(a) and j \u003c len(b):\n    if a[i] \u003c= b[j]:\n        out.append(a[i])\n        i += 1\n    else:\n        out.append(b[j])\n        j += 1\nprint(out + a[i:] + b[j:])"
+  },
+  "move-zeros": {
+    "language": "python",
+    "source": "a = [0, 4, 0, 2]\nwrite = 0\nfor x in a:\n    if x != 0:\n        a[write] = x\n        write += 1\nwhile write \u003c len(a):\n    a[write] = 0\n    write += 1\nprint(a)"
+  },
+  "interleave": {
+    "language": "python",
+    "source": "a, b = [1, 2, 3], [8, 9]\nout = []\nfor i in range(max(len(a), len(b))):\n    if i \u003c len(a):\n        out.append(a[i])\n    if i \u003c len(b):\n        out.append(b[i])\nprint(out)"
+  },
+  "vowel-count": {
+    "language": "python",
+    "source": "text = \"OrAnge\"\ncount = 0\nfor ch in text:\n    if ch.lower() in \"aeiou\":\n        count += 1\nprint(count)"
+  },
+  "word-count": {
+    "language": "python",
+    "source": "text = \"  red   blue \"\ninside = False\ncount = 0\nfor ch in text:\n    if ch.isspace():\n        inside = False\n    elif not inside:\n        count += 1\n        inside = True\nprint(count)"
+  },
+  "text-palindrome": {
+    "language": "python",
+    "source": "text = \"Madam!\"\nclean = \"\"\nfor ch in text:\n    if ch.isalnum():\n        clean += ch.lower()\nprint(clean == clean[::-1])"
+  },
+  "reverse-words": {
+    "language": "python",
+    "source": "text = \"red   blue\"\nwords = text.split()\nout = []\nfor i in range(len(words) - 1, -1, -1):\n    out.append(words[i])\nprint(\" \".join(out))"
+  },
+  "first-unique": {
+    "language": "python",
+    "source": "text = \"swiss\"\nresult = \"none\"\nfor ch in text:\n    if text.count(ch) == 1:\n        result = ch\n        break\nprint(result)"
+  },
+  "substring-count": {
+    "language": "python",
+    "source": "text, part = \"aaaa\", \"aa\"\ncount = 0\nfor i in range(len(text) - len(part) + 1):\n    if text[i:i + len(part)] == part:\n        count += 1\nprint(count)"
+  },
+  "run-length": {
+    "language": "python",
+    "source": "text = \"aaabbc\"\nout = \"\"\ncount = 1\nfor i in range(1, len(text)):\n    if text[i] == text[i - 1]:\n        count += 1\n    else:\n        out += text[i - 1] + str(count)\n        count = 1\nout += text[-1] + str(count)\nprint(out)"
+  },
+  "balanced-parentheses": {
+    "language": "python",
+    "source": "text = \")(\"\ndepth = 0\nfor ch in text:\n    if ch == \"(\":\n        depth += 1\n    elif ch == \")\":\n        depth -= 1\n    if depth \u003c 0:\n        break\nprint(depth == 0)"
+  },
+  "longest-word": {
+    "language": "python",
+    "source": "text = \"a green leaf\"\nbest = \"\"\nfor word in text.split():\n    if len(word) > len(best):\n        best = word\nprint(best)"
+  },
+  "common-prefix": {
+    "language": "python",
+    "source": "a, b = \"flowchart\", \"flower\"\ni = 0\nwhile i \u003c len(a) and i \u003c len(b):\n    if a[i] != b[i]:\n        break\n    i += 1\nprint(a[:i])"
+  },
+  "mean": {
+    "language": "python",
+    "source": "a = [2, 3, 7]\ntotal = 0\nfor x in a:\n    total += x\nif len(a) == 0:\n    print(\"undefined\")\nelse:\n    print(total / len(a))"
+  },
+  "median": {
+    "language": "python",
+    "source": "a = [8, 2, 3, 6]\na = sorted(a)\nmid = len(a) // 2\nif len(a) % 2 == 1:\n    print(a[mid])\nelse:\n    print((a[mid - 1] + a[mid]) / 2)"
+  },
+  "mode": {
+    "language": "python",
+    "source": "a = [2, 4, 4, 1]\nbest = a[0]\nfrequency = 0\nfor x in a:\n    count = a.count(x)\n    if count > frequency:\n        best = x\n        frequency = count\nprint(best)"
+  },
+  "weighted-mean": {
+    "language": "python",
+    "source": "a, w = [5, 9], [1, 3]\ntotal = 0\nweight = 0\nfor i in range(len(a)):\n    total += a[i] * w[i]\n    weight += w[i]\nif weight > 0:\n    print(total / weight)\nelse:\n    print(\"undefined\")"
+  },
+  "prefix-sums": {
+    "language": "python",
+    "source": "a = [3, -1, 4]\nprefix = [0]\nfor x in a:\n    prefix.append(prefix[-1] + x)\nprint(prefix)"
+  },
+  "moving-average": {
+    "language": "python",
+    "source": "a, k = [1, 3, 5, 7], 2\ntotal = 0\nout = []\nfor i in range(len(a)):\n    total += a[i]\n    if i >= k:\n        total -= a[i - k]\n    if i + 1 >= k:\n        out.append(total / k)\nprint(out)"
+  },
+  "longest-streak": {
+    "language": "python",
+    "source": "a = [1, 0, 2, 3, 4, -1]\nrun = 0\nbest = 0\nfor x in a:\n    if x > 0:\n        run += 1\n        best = max(best, run)\n    else:\n        run = 0\nprint(best)"
+  },
+  "maximum-subarray": {
+    "language": "python",
+    "source": "a = [-2, 4, -1, 3, -8]\nending = a[0]\nbest = ending\nfor i in range(1, len(a)):\n    ending = max(a[i], ending + a[i])\n    best = max(best, ending)\nprint(best)"
+  },
+  "running-records": {
+    "language": "python",
+    "source": "a = [3, 5, 5, 2, 7]\nrecords = [a[0]]\nfor x in a:\n    if x > records[-1]:\n        records.append(x)\nprint(records)"
+  },
+  "histogram": {
+    "language": "python",
+    "source": "a = [2, 0, 3, 2]\nbins = [0, 0, 0, 0]\nfor x in a:\n    bins[x] += 1\nprint(bins)"
+  },
+  "matrix-sum": {
+    "language": "python",
+    "source": "a = [[1, 2], [3, 4]]\ntotal = 0\nfor row in a:\n    for x in row:\n        total += x\nprint(total)"
+  },
+  "row-sums": {
+    "language": "python",
+    "source": "a = [[1, 2], [3, 4]]\nout = []\nfor row in a:\n    total = 0\n    for x in row:\n        total += x\n    out.append(total)\nprint(out)"
+  },
+  "column-sums": {
+    "language": "python",
+    "source": "a = [[1, 2], [3, 4]]\ntotals = [0] * len(a[0])\nfor row in a:\n    for j in range(len(row)):\n        totals[j] += row[j]\nprint(totals)"
+  },
+  "transpose": {
+    "language": "python",
+    "source": "a = [[1, 2, 3], [4, 5, 6]]\nout = []\nfor j in range(len(a[0])):\n    column = []\n    for row in a:\n        column.append(row[j])\n    out.append(column)\nprint(out)"
+  },
+  "matrix-trace": {
+    "language": "python",
+    "source": "a = [[1, 8], [7, 4]]\ntotal = 0\nfor i in range(len(a)):\n    total += a[i][i]\nprint(total)"
+  },
+  "diagonal-sum": {
+    "language": "python",
+    "source": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ntotal = 0\nfor i in range(len(a)):\n    j = len(a) - 1 - i\n    total += a[i][i]\n    if i != j:\n        total += a[i][j]\nprint(total)"
+  },
+  "symmetric-matrix": {
+    "language": "python",
+    "source": "a = [[1, 2], [2, 4]]\nok = True\nfor i in range(len(a)):\n    for j in range(i + 1, len(a)):\n        if a[i][j] != a[j][i]:\n            ok = False\n            break\n    if not ok:\n        break\nprint(ok)"
+  },
+  "matrix-product": {
+    "language": "python",
+    "source": "a, b = [[1, 2], [3, 4]], [[5], [6]]\nout = []\nfor row in a:\n    result = []\n    for j in range(len(b[0])):\n        total = 0\n        for k in range(len(row)):\n            total += row[k] * b[k][j]\n        result.append(total)\n    out.append(result)\nprint(out)"
+  },
+  "flatten": {
+    "language": "python",
+    "source": "a = [[1, 2], [], [3]]\nout = []\nfor row in a:\n    for x in row:\n        out.append(x)\nprint(out)"
+  },
+  "grid-search": {
+    "language": "python",
+    "source": "a, key = [[1, 7], [7, 2]], 7\nr, c = -1, -1\nfor i in range(len(a)):\n    for j in range(len(a[i])):\n        if a[i][j] == key:\n            r, c = i, j\n            break\n    if r != -1:\n        break\nprint(r, c)"
+  },
+  "sentinel-sum": {
+    "language": "python",
+    "source": "a = [3, 4, -1, 8]\ntotal = 0\nfor x in a:\n    if x == -1:\n        break\n    total += x\nprint(total)"
+  },
+  "continue-filter": {
+    "language": "python",
+    "source": "a = [-1, 0, 4, -2]\nvalid = []\nfor x in a:\n    if x \u003c 0:\n        continue\n    valid.append(x)\nprint(valid)"
+  },
+  "bounded-retry": {
+    "language": "python",
+    "source": "results = [False, True, False]\ntries = 0\ndone = False\nwhile tries \u003c 3 and tries \u003c len(results):\n    tries += 1\n    if results[tries - 1]:\n        done = True\n        break\nprint(tries, done)"
+  },
+  "repeat-until": {
+    "language": "python",
+    "source": "x = 0\nwhile True:\n    x += 2\n    if x >= 5:\n        break\nprint(x)"
+  },
+  "cycle-index": {
+    "language": "python",
+    "source": "moves = [4, 3, -1]\nposition = 0\nfor move in moves:\n    position = (position + move) % 5\nprint(position)"
+  },
+  "toggle": {
+    "language": "python",
+    "source": "events = [\"press\", \"wait\", \"press\"]\non = False\nfor event in events:\n    if event == \"press\":\n        on = not on\nprint(on)"
+  },
+  "threshold-crossing": {
+    "language": "python",
+    "source": "a = [3, 5, 5, 2, 6]\ncount = 0\nfor i in range(1, len(a)):\n    if a[i - 1] \u003c 5 and a[i] >= 5:\n        count += 1\nprint(count)"
+  },
+  "stack-operations": {
+    "language": "python",
+    "source": "events = [2, 4, \"pop\"]\nstack = []\nfor event in events:\n    if event == \"pop\":\n        if len(stack) > 0:\n            stack.pop()\n    else:\n        stack.append(event)\nprint(stack)"
+  },
+  "queue-operations": {
+    "language": "python",
+    "source": "events = [2, 4, \"serve\"]\nqueue = []\nfor event in events:\n    if event == \"serve\":\n        if len(queue) > 0:\n            queue.pop(0)\n    else:\n        queue.append(event)\nprint(queue)"
+  },
+  "greedy-change": {
+    "language": "python",
+    "source": "amount = 26\ncounts = []\nfor unit in [10, 5, 1]:\n    counts.append(amount // unit)\n    amount %= unit\nprint(counts)"
   }
 };

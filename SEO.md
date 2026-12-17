@@ -39,8 +39,8 @@ These checks do not prove Google's next fetch or indexing result.
 
 ## Public content and keyword coverage
 
-The sitemap contains 11 canonical URLs: the homepage, privacy and terms pages,
-the guide index, and seven distinct articles:
+The sitemap contains 111 canonical URLs including the homepage, privacy and terms
+pages, the guide index, 100 Python walkthroughs and seven introductory articles.
 
 | Guide | Relevant search intent |
 | --- | --- |
@@ -54,7 +54,7 @@ the guide index, and seven distinct articles:
 
 Each article has original educational content, a supported source example,
 FAQs, related links, and a link that loads its example in the generator.
-Examples are checked against the real parser. They are not executed. Copy
+The seven introductory examples are checked against the real parser. Copy
 describes the structured language subset honestly and distinguishes diagrams
 from runtime traces, UML, arbitrary pseudocode conversion and AI inference.
 
@@ -72,17 +72,25 @@ parameters and fragments are excluded from canonical URLs and the sitemap.
 
 ## Static generation and validation
 
-The editorial source is scripts/guide-content.cjs. Run:
+The introductory guides live in `scripts/guide-content.cjs`. Each block in
+`scripts/walkthroughs.txt` contains a question, answer, expected outputs, a
+replacement first line and a Python program. Only include trusted, reviewed
+examples. The build executes these fixtures twice in Python and fails on any
+output mismatch. The browser never runs user programs.
+
+Use Node 24 and Python 3.11 or later on PATH. Install dependencies with
+`npm ci` and Chromium with `npx playwright install --only-shell chromium`.
 
 ```sh
 npm run build:guides
+npm run version:assets
 npm run check:guides
 npm run check:sitemap
 npm test
 npm run test:ui
 ```
 
-Generation writes the seven guide articles, index, local example fixtures and
+Generation writes the seven guides, 100 walkthroughs, index, editor fixtures and
 sitemap. Generated files are committed because this site deploys static files
 from main. Check mode detects stale generated output. Sitemap checks reject
 malformed structure, duplicate URLs, doubled path slashes, off-site URLs,
@@ -97,12 +105,21 @@ npm run check:sitemap:live
 ```
 
 This fetches the exact canonical sitemap without accepting a redirect, requires
-HTTP 200 and an XML content type, compares all 11 entries, and fetches each
+HTTP 200 and an XML content type, compares all 111 entries, and fetches each
 listed page to confirm HTTP 200 and canonical agreement. The Published sitemap
 health GitHub workflow runs after successful github-pages deployments and can
 also be triggered manually. It is a deployment check, not a crawler submission.
-Before these changes deploy, the live sitemap may still contain the old three
-entries; the live check correctly fails if the deployment is stale.
+The check fails if the deployment is stale.
+
+## Text editions
+
+The project root serves [llms.txt](llms.txt) as a topic index and
+[llms-full.txt](llms-full.txt) as a complete reading copy including the
+introductory guides. [LLMs.text](LLMs.text) separates the 100 worked examples
+with form feeds. The actual printed length depends on the viewer.
+All editions use project URLs. The host root belongs to a separate site.
+Use canonical article links for citations. Neither submitting a sitemap nor
+serving text editions guarantees inclusion in search or AI answers.
 
 ## GitHub Pages and robots.txt
 

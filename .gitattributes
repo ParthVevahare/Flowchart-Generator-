@@ -2,3 +2,7 @@
 /guides/*.html text eol=lf
 /guide-examples.js text eol=lf
 /sitemap.xml text eol=lf
+
+/llms.txt text eol=lf
+/llms-full.txt text eol=lf
+/LLMs.text text eol=lf

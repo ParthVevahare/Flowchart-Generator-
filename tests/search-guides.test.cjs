@@ -72,3 +72,53 @@ test('guide example links load the selected source and explicit language into th
    assert.deepEqual(errors,[]);
  }finally{await context.close();}
 });
+
+test('all walkthroughs show matching answers, source, branch tables and outputs without JS',async()=>{
+ const context=await browser.newContext({javaScriptEnabled:false});
+ const {examples}=require('../scripts/walkthroughs.cjs');
+ try{
+   const p=await context.newPage();
+   await p.goto(origin+base+'guides/');
+   assert.equal(await p.locator('#examples li a').count(),examples.length);
+   for(const e of examples){
+     assert.equal((await p.goto(origin+base+e.file)).status(),200);
+     const data=await p.evaluate(()=>{
+       const read=selector=>document.querySelector(selector).textContent;
+       const article=JSON.parse(read('script[type="application/ld+json"]'))['@graph'][0];
+       return {article,heading:read('h1'),answer:read('.lede'),code:read('pre code'),
+         canonical:document.querySelector('link[rel=canonical]').href,
+         outputs:[...document.querySelectorAll('#compare tbody td:last-child')].map(x=>x.textContent),
+         editor:document.querySelector('.article-hero .button').getAttribute('href'),
+         decisions:document.querySelectorAll('#paths tbody tr').length};
+     });
+     assert.equal(data.canonical,canonical+e.file);
+     assert.equal(data.article.url,data.canonical);
+     assert.equal(data.heading,e.question);
+     assert.equal(data.answer,e.answer);
+     assert.equal(data.code,e.source);
+     assert.equal(data.article.hasPart.text,e.source);
+     assert.deepEqual(data.outputs,[e.output,e.other]);
+     assert.ok(data.decisions>0,e.slug);
+     assert.equal(data.editor,'../?example='+e.slug+'#generator');
+     for(const width of [1280,320]){
+       await p.setViewportSize({width,height:800});
+       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),e.slug+' at '+width);
+     }
+   }
+ }finally{await context.close();}
+});
+
+test('worked examples load with the correct source in the editor',async()=>{
+ const context=await browser.newContext();
+ await context.route('https://**/*',r=>r.fulfill({body:r.request().url().includes('abacus')?'{"value":1588}':''}));
+ try{
+   const p=await context.newPage();
+   for(const e of require('../scripts/walkthroughs.cjs').examples){
+     await p.goto(origin+base+'?example='+e.slug+'#generator');
+     assert.equal(await p.locator('#ta').inputValue(),e.source,e.slug);
+     assert.equal(await p.locator('#lang').inputValue(),'python');
+     await p.waitForFunction(()=>document.getElementById('chart-state').textContent==='Program mapped',null,{timeout:10000})
+       .catch(err=>{throw Error(e.slug+': '+err.message)});
+   }
+ }finally{await context.close();}
+});

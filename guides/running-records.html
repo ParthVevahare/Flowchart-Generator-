@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a reading set a new record? | Python Flowchart</title>
+<meta name="description" content="Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high.">
+<link rel="canonical" href="https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html"><meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flowchart Generator"><meta property="og:title" content="When does a reading set a new record? | Python Flowchart"><meta property="og:description" content="Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high."><meta property="og:url" content="https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html">
+<meta property="og:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta property="og:image:alt" content="Flowchart Generator decision diamond logo">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="When does a reading set a new record? | Python Flowchart"><meta name="twitter:description" content="Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high."><meta name="twitter:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta name="twitter:image:alt" content="Flowchart Generator decision diamond logo">
+<link rel="icon" href="../assets/logo-light.svg" type="image/svg+xml"><link rel="stylesheet" href="guides.css?v=8e19c08a4ef3"><link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html#article",
+      "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html",
+      "headline": "When does a reading set a new record?",
+      "description": "Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high. A tied reading keeps the current record and does not create a second entry.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/#guides"
+      },
+      "mainEntityOfPage": "https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html",
+      "about": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/#application"
+      },
+      "articleSection": "Running statistics",
+      "hasPart": {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "Python",
+        "name": "When does a reading set a new record?",
+        "text": "a = [3, 5, 5, 2, 7]\nrecords = [a[0]]\nfor x in a:\n    if x > records[-1]:\n        records.append(x)\nprint(records)",
+        "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html#source"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Generator",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When does a reading set a new record?",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body><a class="skip-link" href="#content">Skip to content</a>
+<header class="guide-header"><a class="guide-brand" href="../"><img src="../assets/logo-light.svg" width="32" height="32" alt="">Flowchart Generator</a><nav aria-label="Main navigation"><a href="./">Guides</a><a class="button small" href="../">Open generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></nav></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Generator</a> / <a href="./#examples">Examples</a> / <span aria-current="page">Running statistics</span></nav>
+<main id="content"><article>
+<header class="article-hero"><p class="eyebrow">Python flowcharts · Running statistics</p>
+<h1>When does a reading set a new record?</h1><p class="lede">Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high. A tied reading keeps the current record and does not create a second entry.</p>
+<a class="button" href="../?example=running-records#generator">Open in generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<p class="hero-note">The generator draws the structure of the code. Both sample runs below were checked separately in Python.</p></header>
+<div class="article-layout"><aside class="contents"><nav aria-label="On this page"><strong>In this example</strong>
+<a href="#source">Python source</a><a href="#compare">Inputs and outputs</a><a href="#paths">Decisions and loops</a><a href="#trace">Step-by-step trace</a><a href="#more">Related examples</a></nav></aside>
+<div class="article-body">
+<section id="source"><h2>Python source</h2><pre data-language="python" class="numbered"><code><span>a = [3, 5, 5, 2, 7]</span>
+<span>records = [a[0]]</span>
+<span>for x in a:</span>
+<span>    if x &gt; records[-1]:</span>
+<span>        records.append(x)</span>
+<span>print(records)</span></code></pre>
+<a class="text-link" href="../?example=running-records#generator">Generate this flowchart <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<section id="compare"><h2>What does the program print?</h2>
+<p>Run A uses the code above. For run B, replace only the first line and keep the rest of the program unchanged.</p>
+<table class="runs"><thead><tr><th scope="col">Run</th><th scope="col">First line</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td><code>a = [3, 5, 5, 2, 7]</code></td><td><code>[3, 5, 7]</code></td></tr>
+<tr><th scope="row">B</th><td><code>a = [8, 7, 6]</code></td><td><code>[8]</code></td></tr></tbody></table></section>
+<section id="paths"><h2>Which paths does each run take?</h2><p>Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.</p>
+<table class="runs"><thead><tr><th scope="col">Line and test</th><th scope="col">Run A</th><th scope="col">Run B</th></tr></thead><tbody>
+<tr><th scope="row"><code>3 · for x in a:</code></th><td>5 iterations</td><td>3 iterations</td></tr>
+<tr><th scope="row"><code>4 · if x &gt; records[-1]:</code></th><td>2 true, 3 false</td><td>0 true, 3 false</td></tr></tbody></table></section>
+<section id="trace"><h2>Step-by-step trace</h2><p>The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.</p>
+<details open><summary>Run A · [3, 5, 7]</summary><ol class="states"><li><span>Line 1</span><code>a = [3, 5, 5, 2, 7]</code></li><li><span>Line 2</span><code>records = [3]</code></li><li><span>Line 5</span><code>records = [3, 5]</code></li><li><span>Line 5</span><code>records = [3, 5, 7]</code></li></ol></details>
+<details><summary>Run B · [8]</summary><ol class="states"><li><span>Line 1</span><code>a = [8, 7, 6]</code></li><li><span>Line 2</span><code>records = [8]</code></li></ol></details></section>
+<section id="more"><h2>Related examples</h2><ul><li><a href="maximum-subarray.html">How does Kadane’s algorithm handle an all-negative list?</a></li><li><a href="histogram.html">How do you build a frequency table with fixed bins?</a></li>
+<li><a href="python-to-flowchart.html">Read the Python conversion guide</a></li><li><a href="./#examples">Browse all worked examples</a></li></ul></section>
+</div></div></article></main><footer class="guide-footer"><p>Flowchart Generator · by Parth V</p><nav aria-label="Site information"><a href="../">Generator</a><a href="./">All guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a><a href="../llms.txt">LLM index</a></nav></footer></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which triangular number first reaches a target? | Python Flowchart</title>
+<meta name="description" content="Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches.">
+<link rel="canonical" href="https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html"><meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flowchart Generator"><meta property="og:title" content="Which triangular number first reaches a target? | Python Flowchart"><meta property="og:description" content="Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches."><meta property="og:url" content="https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html">
+<meta property="og:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta property="og:image:alt" content="Flowchart Generator decision diamond logo">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Which triangular number first reaches a target? | Python Flowchart"><meta name="twitter:description" content="Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches."><meta name="twitter:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta name="twitter:image:alt" content="Flowchart Generator decision diamond logo">
+<link rel="icon" href="../assets/logo-light.svg" type="image/svg+xml"><link rel="stylesheet" href="guides.css?v=8e19c08a4ef3"><link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html#article",
+      "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html",
+      "headline": "Which triangular number first reaches a target?",
+      "description": "Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches. The output gives both the number of terms and the resulting sum.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/#guides"
+      },
+      "mainEntityOfPage": "https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html",
+      "about": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/#application"
+      },
+      "articleSection": "Counting and accumulation",
+      "hasPart": {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "Python",
+        "name": "Which triangular number first reaches a target?",
+        "text": "target = 8\nk = 0\ntotal = 0\nwhile total \u003c target:\n    k += 1\n    total += k\nprint(k, total)",
+        "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html#source"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Generator",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Which triangular number first reaches a target?",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body><a class="skip-link" href="#content">Skip to content</a>
+<header class="guide-header"><a class="guide-brand" href="../"><img src="../assets/logo-light.svg" width="32" height="32" alt="">Flowchart Generator</a><nav aria-label="Main navigation"><a href="./">Guides</a><a class="button small" href="../">Open generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></nav></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Generator</a> / <a href="./#examples">Examples</a> / <span aria-current="page">Counting and accumulation</span></nav>
+<main id="content"><article>
+<header class="article-hero"><p class="eyebrow">Python flowcharts · Counting and accumulation</p>
+<h1>Which triangular number first reaches a target?</h1><p class="lede">Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches. The output gives both the number of terms and the resulting sum.</p>
+<a class="button" href="../?example=first-triangular#generator">Open in generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<p class="hero-note">The generator draws the structure of the code. Both sample runs below were checked separately in Python.</p></header>
+<div class="article-layout"><aside class="contents"><nav aria-label="On this page"><strong>In this example</strong>
+<a href="#source">Python source</a><a href="#compare">Inputs and outputs</a><a href="#paths">Decisions and loops</a><a href="#trace">Step-by-step trace</a><a href="#more">Related examples</a></nav></aside>
+<div class="article-body">
+<section id="source"><h2>Python source</h2><pre data-language="python" class="numbered"><code><span>target = 8</span>
+<span>k = 0</span>
+<span>total = 0</span>
+<span>while total &lt; target:</span>
+<span>    k += 1</span>
+<span>    total += k</span>
+<span>print(k, total)</span></code></pre>
+<a class="text-link" href="../?example=first-triangular#generator">Generate this flowchart <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<section id="compare"><h2>What does the program print?</h2>
+<p>Run A uses the code above. For run B, replace only the first line and keep the rest of the program unchanged.</p>
+<table class="runs"><thead><tr><th scope="col">Run</th><th scope="col">First line</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td><code>target = 8</code></td><td><code>4 10</code></td></tr>
+<tr><th scope="row">B</th><td><code>target = 6</code></td><td><code>3 6</code></td></tr></tbody></table></section>
+<section id="paths"><h2>Which paths does each run take?</h2><p>Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.</p>
+<table class="runs"><thead><tr><th scope="col">Line and test</th><th scope="col">Run A</th><th scope="col">Run B</th></tr></thead><tbody>
+<tr><th scope="row"><code>4 · while total &lt; target:</code></th><td>4 true, 1 false</td><td>3 true, 1 false</td></tr></tbody></table></section>
+<section id="trace"><h2>Step-by-step trace</h2><p>The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.</p>
+<details open><summary>Run A · 4 10</summary><ol class="states"><li><span>Line 1</span><code>target = 8</code></li><li><span>Line 2</span><code>k = 0</code></li><li><span>Line 3</span><code>total = 0</code></li><li><span>Line 5</span><code>k = 1</code></li><li><span>Line 6</span><code>total = 1</code></li><li><span>Line 5</span><code>k = 2</code></li><li><span>Line 6</span><code>total = 3</code></li><li><span>Line 5</span><code>k = 3</code></li><li><span>Line 6</span><code>total = 6</code></li><li><span>Line 5</span><code>k = 4</code></li><li><span>Line 6</span><code>total = 10</code></li></ol></details>
+<details><summary>Run B · 3 6</summary><ol class="states"><li><span>Line 1</span><code>target = 6</code></li><li><span>Line 2</span><code>k = 0</code></li><li><span>Line 3</span><code>total = 0</code></li><li><span>Line 5</span><code>k = 1</code></li><li><span>Line 6</span><code>total = 1</code></li><li><span>Line 5</span><code>k = 2</code></li><li><span>Line 6</span><code>total = 3</code></li><li><span>Line 5</span><code>k = 3</code></li><li><span>Line 6</span><code>total = 6</code></li></ol></details></section>
+<section id="more"><h2>Related examples</h2><ul><li><a href="ceiling-batches.html">How many fixed-size batches cover a quantity?</a></li><li><a href="sum-first-n.html">How do you sum integers from one through n?</a></li>
+<li><a href="python-to-flowchart.html">Read the Python conversion guide</a></li><li><a href="./#examples">Browse all worked examples</a></li></ul></section>
+</div></div></article></main><footer class="guide-footer"><p>Flowchart Generator · by Parth V</p><nav aria-label="Site information"><a href="../">Generator</a><a href="./">All guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a><a href="../llms.txt">LLM index</a></nav></footer></body></html>

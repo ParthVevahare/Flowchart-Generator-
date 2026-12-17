@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do you total columns without transposing a matrix? | Python Flowchart</title>
+<meta name="description" content="Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index.">
+<link rel="canonical" href="https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html"><meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flowchart Generator"><meta property="og:title" content="How do you total columns without transposing a matrix? | Python Flowchart"><meta property="og:description" content="Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index."><meta property="og:url" content="https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html">
+<meta property="og:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta property="og:image:alt" content="Flowchart Generator decision diamond logo">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="How do you total columns without transposing a matrix? | Python Flowchart"><meta name="twitter:description" content="Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index."><meta name="twitter:image" content="https://parthvevahare.github.io/Flowchart-Generator-/assets/logo-light.png"><meta name="twitter:image:alt" content="Flowchart Generator decision diamond logo">
+<link rel="icon" href="../assets/logo-light.svg" type="image/svg+xml"><link rel="stylesheet" href="guides.css?v=8e19c08a4ef3"><link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html#article",
+      "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html",
+      "headline": "How do you total columns without transposing a matrix?",
+      "description": "Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index. The counters persist across the outer loop.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/guides/#guides"
+      },
+      "mainEntityOfPage": "https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html",
+      "about": {
+        "@id": "https://parthvevahare.github.io/Flowchart-Generator-/#application"
+      },
+      "articleSection": "Matrices and nested loops",
+      "hasPart": {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "Python",
+        "name": "How do you total columns without transposing a matrix?",
+        "text": "a = [[1, 2], [3, 4]]\ntotals = [0] * len(a[0])\nfor row in a:\n    for j in range(len(row)):\n        totals[j] += row[j]\nprint(totals)",
+        "url": "https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html#source"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Generator",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How do you total columns without transposing a matrix?",
+          "item": "https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body><a class="skip-link" href="#content">Skip to content</a>
+<header class="guide-header"><a class="guide-brand" href="../"><img src="../assets/logo-light.svg" width="32" height="32" alt="">Flowchart Generator</a><nav aria-label="Main navigation"><a href="./">Guides</a><a class="button small" href="../">Open generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></nav></header>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Generator</a> / <a href="./#examples">Examples</a> / <span aria-current="page">Matrices and nested loops</span></nav>
+<main id="content"><article>
+<header class="article-hero"><p class="eyebrow">Python flowcharts · Matrices and nested loops</p>
+<h1>How do you total columns without transposing a matrix?</h1><p class="lede">Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index. The counters persist across the outer loop.</p>
+<a class="button" href="../?example=column-sums#generator">Open in generator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<p class="hero-note">The generator draws the structure of the code. Both sample runs below were checked separately in Python.</p></header>
+<div class="article-layout"><aside class="contents"><nav aria-label="On this page"><strong>In this example</strong>
+<a href="#source">Python source</a><a href="#compare">Inputs and outputs</a><a href="#paths">Decisions and loops</a><a href="#trace">Step-by-step trace</a><a href="#more">Related examples</a></nav></aside>
+<div class="article-body">
+<section id="source"><h2>Python source</h2><pre data-language="python" class="numbered"><code><span>a = [[1, 2], [3, 4]]</span>
+<span>totals = [0] * len(a[0])</span>
+<span>for row in a:</span>
+<span>    for j in range(len(row)):</span>
+<span>        totals[j] += row[j]</span>
+<span>print(totals)</span></code></pre>
+<a class="text-link" href="../?example=column-sums#generator">Generate this flowchart <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<section id="compare"><h2>What does the program print?</h2>
+<p>Run A uses the code above. For run B, replace only the first line and keep the rest of the program unchanged.</p>
+<table class="runs"><thead><tr><th scope="col">Run</th><th scope="col">First line</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td><code>a = [[1, 2], [3, 4]]</code></td><td><code>[4, 6]</code></td></tr>
+<tr><th scope="row">B</th><td><code>a = [[2], [5], [1]]</code></td><td><code>[8]</code></td></tr></tbody></table></section>
+<section id="paths"><h2>Which paths does each run take?</h2><p>Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.</p>
+<table class="runs"><thead><tr><th scope="col">Line and test</th><th scope="col">Run A</th><th scope="col">Run B</th></tr></thead><tbody>
+<tr><th scope="row"><code>3 · for row in a:</code></th><td>2 iterations</td><td>3 iterations</td></tr>
+<tr><th scope="row"><code>4 · for j in range(len(row)):</code></th><td>4 iterations</td><td>3 iterations</td></tr></tbody></table></section>
+<section id="trace"><h2>Step-by-step trace</h2><p>The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.</p>
+<details open><summary>Run A · [4, 6]</summary><ol class="states"><li><span>Line 1</span><code>a = [[1, 2], [3, 4]]</code></li><li><span>Line 2</span><code>totals = [0, 0]</code></li><li><span>Line 5</span><code>j = 0, totals = [1, 0]</code></li><li><span>Line 5</span><code>j = 1, totals = [1, 2]</code></li><li><span>Line 5</span><code>j = 0, totals = [4, 2]</code></li><li><span>Line 5</span><code>j = 1, totals = [4, 6]</code></li></ol></details>
+<details><summary>Run B · [8]</summary><ol class="states"><li><span>Line 1</span><code>a = [[2], [5], [1]]</code></li><li><span>Line 2</span><code>totals = [0]</code></li><li><span>Line 5</span><code>j = 0, totals = [2]</code></li><li><span>Line 5</span><code>j = 0, totals = [7]</code></li><li><span>Line 5</span><code>j = 0, totals = [8]</code></li></ol></details></section>
+<section id="more"><h2>Related examples</h2><ul><li><a href="row-sums.html">Where should the accumulator reset for row sums?</a></li><li><a href="transpose.html">How do you turn columns into rows?</a></li>
+<li><a href="python-to-flowchart.html">Read the Python conversion guide</a></li><li><a href="./#examples">Browse all worked examples</a></li></ul></section>
+</div></div></article></main><footer class="guide-footer"><p>Flowchart Generator · by Parth V</p><nav aria-label="Site information"><a href="../">Generator</a><a href="./">All guides</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sitemap.xml">Sitemap</a><a href="../llms.txt">LLM index</a></nav></footer></body></html>

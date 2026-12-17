@@ -1,0 +1,5452 @@
+# How does a flowchart distinguish even and odd integers?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 1 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/even-or-odd.html
+
+Test the remainder after division by two. Zero follows the even branch, including when the input itself is zero. A negative odd number still takes the other path.
+
+## Python source
+
+```python
+n = -7
+if n % 2 == 0:
+    print("even")
+else:
+    print("odd")
+```
+
+## Checked outputs
+
+A. n = -7 → odd
+B. Replace line 1 with n = 0 → even
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if n % 2 == 0:    A: 0 true, 1 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = -7
+
+Run B
+Line 1    n = 0
+
+## Related examples
+
+- [How many distinct real roots does a quadratic have?](https://parthvevahare.github.io/Flowchart-Generator-/guides/quadratic-roots.html)
+- [How do you separate negative, positive and zero values?](https://parthvevahare.github.io/Flowchart-Generator-/guides/number-sign.html)
+
+# How do you separate negative, positive and zero values?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 2 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/number-sign.html
+
+Check for a negative number first. Only the remaining values reach the positive test. If both comparisons fail, the number must be zero.
+
+## Python source
+
+```python
+n = 0
+if n < 0:
+    print("negative")
+elif n > 0:
+    print("positive")
+else:
+    print("zero")
+```
+
+## Checked outputs
+
+A. n = 0 → zero
+B. Replace line 1 with n = -3 → negative
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if n < 0:    A: 0 true, 1 false    B: 1 true, 0 false
+4 · elif n > 0:    A: 0 true, 1 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 0
+
+Run B
+Line 1    n = -3
+
+## Related examples
+
+- [How does a flowchart distinguish even and odd integers?](https://parthvevahare.github.io/Flowchart-Generator-/guides/even-or-odd.html)
+- [Where do the branches rejoin when finding an absolute value?](https://parthvevahare.github.io/Flowchart-Generator-/guides/absolute-value.html)
+
+# Where do the branches rejoin when finding an absolute value?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 3 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/absolute-value.html
+
+Negate the input only on the negative path. Both paths lead to one output, so put the print statement outside the decision. Zero passes through unchanged.
+
+## Python source
+
+```python
+n = -8
+if n < 0:
+    n = -n
+print(n)
+```
+
+## Checked outputs
+
+A. n = -8 → 8
+B. Replace line 1 with n = 5 → 5
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if n < 0:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = -8
+Line 3    n = 8
+
+Run B
+Line 1    n = 5
+
+## Related examples
+
+- [How do you separate negative, positive and zero values?](https://parthvevahare.github.io/Flowchart-Generator-/guides/number-sign.html)
+- [How do you find the largest of three numbers without nested decisions?](https://parthvevahare.github.io/Flowchart-Generator-/guides/largest-of-three.html)
+
+# How do you find the largest of three numbers without nested decisions?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 4 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/largest-of-three.html
+
+Start with the first candidate and compare each remaining value to the current best. Keep the second test independent so the third number can beat a new leader.
+
+## Python source
+
+```python
+a, b, c = 2, 6, 9
+best = a
+if b > best:
+    best = b
+if c > best:
+    best = c
+print(best)
+```
+
+## Checked outputs
+
+A. a, b, c = 2, 6, 9 → 9
+B. Replace line 1 with a, b, c = 5, 5, 1 → 5
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · if b > best:    A: 1 true, 0 false    B: 0 true, 1 false
+5 · if c > best:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 2, b = 6, c = 9
+Line 2    best = 2
+Line 4    best = 6
+Line 6    best = 9
+
+Run B
+Line 1    a = 5, b = 5, c = 1
+Line 2    best = 5
+
+## Related examples
+
+- [Where do the branches rejoin when finding an absolute value?](https://parthvevahare.github.io/Flowchart-Generator-/guides/absolute-value.html)
+- [How do you draw the Gregorian leap year rule?](https://parthvevahare.github.io/Flowchart-Generator-/guides/leap-year.html)
+
+# How do you draw the Gregorian leap year rule?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 5 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/leap-year.html
+
+Check multiples of 400 before the century exception. Other years divisible by 100 have 365 days, even though they also pass the ordinary four-year test.
+
+## Python source
+
+```python
+year = 2000
+if year % 400 == 0:
+    print(366)
+elif year % 100 == 0:
+    print(365)
+elif year % 4 == 0:
+    print(366)
+else:
+    print(365)
+```
+
+## Checked outputs
+
+A. year = 2000 → 366
+B. Replace line 1 with year = 1900 → 365
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if year % 400 == 0:    A: 1 true, 0 false    B: 0 true, 1 false
+4 · elif year % 100 == 0:    A: 0 true, 0 false    B: 1 true, 0 false
+6 · elif year % 4 == 0:    A: 0 true, 0 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    year = 2000
+
+Run B
+Line 1    year = 1900
+
+## Related examples
+
+- [How do you find the largest of three numbers without nested decisions?](https://parthvevahare.github.io/Flowchart-Generator-/guides/largest-of-three.html)
+- [Can three sorted side lengths form a triangle?](https://parthvevahare.github.io/Flowchart-Generator-/guides/triangle-inequality.html)
+
+# Can three sorted side lengths form a triangle?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 6 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/triangle-inequality.html
+
+For positive lengths in ascending order, compare the sum of the two shorter sides with the longest. Equality puts all three vertices on a line, so the test must be strict.
+
+## Python source
+
+```python
+a, b, c = 2, 3, 5
+if a + b > c:
+    print("triangle")
+else:
+    print("flat or impossible")
+```
+
+## Checked outputs
+
+A. a, b, c = 2, 3, 5 → flat or impossible
+B. Replace line 1 with a, b, c = 3, 4, 5 → triangle
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if a + b > c:    A: 0 true, 1 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 2, b = 3, c = 5
+
+Run B
+Line 1    a = 3, b = 4, c = 5
+
+## Related examples
+
+- [How do you draw the Gregorian leap year rule?](https://parthvevahare.github.io/Flowchart-Generator-/guides/leap-year.html)
+- [How do you constrain a number to a closed interval?](https://parthvevahare.github.io/Flowchart-Generator-/guides/clamp.html)
+
+# How do you constrain a number to a closed interval?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 7 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/clamp.html
+
+Send values below zero to the lower endpoint and values above ten to the upper endpoint. The remaining path skips both assignments and preserves the original number.
+
+## Python source
+
+```python
+x = 14
+if x < 0:
+    x = 0
+elif x > 10:
+    x = 10
+print(x)
+```
+
+## Checked outputs
+
+A. x = 14 → 10
+B. Replace line 1 with x = 6 → 6
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if x < 0:    A: 0 true, 1 false    B: 0 true, 1 false
+4 · elif x > 10:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    x = 14
+Line 5    x = 10
+
+Run B
+Line 1    x = 6
+
+## Related examples
+
+- [Can three sorted side lengths form a triangle?](https://parthvevahare.github.io/Flowchart-Generator-/guides/triangle-inequality.html)
+- [When do two half-open intervals overlap?](https://parthvevahare.github.io/Flowchart-Generator-/guides/interval-overlap.html)
+
+# When do two half-open intervals overlap?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 8 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/interval-overlap.html
+
+For intervals closed on the left and open on the right, each start must precede the other end. Assume both intervals are nonempty. Touching endpoints fail because the earlier interval excludes its right endpoint.
+
+## Python source
+
+```python
+a, b, c, d = 1, 4, 4, 8
+if a < d and c < b:
+    print("overlap")
+else:
+    print("separate")
+```
+
+## Checked outputs
+
+A. a, b, c, d = 1, 4, 4, 8 → separate
+B. Replace line 1 with a, b, c, d = 1, 5, 4, 8 → overlap
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if a < d and c < b:    A: 0 true, 1 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 1, b = 4, c = 4, d = 8
+
+Run B
+Line 1    a = 1, b = 5, c = 4, d = 8
+
+## Related examples
+
+- [How do you constrain a number to a closed interval?](https://parthvevahare.github.io/Flowchart-Generator-/guides/clamp.html)
+- [Where should a zero divisor check go in a flowchart?](https://parthvevahare.github.io/Flowchart-Generator-/guides/safe-division.html)
+
+# Where should a zero divisor check go in a flowchart?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 9 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/safe-division.html
+
+Put the divisor test before the division. The zero path prints a message and bypasses the calculation entirely. A zero numerator is safe whenever the divisor is nonzero.
+
+## Python source
+
+```python
+a, b = 9, 0
+if b == 0:
+    print("undefined")
+else:
+    print(a / b)
+```
+
+## Checked outputs
+
+A. a, b = 9, 0 → undefined
+B. Replace line 1 with a, b = 0, 4 → 0.0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · if b == 0:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 9, b = 0
+
+Run B
+Line 1    a = 0, b = 4
+
+## Related examples
+
+- [When do two half-open intervals overlap?](https://parthvevahare.github.io/Flowchart-Generator-/guides/interval-overlap.html)
+- [How many distinct real roots does a quadratic have?](https://parthvevahare.github.io/Flowchart-Generator-/guides/quadratic-roots.html)
+
+# How many distinct real roots does a quadratic have?
+
+Flowchart Generator · Python · Decisions and boundaries · Page 10 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/quadratic-roots.html
+
+For a nonzero leading coefficient, use the sign of the discriminant. A positive value gives two real roots, zero gives one repeated root and a negative value gives no real roots.
+
+## Python source
+
+```python
+a, b, c = 1, -4, 4
+delta = b * b - 4 * a * c
+if delta > 0:
+    print(2)
+elif delta == 0:
+    print(1)
+else:
+    print(0)
+```
+
+## Checked outputs
+
+A. a, b, c = 1, -4, 4 → 1
+B. Replace line 1 with a, b, c = 1, 0, 1 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · if delta > 0:    A: 0 true, 1 false    B: 0 true, 1 false
+5 · elif delta == 0:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 1, b = -4, c = 4
+Line 2    delta = 0
+
+Run B
+Line 1    a = 1, b = 0, c = 1
+Line 2    delta = -4
+
+## Related examples
+
+- [Where should a zero divisor check go in a flowchart?](https://parthvevahare.github.io/Flowchart-Generator-/guides/safe-division.html)
+- [How does a flowchart distinguish even and odd integers?](https://parthvevahare.github.io/Flowchart-Generator-/guides/even-or-odd.html)
+
+# How do you sum integers from one through n?
+
+Flowchart Generator · Python · Counting and accumulation · Page 11 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/sum-first-n.html
+
+Initialize a running total before the loop. Python excludes the stop value, so use n plus one to include n. An empty range leaves the total at zero.
+
+## Python source
+
+```python
+n = 5
+total = 0
+for i in range(1, n + 1):
+    total += i
+print(total)
+```
+
+## Checked outputs
+
+A. n = 5 → 15
+B. Replace line 1 with n = 0 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(1, n + 1):    A: 5 iterations    B: 0 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 5
+Line 2    total = 0
+Line 4    total = 1
+Line 4    total = 3
+Line 4    total = 6
+Line 4    total = 10
+Line 4    total = 15
+
+Run B
+Line 1    n = 0
+Line 2    total = 0
+
+## Related examples
+
+- [Which triangular number first reaches a target?](https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html)
+- [Why does a factorial flowchart start with one?](https://parthvevahare.github.io/Flowchart-Generator-/guides/factorial.html)
+
+# Why does a factorial flowchart start with one?
+
+Flowchart Generator · Python · Counting and accumulation · Page 12 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/factorial.html
+
+Use one as the starting product because multiplying by one preserves every factor. For a nonnegative input below two, skip the loop completely. This also gives the correct value of zero factorial.
+
+## Python source
+
+```python
+n = 5
+product = 1
+while n > 1:
+    product *= n
+    n -= 1
+print(product)
+```
+
+## Checked outputs
+
+A. n = 5 → 120
+B. Replace line 1 with n = 0 → 1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while n > 1:    A: 4 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 5
+Line 2    product = 1
+Line 4    product = 5
+Line 5    n = 4
+Line 4    product = 20
+Line 5    n = 3
+Line 4    product = 60
+Line 5    n = 2
+Line 4    product = 120
+Line 5    n = 1
+
+Run B
+Line 1    n = 0
+Line 2    product = 1
+
+## Related examples
+
+- [How do you sum integers from one through n?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sum-first-n.html)
+- [How do two variables generate a Fibonacci number?](https://parthvevahare.github.io/Flowchart-Generator-/guides/fibonacci.html)
+
+# How do two variables generate a Fibonacci number?
+
+Flowchart Generator · Python · Counting and accumulation · Page 13 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/fibonacci.html
+
+Keep consecutive terms together. Each step moves the second term into the first position and computes their sum from the old pair. The first term holds the answer after n steps, counting from index zero.
+
+## Python source
+
+```python
+n = 6
+a, b = 0, 1
+for i in range(n):
+    a, b = b, a + b
+print(a)
+```
+
+## Checked outputs
+
+A. n = 6 → 8
+B. Replace line 1 with n = 1 → 1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(n):    A: 6 iterations    B: 1 iteration
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 6
+Line 2    a = 0, b = 1
+Line 4    a = 1, b = 1
+Line 4    a = 1, b = 2
+Line 4    a = 2, b = 3
+Line 4    a = 3, b = 5
+Line 4    a = 5, b = 8
+Line 4    a = 8, b = 13
+
+Run B
+Line 1    n = 1
+Line 2    a = 0, b = 1
+Line 4    a = 1, b = 1
+
+## Related examples
+
+- [Why does a factorial flowchart start with one?](https://parthvevahare.github.io/Flowchart-Generator-/guides/factorial.html)
+- [How does a countdown loop terminate?](https://parthvevahare.github.io/Flowchart-Generator-/guides/countdown.html)
+
+# How does a countdown loop terminate?
+
+Flowchart Generator · Python · Counting and accumulation · Page 14 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/countdown.html
+
+Test the counter before appending it, then subtract one on every pass. The exit path appends a single zero. Starting at zero goes straight to that final step.
+
+## Python source
+
+```python
+n = 3
+steps = []
+while n > 0:
+    steps.append(n)
+    n -= 1
+steps.append(0)
+print(steps)
+```
+
+## Checked outputs
+
+A. n = 3 → [3, 2, 1, 0]
+B. Replace line 1 with n = 0 → [0]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while n > 0:    A: 3 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 3
+Line 2    steps = []
+Line 4    steps = [3]
+Line 5    n = 2
+Line 4    steps = [3, 2]
+Line 5    n = 1
+Line 4    steps = [3, 2, 1]
+Line 5    n = 0
+Line 6    steps = [3, 2, 1, 0]
+
+Run B
+Line 1    n = 0
+Line 2    steps = []
+Line 6    steps = [0]
+
+## Related examples
+
+- [How do two variables generate a Fibonacci number?](https://parthvevahare.github.io/Flowchart-Generator-/guides/fibonacci.html)
+- [How do you accumulate squares in a loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sum-squares.html)
+
+# How do you accumulate squares in a loop?
+
+Flowchart Generator · Python · Counting and accumulation · Page 15 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/sum-squares.html
+
+Square each index inside the loop before adding it. Squaring the running total would repeatedly change earlier contributions. At four, the final addition is sixteen to the previous fourteen.
+
+## Python source
+
+```python
+n = 4
+total = 0
+for i in range(1, n + 1):
+    total += i * i
+print(total)
+```
+
+## Checked outputs
+
+A. n = 4 → 30
+B. Replace line 1 with n = 2 → 5
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(1, n + 1):    A: 4 iterations    B: 2 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 4
+Line 2    total = 0
+Line 4    total = 1
+Line 4    total = 5
+Line 4    total = 14
+Line 4    total = 30
+
+Run B
+Line 1    n = 2
+Line 2    total = 0
+Line 4    total = 1
+Line 4    total = 5
+
+## Related examples
+
+- [How does a countdown loop terminate?](https://parthvevahare.github.io/Flowchart-Generator-/guides/countdown.html)
+- [How can a flowchart alternate addition and subtraction?](https://parthvevahare.github.io/Flowchart-Generator-/guides/alternating-sum.html)
+
+# How can a flowchart alternate addition and subtraction?
+
+Flowchart Generator · Python · Counting and accumulation · Page 16 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/alternating-sum.html
+
+Multiply each term by a sign that starts at one. Negating that sign after the update makes the next term subtract. One extra term after a complete pair contributes positively.
+
+## Python source
+
+```python
+n = 5
+sign = 1
+total = 0
+for i in range(1, n + 1):
+    total += sign * i
+    sign = -sign
+print(total)
+```
+
+## Checked outputs
+
+A. n = 5 → 3
+B. Replace line 1 with n = 4 → -2
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for i in range(1, n + 1):    A: 5 iterations    B: 4 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 5
+Line 2    sign = 1
+Line 3    total = 0
+Line 5    total = 1
+Line 6    sign = -1
+Line 5    total = -1
+Line 6    sign = 1
+Line 5    total = 2
+Line 6    sign = -1
+Line 5    total = -2
+Line 6    sign = 1
+Line 5    total = 3
+Line 6    sign = -1
+
+Run B
+Line 1    n = 4
+Line 2    sign = 1
+Line 3    total = 0
+Line 5    total = 1
+Line 6    sign = -1
+Line 5    total = -1
+Line 6    sign = 1
+Line 5    total = 2
+Line 6    sign = -1
+Line 5    total = -2
+Line 6    sign = 1
+
+## Related examples
+
+- [How do you accumulate squares in a loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sum-squares.html)
+- [How do you generate one row of a multiplication table?](https://parthvevahare.github.io/Flowchart-Generator-/guides/multiplication-table.html)
+
+# How do you generate one row of a multiplication table?
+
+Flowchart Generator · Python · Counting and accumulation · Page 17 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/multiplication-table.html
+
+Keep the multiplicand fixed and advance only the multiplier. Append each product in order, then print the completed row once. A zero multiplicand still produces five entries.
+
+## Python source
+
+```python
+n = 3
+row = []
+for i in range(1, 6):
+    row.append(n * i)
+print(row)
+```
+
+## Checked outputs
+
+A. n = 3 → [3, 6, 9, 12, 15]
+B. Replace line 1 with n = 0 → [0, 0, 0, 0, 0]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(1, 6):    A: 5 iterations    B: 5 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 3
+Line 2    row = []
+Line 4    row = [3]
+Line 4    row = [3, 6]
+Line 4    row = [3, 6, 9]
+Line 4    row = [3, 6, 9, 12]
+Line 4    row = [3, 6, 9, 12, 15]
+
+Run B
+Line 1    n = 0
+Line 2    row = []
+Line 4    row = [0]
+Line 4    row = [0, 0]
+Line 4    row = [0, 0, 0]
+Line 4    row = [0, 0, 0, 0]
+Line 4    row = [0, 0, 0, 0, 0]
+
+## Related examples
+
+- [How can a flowchart alternate addition and subtraction?](https://parthvevahare.github.io/Flowchart-Generator-/guides/alternating-sum.html)
+- [How do you multiply using repeated addition?](https://parthvevahare.github.io/Flowchart-Generator-/guides/repeat-addition.html)
+
+# How do you multiply using repeated addition?
+
+Flowchart Generator · Python · Counting and accumulation · Page 18 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/repeat-addition.html
+
+Treat the nonnegative second operand as a count of remaining additions. Each pass adds the same first operand and removes one unit of work. A negative first operand works without a separate branch.
+
+## Python source
+
+```python
+a, b = -3, 4
+total = 0
+while b > 0:
+    total += a
+    b -= 1
+print(total)
+```
+
+## Checked outputs
+
+A. a, b = -3, 4 → -12
+B. Replace line 1 with a, b = 5, 0 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while b > 0:    A: 4 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = -3, b = 4
+Line 2    total = 0
+Line 4    total = -3
+Line 5    b = 3
+Line 4    total = -6
+Line 5    b = 2
+Line 4    total = -9
+Line 5    b = 1
+Line 4    total = -12
+Line 5    b = 0
+
+Run B
+Line 1    a = 5, b = 0
+Line 2    total = 0
+
+## Related examples
+
+- [How do you generate one row of a multiplication table?](https://parthvevahare.github.io/Flowchart-Generator-/guides/multiplication-table.html)
+- [How many fixed-size batches cover a quantity?](https://parthvevahare.github.io/Flowchart-Generator-/guides/ceiling-batches.html)
+
+# How many fixed-size batches cover a quantity?
+
+Flowchart Generator · Python · Counting and accumulation · Page 19 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/ceiling-batches.html
+
+Subtract one positive batch capacity per pass until the remaining demand reaches zero or less. Count the last partial batch as a full trip. Exact multiples exit without an extra trip.
+
+## Python source
+
+```python
+items, size = 9, 4
+trips = 0
+while items > 0:
+    items -= size
+    trips += 1
+print(trips)
+```
+
+## Checked outputs
+
+A. items, size = 9, 4 → 3
+B. Replace line 1 with items, size = 8, 4 → 2
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while items > 0:    A: 3 true, 1 false    B: 2 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    items = 9, size = 4
+Line 2    trips = 0
+Line 4    items = 5
+Line 5    trips = 1
+Line 4    items = 1
+Line 5    trips = 2
+Line 4    items = -3
+Line 5    trips = 3
+
+Run B
+Line 1    items = 8, size = 4
+Line 2    trips = 0
+Line 4    items = 4
+Line 5    trips = 1
+Line 4    items = 0
+Line 5    trips = 2
+
+## Related examples
+
+- [How do you multiply using repeated addition?](https://parthvevahare.github.io/Flowchart-Generator-/guides/repeat-addition.html)
+- [Which triangular number first reaches a target?](https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html)
+
+# Which triangular number first reaches a target?
+
+Flowchart Generator · Python · Counting and accumulation · Page 20 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/first-triangular.html
+
+Add successive positive integers while the accumulated sum is below the target. Check before adding to preserve exact matches. The output gives both the number of terms and the resulting sum.
+
+## Python source
+
+```python
+target = 8
+k = 0
+total = 0
+while total < target:
+    k += 1
+    total += k
+print(k, total)
+```
+
+## Checked outputs
+
+A. target = 8 → 4 10
+B. Replace line 1 with target = 6 → 3 6
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while total < target:    A: 4 true, 1 false    B: 3 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    target = 8
+Line 2    k = 0
+Line 3    total = 0
+Line 5    k = 1
+Line 6    total = 1
+Line 5    k = 2
+Line 6    total = 3
+Line 5    k = 3
+Line 6    total = 6
+Line 5    k = 4
+Line 6    total = 10
+
+Run B
+Line 1    target = 6
+Line 2    k = 0
+Line 3    total = 0
+Line 5    k = 1
+Line 6    total = 1
+Line 5    k = 2
+Line 6    total = 3
+Line 5    k = 3
+Line 6    total = 6
+
+## Related examples
+
+- [How many fixed-size batches cover a quantity?](https://parthvevahare.github.io/Flowchart-Generator-/guides/ceiling-batches.html)
+- [How do you sum integers from one through n?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sum-first-n.html)
+
+# How do you add the digits of a nonnegative integer?
+
+Flowchart Generator · Python · Digits and number bases · Page 21 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/digit-sum.html
+
+Take the remainder modulo ten to isolate the last digit. Add it before removing that digit with integer division. An internal zero contributes nothing but still needs its own pass.
+
+## Python source
+
+```python
+n = 407
+total = 0
+while n > 0:
+    total += n % 10
+    n //= 10
+print(total)
+```
+
+## Checked outputs
+
+A. n = 407 → 11
+B. Replace line 1 with n = 0 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while n > 0:    A: 3 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 407
+Line 2    total = 0
+Line 4    total = 7
+Line 5    n = 40
+Line 4    total = 7
+Line 5    n = 4
+Line 4    total = 11
+Line 5    n = 0
+
+Run B
+Line 1    n = 0
+Line 2    total = 0
+
+## Related examples
+
+- [How many ones appear in a binary representation?](https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-weight.html)
+- [How many decimal digits does an integer contain?](https://parthvevahare.github.io/Flowchart-Generator-/guides/digit-count.html)
+
+# How many decimal digits does an integer contain?
+
+Flowchart Generator · Python · Digits and number bases · Page 22 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/digit-count.html
+
+Count the first digit up front and divide the magnitude by ten until only one digit remains. This treats zero as one digit and ignores a leading minus sign.
+
+## Python source
+
+```python
+n = -105
+n = abs(n)
+digits = 1
+while n >= 10:
+    digits += 1
+    n //= 10
+print(digits)
+```
+
+## Checked outputs
+
+A. n = -105 → 3
+B. Replace line 1 with n = 0 → 1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while n >= 10:    A: 2 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = -105
+Line 2    n = 105
+Line 3    digits = 1
+Line 5    digits = 2
+Line 6    n = 10
+Line 5    digits = 3
+Line 6    n = 1
+
+Run B
+Line 1    n = 0
+Line 2    n = 0
+Line 3    digits = 1
+
+## Related examples
+
+- [How do you add the digits of a nonnegative integer?](https://parthvevahare.github.io/Flowchart-Generator-/guides/digit-sum.html)
+- [How do you reverse a nonnegative integer?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-integer.html)
+
+# How do you reverse a nonnegative integer?
+
+Flowchart Generator · Python · Digits and number bases · Page 23 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-integer.html
+
+Shift the reversed value one decimal place left before adding the next remainder. Trailing zeros in the input become leading zeros and disappear from the integer result.
+
+## Python source
+
+```python
+n = 120
+rev = 0
+while n > 0:
+    rev = rev * 10 + n % 10
+    n //= 10
+print(rev)
+```
+
+## Checked outputs
+
+A. n = 120 → 21
+B. Replace line 1 with n = 305 → 503
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while n > 0:    A: 3 true, 1 false    B: 3 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 120
+Line 2    rev = 0
+Line 4    rev = 0
+Line 5    n = 12
+Line 4    rev = 2
+Line 5    n = 1
+Line 4    rev = 21
+Line 5    n = 0
+
+Run B
+Line 1    n = 305
+Line 2    rev = 0
+Line 4    rev = 5
+Line 5    n = 30
+Line 4    rev = 50
+Line 5    n = 3
+Line 4    rev = 503
+Line 5    n = 0
+
+## Related examples
+
+- [How many decimal digits does an integer contain?](https://parthvevahare.github.io/Flowchart-Generator-/guides/digit-count.html)
+- [How do you check whether a number reads the same backwards?](https://parthvevahare.github.io/Flowchart-Generator-/guides/numeric-palindrome.html)
+
+# How do you check whether a number reads the same backwards?
+
+Flowchart Generator · Python · Digits and number bases · Page 24 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/numeric-palindrome.html
+
+Save the original nonnegative number before the loop consumes its digits. Compare it with the reversed number only after the loop exits. A trailing zero breaks symmetry for a positive integer.
+
+## Python source
+
+```python
+n = 1221
+original = n
+rev = 0
+while n > 0:
+    rev = rev * 10 + n % 10
+    n //= 10
+print(rev == original)
+```
+
+## Checked outputs
+
+A. n = 1221 → True
+B. Replace line 1 with n = 10 → False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while n > 0:    A: 4 true, 1 false    B: 2 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 1221
+Line 2    original = 1221
+Line 3    rev = 0
+Line 5    rev = 1
+Line 6    n = 122
+Line 5    rev = 12
+Line 6    n = 12
+Line 5    rev = 122
+Line 6    n = 1
+Line 5    rev = 1221
+Line 6    n = 0
+
+Run B
+Line 1    n = 10
+Line 2    original = 10
+Line 3    rev = 0
+Line 5    rev = 0
+Line 6    n = 1
+Line 5    rev = 1
+Line 6    n = 0
+
+## Related examples
+
+- [How do you reverse a nonnegative integer?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-integer.html)
+- [How do you test a three-digit Armstrong number?](https://parthvevahare.github.io/Flowchart-Generator-/guides/armstrong-number.html)
+
+# How do you test a three-digit Armstrong number?
+
+Flowchart Generator · Python · Digits and number bases · Page 25 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/armstrong-number.html
+
+Cube each decimal digit and compare the sum with the original three-digit value. The exponent is three because the input has three digits. Longer inputs require a different exponent.
+
+## Python source
+
+```python
+n = 153
+remaining = n
+total = 0
+while remaining > 0:
+    total += (remaining % 10) ** 3
+    remaining //= 10
+print(total == n)
+```
+
+## Checked outputs
+
+A. n = 153 → True
+B. Replace line 1 with n = 154 → False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while remaining > 0:    A: 3 true, 1 false    B: 3 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 153
+Line 2    remaining = 153
+Line 3    total = 0
+Line 5    total = 27
+Line 6    remaining = 15
+Line 5    total = 152
+Line 6    remaining = 1
+Line 5    total = 153
+Line 6    remaining = 0
+
+Run B
+Line 1    n = 154
+Line 2    remaining = 154
+Line 3    total = 0
+Line 5    total = 64
+Line 6    remaining = 15
+Line 5    total = 189
+Line 6    remaining = 1
+Line 5    total = 190
+Line 6    remaining = 0
+
+## Related examples
+
+- [How do you check whether a number reads the same backwards?](https://parthvevahare.github.io/Flowchart-Generator-/guides/numeric-palindrome.html)
+- [How do you find the largest decimal digit?](https://parthvevahare.github.io/Flowchart-Generator-/guides/largest-digit.html)
+
+# How do you find the largest decimal digit?
+
+Flowchart Generator · Python · Digits and number bases · Page 26 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/largest-digit.html
+
+Compare each extracted digit with a running maximum. Stop as soon as nine appears because no remaining decimal digit can improve that answer. Zero is a valid starting maximum for nonnegative inputs.
+
+## Python source
+
+```python
+n = 391
+best = 0
+while n > 0:
+    digit = n % 10
+    if digit > best:
+        best = digit
+    if best == 9:
+        break
+    n //= 10
+print(best)
+```
+
+## Checked outputs
+
+A. n = 391 → 9
+B. Replace line 1 with n = 206 → 6
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while n > 0:    A: 2 true, 0 false    B: 3 true, 1 false
+5 · if digit > best:    A: 2 true, 0 false    B: 1 true, 2 false
+7 · if best == 9:    A: 1 true, 1 false    B: 0 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 391
+Line 2    best = 0
+Line 4    digit = 1
+Line 6    best = 1
+Line 9    n = 39
+Line 4    digit = 9
+Line 6    best = 9
+
+Run B
+Line 1    n = 206
+Line 2    best = 0
+Line 4    digit = 6
+Line 6    best = 6
+Line 9    n = 20
+Line 4    digit = 0
+Line 9    n = 2
+Line 4    digit = 2
+Line 9    n = 0
+
+## Related examples
+
+- [How do you test a three-digit Armstrong number?](https://parthvevahare.github.io/Flowchart-Generator-/guides/armstrong-number.html)
+- [How do you convert a nonnegative integer to binary?](https://parthvevahare.github.io/Flowchart-Generator-/guides/decimal-to-binary.html)
+
+# How do you convert a nonnegative integer to binary?
+
+Flowchart Generator · Python · Digits and number bases · Page 27 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/decimal-to-binary.html
+
+Divide by two repeatedly and prepend each remainder to the result. The least significant bit comes out first. Give zero a separate representation because it never enters the loop.
+
+## Python source
+
+```python
+n = 13
+bits = ""
+if n == 0:
+    bits = "0"
+while n > 0:
+    bits = str(n % 2) + bits
+    n //= 2
+print(bits)
+```
+
+## Checked outputs
+
+A. n = 13 → 1101
+B. Replace line 1 with n = 0 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · if n == 0:    A: 0 true, 1 false    B: 1 true, 0 false
+5 · while n > 0:    A: 4 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 13
+Line 2    bits = ''
+Line 6    bits = '1'
+Line 7    n = 6
+Line 6    bits = '01'
+Line 7    n = 3
+Line 6    bits = '101'
+Line 7    n = 1
+Line 6    bits = '1101'
+Line 7    n = 0
+
+Run B
+Line 1    n = 0
+Line 2    bits = ''
+Line 4    bits = '0'
+
+## Related examples
+
+- [How do you find the largest decimal digit?](https://parthvevahare.github.io/Flowchart-Generator-/guides/largest-digit.html)
+- [How do you read a binary string from left to right?](https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-to-decimal.html)
+
+# How do you read a binary string from left to right?
+
+Flowchart Generator · Python · Digits and number bases · Page 28 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-to-decimal.html
+
+Double the accumulated value before adding the next bit. This shifts all earlier bits one position left. Leading zeros leave the value unchanged. The input must contain only zeros and ones.
+
+## Python source
+
+```python
+bits = "1011"
+value = 0
+for bit in bits:
+    value = value * 2 + int(bit)
+print(value)
+```
+
+## Checked outputs
+
+A. bits = "1011" → 11
+B. Replace line 1 with bits = "0010" → 2
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for bit in bits:    A: 4 iterations    B: 4 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    bits = '1011'
+Line 2    value = 0
+Line 4    value = 1
+Line 4    value = 2
+Line 4    value = 5
+Line 4    value = 11
+
+Run B
+Line 1    bits = '0010'
+Line 2    value = 0
+Line 4    value = 0
+Line 4    value = 0
+Line 4    value = 1
+Line 4    value = 2
+
+## Related examples
+
+- [How do you convert a nonnegative integer to binary?](https://parthvevahare.github.io/Flowchart-Generator-/guides/decimal-to-binary.html)
+- [How do you sum digits until only one remains?](https://parthvevahare.github.io/Flowchart-Generator-/guides/digital-root.html)
+
+# How do you sum digits until only one remains?
+
+Flowchart Generator · Python · Digits and number bases · Page 29 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/digital-root.html
+
+Use an outer loop to decide whether another round is needed and an inner loop to consume the digits. Reset the sum at the start of each round. A single digit skips both loops.
+
+## Python source
+
+```python
+n = 785
+while n >= 10:
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    n = total
+print(n)
+```
+
+## Checked outputs
+
+A. n = 785 → 2
+B. Replace line 1 with n = 8 → 8
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · while n >= 10:    A: 2 true, 1 false    B: 0 true, 1 false
+4 · while n > 0:    A: 5 true, 2 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 785
+Line 3    total = 0
+Line 5    total = 5
+Line 6    n = 78
+Line 5    total = 13
+Line 6    n = 7
+Line 5    total = 20
+Line 6    n = 0
+Line 7    n = 20
+Line 3    total = 0
+Line 5    total = 0
+Line 6    n = 2
+Line 5    total = 2
+Line 6    n = 0
+Line 7    n = 2
+
+Run B
+Line 1    n = 8
+
+## Related examples
+
+- [How do you read a binary string from left to right?](https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-to-decimal.html)
+- [How many ones appear in a binary representation?](https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-weight.html)
+
+# How many ones appear in a binary representation?
+
+Flowchart Generator · Python · Digits and number bases · Page 30 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-weight.html
+
+Inspect the remainder modulo two before halving the nonnegative integer. Each odd intermediate value contributes exactly one set bit. A power of two contributes only at the final pass.
+
+## Python source
+
+```python
+n = 13
+ones = 0
+while n > 0:
+    if n % 2 == 1:
+        ones += 1
+    n //= 2
+print(ones)
+```
+
+## Checked outputs
+
+A. n = 13 → 3
+B. Replace line 1 with n = 8 → 1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while n > 0:    A: 4 true, 1 false    B: 4 true, 1 false
+4 · if n % 2 == 1:    A: 3 true, 1 false    B: 1 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 13
+Line 2    ones = 0
+Line 5    ones = 1
+Line 6    n = 6
+Line 6    n = 3
+Line 5    ones = 2
+Line 6    n = 1
+Line 5    ones = 3
+Line 6    n = 0
+
+Run B
+Line 1    n = 8
+Line 2    ones = 0
+Line 6    n = 4
+Line 6    n = 2
+Line 6    n = 1
+Line 5    ones = 1
+Line 6    n = 0
+
+## Related examples
+
+- [How do you sum digits until only one remains?](https://parthvevahare.github.io/Flowchart-Generator-/guides/digital-root.html)
+- [How do you add the digits of a nonnegative integer?](https://parthvevahare.github.io/Flowchart-Generator-/guides/digit-sum.html)
+
+# How does Euclid’s algorithm find the greatest common divisor?
+
+Flowchart Generator · Python · Factors and powers · Page 31 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/gcd.html
+
+Replace a pair of nonnegative integers with the second number and the remainder. The common divisors stay the same as the second number shrinks. When it reaches zero, read the first number.
+
+## Python source
+
+```python
+a, b = 48, 18
+while b != 0:
+    a, b = b, a % b
+print(a)
+```
+
+## Checked outputs
+
+A. a, b = 48, 18 → 6
+B. Replace line 1 with a, b = 9, 0 → 9
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · while b != 0:    A: 3 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 48, b = 18
+Line 3    a = 18, b = 12
+Line 3    a = 12, b = 6
+Line 3    a = 6, b = 0
+
+Run B
+Line 1    a = 9, b = 0
+
+## Related examples
+
+- [How do you simplify a fraction without changing its value?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reduce-fraction.html)
+- [How do you compute the least common multiple using a GCD?](https://parthvevahare.github.io/Flowchart-Generator-/guides/lcm.html)
+
+# How do you compute the least common multiple using a GCD?
+
+Flowchart Generator · Python · Factors and powers · Page 32 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/lcm.html
+
+Save the product before the remainder loop overwrites its inputs. Divide that product by the final greatest common divisor. Handle a zero operand first to avoid dividing by zero when both inputs are zero.
+
+## Python source
+
+```python
+a, b = 6, 8
+product = a * b
+if product == 0:
+    print(0)
+else:
+    while b != 0:
+        a, b = b, a % b
+    print(abs(product // a))
+```
+
+## Checked outputs
+
+A. a, b = 6, 8 → 24
+B. Replace line 1 with a, b = 0, 0 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · if product == 0:    A: 0 true, 1 false    B: 1 true, 0 false
+6 · while b != 0:    A: 3 true, 1 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 6, b = 8
+Line 2    product = 48
+Line 7    a = 8, b = 6
+Line 7    a = 6, b = 2
+Line 7    a = 2, b = 0
+
+Run B
+Line 1    a = 0, b = 0
+Line 2    product = 0
+
+## Related examples
+
+- [How does Euclid’s algorithm find the greatest common divisor?](https://parthvevahare.github.io/Flowchart-Generator-/guides/gcd.html)
+- [When can a prime test stop checking divisors?](https://parthvevahare.github.io/Flowchart-Generator-/guides/prime-test.html)
+
+# When can a prime test stop checking divisors?
+
+Flowchart Generator · Python · Factors and powers · Page 33 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/prime-test.html
+
+Try divisors while their squares are at most the candidate. A composite number has a factor in this range. Include equality to catch perfect squares, and reject numbers below two before testing.
+
+## Python source
+
+```python
+n = 17
+prime = n >= 2
+d = 2
+while d * d <= n:
+    if n % d == 0:
+        prime = False
+        break
+    d += 1
+print(prime)
+```
+
+## Checked outputs
+
+A. n = 17 → True
+B. Replace line 1 with n = 25 → False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while d * d <= n:    A: 3 true, 1 false    B: 4 true, 0 false
+5 · if n % d == 0:    A: 0 true, 3 false    B: 1 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 17
+Line 2    prime = True
+Line 3    d = 2
+Line 8    d = 3
+Line 8    d = 4
+Line 8    d = 5
+
+Run B
+Line 1    n = 25
+Line 2    prime = True
+Line 3    d = 2
+Line 8    d = 3
+Line 8    d = 4
+Line 8    d = 5
+Line 6    prime = False
+
+## Related examples
+
+- [How do you compute the least common multiple using a GCD?](https://parthvevahare.github.io/Flowchart-Generator-/guides/lcm.html)
+- [How do you list all positive divisors in order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/list-divisors.html)
+
+# How do you list all positive divisors in order?
+
+Flowchart Generator · Python · Factors and powers · Page 34 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/list-divisors.html
+
+Try every integer from one through the positive input. Append a candidate only when the remainder is zero. Advancing the candidate on both paths keeps the list ordered and prevents a stalled loop.
+
+## Python source
+
+```python
+n = 12
+factors = []
+for d in range(1, n + 1):
+    if n % d == 0:
+        factors.append(d)
+print(factors)
+```
+
+## Checked outputs
+
+A. n = 12 → [1, 2, 3, 4, 6, 12]
+B. Replace line 1 with n = 1 → [1]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for d in range(1, n + 1):    A: 12 iterations    B: 1 iteration
+4 · if n % d == 0:    A: 6 true, 6 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 12
+Line 2    factors = []
+Line 5    factors = [1]
+Line 5    factors = [1, 2]
+Line 5    factors = [1, 2, 3]
+Line 5    factors = [1, 2, 3, 4]
+Line 5    factors = [1, 2, 3, 4, 6]
+Line 5    factors = [1, 2, 3, 4, 6, 12]
+
+Run B
+Line 1    n = 1
+Line 2    factors = []
+Line 5    factors = [1]
+
+## Related examples
+
+- [When can a prime test stop checking divisors?](https://parthvevahare.github.io/Flowchart-Generator-/guides/prime-test.html)
+- [How do you check a perfect number?](https://parthvevahare.github.io/Flowchart-Generator-/guides/perfect-number.html)
+
+# How do you check a perfect number?
+
+Flowchart Generator · Python · Factors and powers · Page 35 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/perfect-number.html
+
+Sum only the positive divisors smaller than the input. Excluding the number itself is essential because a perfect number equals the sum of its proper divisors. Compare once after all candidates have been checked.
+
+## Python source
+
+```python
+n = 6
+total = 0
+for d in range(1, n):
+    if n % d == 0:
+        total += d
+print(total == n)
+```
+
+## Checked outputs
+
+A. n = 6 → True
+B. Replace line 1 with n = 1 → False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for d in range(1, n):    A: 5 iterations    B: 0 iterations
+4 · if n % d == 0:    A: 3 true, 2 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 6
+Line 2    total = 0
+Line 5    total = 1
+Line 5    total = 3
+Line 5    total = 6
+
+Run B
+Line 1    n = 1
+Line 2    total = 0
+
+## Related examples
+
+- [How do you list all positive divisors in order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/list-divisors.html)
+- [How do repeated prime factors appear in a loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/prime-factors.html)
+
+# How do repeated prime factors appear in a loop?
+
+Flowchart Generator · Python · Factors and powers · Page 36 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/prime-factors.html
+
+Keep dividing by the same candidate while it divides evenly. Advance only after a nonzero remainder. Smaller factors have already been removed, so a composite candidate cannot enter the result. Use positive integers.
+
+## Python source
+
+```python
+n = 12
+d = 2
+parts = []
+while n > 1:
+    if n % d == 0:
+        parts.append(d)
+        n //= d
+    else:
+        d += 1
+print(parts)
+```
+
+## Checked outputs
+
+A. n = 12 → [2, 2, 3]
+B. Replace line 1 with n = 7 → [7]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while n > 1:    A: 4 true, 1 false    B: 6 true, 1 false
+5 · if n % d == 0:    A: 3 true, 1 false    B: 1 true, 5 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 12
+Line 2    d = 2
+Line 3    parts = []
+Line 6    parts = [2]
+Line 7    n = 6
+Line 6    parts = [2, 2]
+Line 7    n = 3
+Line 9    d = 3
+Line 6    parts = [2, 2, 3]
+Line 7    n = 1
+
+Run B
+Line 1    n = 7
+Line 2    d = 2
+Line 3    parts = []
+Line 9    d = 3
+Line 9    d = 4
+Line 9    d = 5
+Line 9    d = 6
+Line 9    d = 7
+Line 6    parts = [7]
+Line 7    n = 1
+
+## Related examples
+
+- [How do you check a perfect number?](https://parthvevahare.github.io/Flowchart-Generator-/guides/perfect-number.html)
+- [How do you find the floor of a square root?](https://parthvevahare.github.io/Flowchart-Generator-/guides/integer-square-root.html)
+
+# How do you find the floor of a square root?
+
+Flowchart Generator · Python · Factors and powers · Page 37 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/integer-square-root.html
+
+For a nonnegative integer, advance the root while the next square still fits. The exit test proves the current square fits and the next one is too large. Equality admits an exact root.
+
+## Python source
+
+```python
+n = 23
+root = 0
+while (root + 1) ** 2 <= n:
+    root += 1
+print(root)
+```
+
+## Checked outputs
+
+A. n = 23 → 4
+B. Replace line 1 with n = 25 → 5
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while (root + 1) ** 2 <= n:    A: 4 true, 1 false    B: 5 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 23
+Line 2    root = 0
+Line 4    root = 1
+Line 4    root = 2
+Line 4    root = 3
+Line 4    root = 4
+
+Run B
+Line 1    n = 25
+Line 2    root = 0
+Line 4    root = 1
+Line 4    root = 2
+Line 4    root = 3
+Line 4    root = 4
+Line 4    root = 5
+
+## Related examples
+
+- [How do repeated prime factors appear in a loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/prime-factors.html)
+- [How do you recognize an exact power of two?](https://parthvevahare.github.io/Flowchart-Generator-/guides/power-of-two.html)
+
+# How do you recognize an exact power of two?
+
+Flowchart Generator · Python · Factors and powers · Page 38 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/power-of-two.html
+
+Halve a positive even input until it becomes odd. Only a final value of one qualifies. The lower bound on the loop also prevents zero from being halved indefinitely.
+
+## Python source
+
+```python
+n = 12
+while n > 1 and n % 2 == 0:
+    n //= 2
+print(n == 1)
+```
+
+## Checked outputs
+
+A. n = 12 → False
+B. Replace line 1 with n = 16 → True
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · while n > 1 and n % 2 == 0:    A: 2 true, 1 false    B: 4 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    n = 12
+Line 3    n = 6
+Line 3    n = 3
+
+Run B
+Line 1    n = 16
+Line 3    n = 8
+Line 3    n = 4
+Line 3    n = 2
+Line 3    n = 1
+
+## Related examples
+
+- [How do you find the floor of a square root?](https://parthvevahare.github.io/Flowchart-Generator-/guides/integer-square-root.html)
+- [How does exponentiation by squaring reduce the work?](https://parthvevahare.github.io/Flowchart-Generator-/guides/fast-power.html)
+
+# How does exponentiation by squaring reduce the work?
+
+Flowchart Generator · Python · Factors and powers · Page 39 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/fast-power.html
+
+When a nonnegative exponent is odd, move one factor into the result. Square the base and halve the exponent using integer division on every pass. The remaining exponent loses one binary digit per step.
+
+## Python source
+
+```python
+base, exp = 3, 5
+result = 1
+while exp > 0:
+    if exp % 2 == 1:
+        result *= base
+    base *= base
+    exp //= 2
+print(result)
+```
+
+## Checked outputs
+
+A. base, exp = 3, 5 → 243
+B. Replace line 1 with base, exp = 7, 0 → 1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while exp > 0:    A: 3 true, 1 false    B: 0 true, 1 false
+4 · if exp % 2 == 1:    A: 2 true, 1 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    base = 3, exp = 5
+Line 2    result = 1
+Line 5    result = 3
+Line 6    base = 9
+Line 7    exp = 2
+Line 6    base = 81
+Line 7    exp = 1
+Line 5    result = 243
+Line 6    base = 6561
+Line 7    exp = 0
+
+Run B
+Line 1    base = 7, exp = 0
+Line 2    result = 1
+
+## Related examples
+
+- [How do you recognize an exact power of two?](https://parthvevahare.github.io/Flowchart-Generator-/guides/power-of-two.html)
+- [How do you simplify a fraction without changing its value?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reduce-fraction.html)
+
+# How do you simplify a fraction without changing its value?
+
+Flowchart Generator · Python · Factors and powers · Page 40 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/reduce-fraction.html
+
+Find the common divisor of the absolute numerator and positive denominator using working copies. Divide both original values by that divisor to preserve the sign. A zero numerator reduces to zero over one.
+
+## Python source
+
+```python
+top, bottom = -9, 12
+a, b = abs(top), bottom
+while b > 0:
+    a, b = b, a % b
+print(top // a, bottom // a)
+```
+
+## Checked outputs
+
+A. top, bottom = -9, 12 → -3 4
+B. Replace line 1 with top, bottom = 0, 6 → 0 1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while b > 0:    A: 3 true, 1 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    bottom = 12, top = -9
+Line 2    a = 9, b = 12
+Line 4    a = 12, b = 9
+Line 4    a = 9, b = 3
+Line 4    a = 3, b = 0
+
+Run B
+Line 1    bottom = 6, top = 0
+Line 2    a = 0, b = 6
+Line 4    a = 6, b = 0
+
+## Related examples
+
+- [How does exponentiation by squaring reduce the work?](https://parthvevahare.github.io/Flowchart-Generator-/guides/fast-power.html)
+- [How does Euclid’s algorithm find the greatest common divisor?](https://parthvevahare.github.io/Flowchart-Generator-/guides/gcd.html)
+
+# How does linear search find the first match?
+
+Flowchart Generator · Python · Searching and scanning · Page 41 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/linear-search.html
+
+Start with an index of minus one to signal absence. Visit positions from left to right and break at the first match. A later duplicate never overwrites the earliest position.
+
+## Python source
+
+```python
+values, key = [2, 8, 8], 8
+found = -1
+for i in range(len(values)):
+    if values[i] == key:
+        found = i
+        break
+print(found)
+```
+
+## Checked outputs
+
+A. values, key = [2, 8, 8], 8 → 1
+B. Replace line 1 with values, key = [2, 5], 8 → -1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(values)):    A: 2 iterations    B: 2 iterations
+4 · if values[i] == key:    A: 1 true, 1 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    key = 8, values = [2, 8, 8]
+Line 2    found = -1
+Line 5    found = 1
+
+Run B
+Line 1    key = 8, values = [2, 5]
+Line 2    found = -1
+
+## Related examples
+
+- [How do you stop when a value repeats?](https://parthvevahare.github.io/Flowchart-Generator-/guides/first-duplicate.html)
+- [How does binary search choose which half to discard?](https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-search.html)
+
+# How does binary search choose which half to discard?
+
+Flowchart Generator · Python · Searching and scanning · Page 42 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-search.html
+
+Search an ascending list between two inclusive indices. Compare the middle element with the key and exclude the middle position from the next interval after a miss. Crossed bounds mean no match exists.
+
+## Python source
+
+```python
+values, key = [1, 3, 5, 7, 9], 7
+lo, hi = 0, len(values) - 1
+found = -1
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if values[mid] == key:
+        found = mid
+        break
+    if values[mid] < key:
+        lo = mid + 1
+    else:
+        hi = mid - 1
+print(found)
+```
+
+## Checked outputs
+
+A. values, key = [1, 3, 5, 7, 9], 7 → 3
+B. Replace line 1 with values, key = [1, 3, 5], 4 → -1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while lo <= hi:    A: 2 true, 0 false    B: 2 true, 1 false
+6 · if values[mid] == key:    A: 1 true, 1 false    B: 0 true, 2 false
+9 · if values[mid] < key:    A: 1 true, 0 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    key = 7, values = [1, 3, 5, 7, 9]
+Line 2    hi = 4, lo = 0
+Line 3    found = -1
+Line 5    mid = 2
+Line 10    lo = 3
+Line 5    mid = 3
+Line 7    found = 3
+
+Run B
+Line 1    key = 4, values = [1, 3, 5]
+Line 2    hi = 2, lo = 0
+Line 3    found = -1
+Line 5    mid = 1
+Line 10    lo = 2
+Line 5    mid = 2
+Line 12    hi = 1
+
+## Related examples
+
+- [How does linear search find the first match?](https://parthvevahare.github.io/Flowchart-Generator-/guides/linear-search.html)
+- [Where should a value be inserted before equal elements?](https://parthvevahare.github.io/Flowchart-Generator-/guides/lower-bound.html)
+
+# Where should a value be inserted before equal elements?
+
+Flowchart Generator · Python · Searching and scanning · Page 43 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/lower-bound.html
+
+Keep the upper bound exclusive in an ascending list. Move right only for a strictly smaller middle value. Equality narrows the upper bound, preserving the first equal position as a possible answer.
+
+## Python source
+
+```python
+values, key = [1, 3, 3, 7], 3
+lo, hi = 0, len(values)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if values[mid] < key:
+        lo = mid + 1
+    else:
+        hi = mid
+print(lo)
+```
+
+## Checked outputs
+
+A. values, key = [1, 3, 3, 7], 3 → 1
+B. Replace line 1 with values, key = [1, 3], 8 → 2
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while lo < hi:    A: 3 true, 1 false    B: 1 true, 1 false
+5 · if values[mid] < key:    A: 1 true, 2 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    key = 3, values = [1, 3, 3, 7]
+Line 2    hi = 4, lo = 0
+Line 4    mid = 2
+Line 8    hi = 2
+Line 4    mid = 1
+Line 8    hi = 1
+Line 4    mid = 0
+Line 6    lo = 1
+
+Run B
+Line 1    key = 8, values = [1, 3]
+Line 2    hi = 2, lo = 0
+Line 4    mid = 1
+Line 6    lo = 2
+
+## Related examples
+
+- [How does binary search choose which half to discard?](https://parthvevahare.github.io/Flowchart-Generator-/guides/binary-search.html)
+- [How do you find the last occurrence of a value?](https://parthvevahare.github.io/Flowchart-Generator-/guides/last-occurrence.html)
+
+# How do you find the last occurrence of a value?
+
+Flowchart Generator · Python · Searching and scanning · Page 44 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/last-occurrence.html
+
+Scan indices backwards from the final position. The first match on this reversed path is the rightmost one. A negative stop bound allows the loop to check index zero too.
+
+## Python source
+
+```python
+values, key = [3, 1, 3, 2], 3
+found = -1
+for i in range(len(values) - 1, -1, -1):
+    if values[i] == key:
+        found = i
+        break
+print(found)
+```
+
+## Checked outputs
+
+A. values, key = [3, 1, 3, 2], 3 → 2
+B. Replace line 1 with values, key = [3, 1], 3 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(values) - 1, -1, -1):    A: 2 iterations    B: 2 iterations
+4 · if values[i] == key:    A: 1 true, 1 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    key = 3, values = [3, 1, 3, 2]
+Line 2    found = -1
+Line 5    found = 2
+
+Run B
+Line 1    key = 3, values = [3, 1]
+Line 2    found = -1
+Line 5    found = 0
+
+## Related examples
+
+- [Where should a value be inserted before equal elements?](https://parthvevahare.github.io/Flowchart-Generator-/guides/lower-bound.html)
+- [Why initialize a minimum with the first element?](https://parthvevahare.github.io/Flowchart-Generator-/guides/minimum.html)
+
+# Why initialize a minimum with the first element?
+
+Flowchart Generator · Python · Searching and scanning · Page 45 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/minimum.html
+
+Take the first value of a nonempty list as a real candidate. Each smaller value replaces it. Starting at zero would give a false minimum for a list made entirely of positive numbers.
+
+## Python source
+
+```python
+values = [8, 3, 5]
+least = values[0]
+for x in values:
+    if x < least:
+        least = x
+print(least)
+```
+
+## Checked outputs
+
+A. values = [8, 3, 5] → 3
+B. Replace line 1 with values = [-4] → -4
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in values:    A: 3 iterations    B: 1 iteration
+4 · if x < least:    A: 1 true, 2 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    values = [8, 3, 5]
+Line 2    least = 8
+Line 5    least = 3
+
+Run B
+Line 1    values = [-4]
+Line 2    least = -4
+
+## Related examples
+
+- [How do you find the last occurrence of a value?](https://parthvevahare.github.io/Flowchart-Generator-/guides/last-occurrence.html)
+- [How do you measure the spread of a list in one pass?](https://parthvevahare.github.io/Flowchart-Generator-/guides/min-max-range.html)
+
+# How do you measure the spread of a list in one pass?
+
+Flowchart Generator · Python · Searching and scanning · Page 46 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/min-max-range.html
+
+Keep the smallest and largest values seen so far in a nonempty list. Compare each item with both bounds and subtract the minimum from the maximum at the exit. Equal values give zero spread.
+
+## Python source
+
+```python
+values = [4, -2, 9, 1]
+low = values[0]
+high = values[0]
+for x in values:
+    if x < low:
+        low = x
+    if x > high:
+        high = x
+print(high - low)
+```
+
+## Checked outputs
+
+A. values = [4, -2, 9, 1] → 11
+B. Replace line 1 with values = [6, 6] → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for x in values:    A: 4 iterations    B: 2 iterations
+5 · if x < low:    A: 1 true, 3 false    B: 0 true, 2 false
+7 · if x > high:    A: 1 true, 3 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    values = [4, -2, 9, 1]
+Line 2    low = 4
+Line 3    high = 4
+Line 6    low = -2
+Line 8    high = 9
+
+Run B
+Line 1    values = [6, 6]
+Line 2    low = 6
+Line 3    high = 6
+
+## Related examples
+
+- [Why initialize a minimum with the first element?](https://parthvevahare.github.io/Flowchart-Generator-/guides/minimum.html)
+- [How do you count every occurrence of a target?](https://parthvevahare.github.io/Flowchart-Generator-/guides/count-matches.html)
+
+# How do you count every occurrence of a target?
+
+Flowchart Generator · Python · Searching and scanning · Page 47 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/count-matches.html
+
+Increment a counter on equality and return to the loop on both paths. A match must leave the scan active because the next item may also match. The empty list needs no extra branch.
+
+## Python source
+
+```python
+values, key = [4, 4, 1, 4], 4
+count = 0
+for x in values:
+    if x == key:
+        count += 1
+print(count)
+```
+
+## Checked outputs
+
+A. values, key = [4, 4, 1, 4], 4 → 3
+B. Replace line 1 with values, key = [], 4 → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in values:    A: 4 iterations    B: 0 iterations
+4 · if x == key:    A: 3 true, 1 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    key = 4, values = [4, 4, 1, 4]
+Line 2    count = 0
+Line 5    count = 1
+Line 5    count = 2
+Line 5    count = 3
+
+Run B
+Line 1    key = 4, values = []
+Line 2    count = 0
+
+## Related examples
+
+- [How do you measure the spread of a list in one pass?](https://parthvevahare.github.io/Flowchart-Generator-/guides/min-max-range.html)
+- [How can one comparison disprove sorted order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sorted-check.html)
+
+# How can one comparison disprove sorted order?
+
+Flowchart Generator · Python · Searching and scanning · Page 48 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/sorted-check.html
+
+Compare each value with its predecessor starting at index one. A strict decrease disproves nondecreasing order, so exit immediately. Equal neighbors pass, and a singleton needs no comparison.
+
+## Python source
+
+```python
+values = [1, 4, 3, 8]
+ordered = True
+for i in range(1, len(values)):
+    if values[i] < values[i - 1]:
+        ordered = False
+        break
+print(ordered)
+```
+
+## Checked outputs
+
+A. values = [1, 4, 3, 8] → False
+B. Replace line 1 with values = [2, 2, 3] → True
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(1, len(values)):    A: 2 iterations    B: 2 iterations
+4 · if values[i] < values[i - 1]:    A: 1 true, 1 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    values = [1, 4, 3, 8]
+Line 2    ordered = True
+Line 5    ordered = False
+
+Run B
+Line 1    values = [2, 2, 3]
+Line 2    ordered = True
+
+## Related examples
+
+- [How do you count every occurrence of a target?](https://parthvevahare.github.io/Flowchart-Generator-/guides/count-matches.html)
+- [How do you find the list value closest to a target?](https://parthvevahare.github.io/Flowchart-Generator-/guides/closest-value.html)
+
+# How do you find the list value closest to a target?
+
+Flowchart Generator · Python · Searching and scanning · Page 49 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/closest-value.html
+
+Compare absolute distances from the target using a nonempty list. Replace the current choice only on strict improvement. In a tie, this rule keeps the earliest candidate even if the other is smaller.
+
+## Python source
+
+```python
+values, key = [7, 3, 12], 5
+best = values[0]
+for x in values:
+    if abs(x - key) < abs(best - key):
+        best = x
+print(best)
+```
+
+## Checked outputs
+
+A. values, key = [7, 3, 12], 5 → 7
+B. Replace line 1 with values, key = [10, 4, 8], 5 → 4
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in values:    A: 3 iterations    B: 3 iterations
+4 · if abs(x - key) < abs(best - key):    A: 0 true, 3 false    B: 1 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    key = 5, values = [7, 3, 12]
+Line 2    best = 7
+
+Run B
+Line 1    key = 5, values = [10, 4, 8]
+Line 2    best = 10
+Line 5    best = 4
+
+## Related examples
+
+- [How can one comparison disprove sorted order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sorted-check.html)
+- [How do you stop when a value repeats?](https://parthvevahare.github.io/Flowchart-Generator-/guides/first-duplicate.html)
+
+# How do you stop when a value repeats?
+
+Flowchart Generator · Python · Searching and scanning · Page 50 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/first-duplicate.html
+
+Check membership before adding the current value to the seen list. The first successful test identifies the earliest second appearance. A message remains in the result if the entire scan finishes without a repeat.
+
+## Python source
+
+```python
+values = [1, 2, 2, 1]
+seen = []
+result = "none"
+for x in values:
+    if x in seen:
+        result = x
+        break
+    seen.append(x)
+print(result)
+```
+
+## Checked outputs
+
+A. values = [1, 2, 2, 1] → 2
+B. Replace line 1 with values = [1, 2, 3] → none
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for x in values:    A: 3 iterations    B: 3 iterations
+5 · if x in seen:    A: 1 true, 2 false    B: 0 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    values = [1, 2, 2, 1]
+Line 2    seen = []
+Line 3    result = 'none'
+Line 8    seen = [1]
+Line 8    seen = [1, 2]
+Line 6    result = 2
+
+Run B
+Line 1    values = [1, 2, 3]
+Line 2    seen = []
+Line 3    result = 'none'
+Line 8    seen = [1]
+Line 8    seen = [1, 2]
+Line 8    seen = [1, 2, 3]
+
+## Related examples
+
+- [How do you find the list value closest to a target?](https://parthvevahare.github.io/Flowchart-Generator-/guides/closest-value.html)
+- [How does linear search find the first match?](https://parthvevahare.github.io/Flowchart-Generator-/guides/linear-search.html)
+
+# How does bubble sort shrink its unsorted region?
+
+Flowchart Generator · Python · Rearranging lists · Page 51 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/bubble-sort.html
+
+Compare adjacent values from the left and swap inverted pairs. Each complete pass puts the largest remaining value at the right boundary. Move that boundary left so the next pass skips the sorted suffix.
+
+## Python source
+
+```python
+a = [4, 1, 3, 2]
+for end in range(len(a) - 1, 0, -1):
+    for i in range(end):
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+print(a)
+```
+
+## Checked outputs
+
+A. a = [4, 1, 3, 2] → [1, 2, 3, 4]
+B. Replace line 1 with a = [2, 2, 1] → [1, 2, 2]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · for end in range(len(a) - 1, 0, -1):    A: 3 iterations    B: 2 iterations
+3 · for i in range(end):    A: 6 iterations    B: 3 iterations
+4 · if a[i] > a[i + 1]:    A: 4 true, 2 false    B: 2 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [4, 1, 3, 2]
+Line 5    a = [1, 4, 3, 2], i = 0
+Line 5    a = [1, 3, 4, 2], i = 1
+Line 5    a = [1, 3, 2, 4], i = 2
+Line 5    a = [1, 2, 3, 4], i = 1
+
+Run B
+Line 1    a = [2, 2, 1]
+Line 5    a = [2, 1, 2], i = 1
+Line 5    a = [1, 2, 2], i = 0
+
+## Related examples
+
+- [How do you alternate values from unequal lists?](https://parthvevahare.github.io/Flowchart-Generator-/guides/interleave.html)
+- [Where does selection sort perform its swap?](https://parthvevahare.github.io/Flowchart-Generator-/guides/selection-sort.html)
+
+# Where does selection sort perform its swap?
+
+Flowchart Generator · Python · Rearranging lists · Page 52 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/selection-sort.html
+
+Scan the unsorted suffix for the position of its minimum. Swap only after the inner loop has finished. The prefix grows by one element even when the smallest candidate was already in place.
+
+## Python source
+
+```python
+a = [2, 3, 1]
+for i in range(len(a)):
+    least = i
+    for j in range(i + 1, len(a)):
+        if a[j] < a[least]:
+            least = j
+    a[i], a[least] = a[least], a[i]
+print(a)
+```
+
+## Checked outputs
+
+A. a = [2, 3, 1] → [1, 2, 3]
+B. Replace line 1 with a = [1] → [1]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · for i in range(len(a)):    A: 3 iterations    B: 1 iteration
+4 · for j in range(i + 1, len(a)):    A: 3 iterations    B: 0 iterations
+5 · if a[j] < a[least]:    A: 2 true, 1 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [2, 3, 1]
+Line 3    least = 0
+Line 6    least = 2
+Line 7    a = [1, 3, 2], i = 0, least = 2
+Line 3    least = 1
+Line 6    least = 2
+Line 7    a = [1, 2, 3], i = 1, least = 2
+Line 3    least = 2
+Line 7    a = [1, 2, 3], i = 2, least = 2
+
+Run B
+Line 1    a = [1]
+Line 3    least = 0
+Line 7    a = [1], i = 0, least = 0
+
+## Related examples
+
+- [How does bubble sort shrink its unsorted region?](https://parthvevahare.github.io/Flowchart-Generator-/guides/bubble-sort.html)
+- [How does insertion sort avoid losing the current item?](https://parthvevahare.github.io/Flowchart-Generator-/guides/insertion-sort.html)
+
+# How does insertion sort avoid losing the current item?
+
+Flowchart Generator · Python · Rearranging lists · Page 53 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/insertion-sort.html
+
+Save the item before shifting larger neighbors one place right. Test the left boundary before reading the previous slot. When shifting stops, fill the gap with the saved item.
+
+## Python source
+
+```python
+a = [2, 5, 1, 4]
+for i in range(1, len(a)):
+    item = a[i]
+    j = i
+    while j > 0 and a[j - 1] > item:
+        a[j] = a[j - 1]
+        j -= 1
+    a[j] = item
+print(a)
+```
+
+## Checked outputs
+
+A. a = [2, 5, 1, 4] → [1, 2, 4, 5]
+B. Replace line 1 with a = [3, 2, 1] → [1, 2, 3]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · for i in range(1, len(a)):    A: 3 iterations    B: 2 iterations
+5 · while j > 0 and a[j - 1] > item:    A: 3 true, 3 false    B: 3 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [2, 5, 1, 4]
+Line 3    item = 5
+Line 4    j = 1
+Line 8    a = [2, 5, 1, 4], j = 1
+Line 3    item = 1
+Line 4    j = 2
+Line 6    a = [2, 5, 5, 4], j = 2
+Line 7    j = 1
+Line 6    a = [2, 2, 5, 4], j = 1
+Line 7    j = 0
+Line 8    a = [1, 2, 5, 4], j = 0
+Line 3    item = 4
+Line 4    j = 3
+Line 6    a = [1, 2, 5, 5], j = 3
+Line 7    j = 2
+Line 8    a = [1, 2, 4, 5], j = 2
+
+Run B
+Line 1    a = [3, 2, 1]
+Line 3    item = 2
+Line 4    j = 1
+Line 6    a = [3, 3, 1], j = 1
+Line 7    j = 0
+Line 8    a = [2, 3, 1], j = 0
+Line 3    item = 1
+Line 4    j = 2
+Line 6    a = [2, 3, 3], j = 2
+Line 7    j = 1
+Line 6    a = [2, 2, 3], j = 1
+Line 7    j = 0
+Line 8    a = [1, 2, 3], j = 0
+
+## Related examples
+
+- [Where does selection sort perform its swap?](https://parthvevahare.github.io/Flowchart-Generator-/guides/selection-sort.html)
+- [When should an in-place list reversal stop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-list.html)
+
+# When should an in-place list reversal stop?
+
+Flowchart Generator · Python · Rearranging lists · Page 54 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-list.html
+
+Swap the two outer values and move both indices inward. Stop when the indices meet or cross. An odd-length list has a middle element that never needs to move.
+
+## Python source
+
+```python
+a = [1, 2, 3, 4, 5]
+i, j = 0, len(a) - 1
+while i < j:
+    a[i], a[j] = a[j], a[i]
+    i += 1
+    j -= 1
+print(a)
+```
+
+## Checked outputs
+
+A. a = [1, 2, 3, 4, 5] → [5, 4, 3, 2, 1]
+B. Replace line 1 with a = [4, 9] → [9, 4]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while i < j:    A: 2 true, 1 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [1, 2, 3, 4, 5]
+Line 2    i = 0, j = 4
+Line 4    a = [5, 2, 3, 4, 1], i = 0, j = 4
+Line 5    i = 1
+Line 6    j = 3
+Line 4    a = [5, 4, 3, 2, 1], i = 1, j = 3
+Line 5    i = 2
+Line 6    j = 2
+
+Run B
+Line 1    a = [4, 9]
+Line 2    i = 0, j = 1
+Line 4    a = [9, 4], i = 0, j = 1
+Line 5    i = 1
+Line 6    j = 0
+
+## Related examples
+
+- [How does insertion sort avoid losing the current item?](https://parthvevahare.github.io/Flowchart-Generator-/guides/insertion-sort.html)
+- [How do you rotate a list left by any number of positions?](https://parthvevahare.github.io/Flowchart-Generator-/guides/rotate-left.html)
+
+# How do you rotate a list left by any number of positions?
+
+Flowchart Generator · Python · Rearranging lists · Page 55 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/rotate-left.html
+
+Read each output position from an input index shifted by the rotation amount. Modulo wraps that index around the list. For empty input the loop skips the modulo operation entirely.
+
+## Python source
+
+```python
+a, k = [1, 2, 3, 4], 6
+out = []
+for i in range(len(a)):
+    out.append(a[(i + k) % len(a)])
+print(out)
+```
+
+## Checked outputs
+
+A. a, k = [1, 2, 3, 4], 6 → [3, 4, 1, 2]
+B. Replace line 1 with a, k = [], 3 → []
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(a)):    A: 4 iterations    B: 0 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [1, 2, 3, 4], k = 6
+Line 2    out = []
+Line 4    out = [3]
+Line 4    out = [3, 4]
+Line 4    out = [3, 4, 1]
+Line 4    out = [3, 4, 1, 2]
+
+Run B
+Line 1    a = [], k = 3
+Line 2    out = []
+
+## Related examples
+
+- [When should an in-place list reversal stop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-list.html)
+- [How do you remove duplicates while preserving order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/remove-duplicates.html)
+
+# How do you remove duplicates while preserving order?
+
+Flowchart Generator · Python · Rearranging lists · Page 56 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/remove-duplicates.html
+
+Build a new list in encounter order. Append an item only if the output does not contain it yet. Membership scans may repeat, but the first appearance of each item stays in its original order.
+
+## Python source
+
+```python
+a = [3, 1, 3, 2, 1]
+out = []
+for x in a:
+    if x not in out:
+        out.append(x)
+print(out)
+```
+
+## Checked outputs
+
+A. a = [3, 1, 3, 2, 1] → [3, 1, 2]
+B. Replace line 1 with a = [7, 7] → [7]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 5 iterations    B: 2 iterations
+4 · if x not in out:    A: 3 true, 2 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [3, 1, 3, 2, 1]
+Line 2    out = []
+Line 5    out = [3]
+Line 5    out = [3, 1]
+Line 5    out = [3, 1, 2]
+
+Run B
+Line 1    a = [7, 7]
+Line 2    out = []
+Line 5    out = [7]
+
+## Related examples
+
+- [How do you rotate a list left by any number of positions?](https://parthvevahare.github.io/Flowchart-Generator-/guides/rotate-left.html)
+- [How can you group negative values before other numbers?](https://parthvevahare.github.io/Flowchart-Generator-/guides/partition-sign.html)
+
+# How can you group negative values before other numbers?
+
+Flowchart Generator · Python · Rearranging lists · Page 57 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/partition-sign.html
+
+Use two lists and route each input to exactly one of them. Concatenate after the scan. Zero belongs to the second group, and the original order inside each group survives.
+
+## Python source
+
+```python
+a = [4, -2, 0, -1]
+negative = []
+rest = []
+for x in a:
+    if x < 0:
+        negative.append(x)
+    else:
+        rest.append(x)
+print(negative + rest)
+```
+
+## Checked outputs
+
+A. a = [4, -2, 0, -1] → [-2, -1, 4, 0]
+B. Replace line 1 with a = [0, 2] → [0, 2]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for x in a:    A: 4 iterations    B: 2 iterations
+5 · if x < 0:    A: 2 true, 2 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [4, -2, 0, -1]
+Line 2    negative = []
+Line 3    rest = []
+Line 8    rest = [4]
+Line 6    negative = [-2]
+Line 8    rest = [4, 0]
+Line 6    negative = [-2, -1]
+
+Run B
+Line 1    a = [0, 2]
+Line 2    negative = []
+Line 3    rest = []
+Line 8    rest = [0]
+Line 8    rest = [0, 2]
+
+## Related examples
+
+- [How do you remove duplicates while preserving order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/remove-duplicates.html)
+- [How do two sorted lists merge into one sorted result?](https://parthvevahare.github.io/Flowchart-Generator-/guides/merge-sorted.html)
+
+# How do two sorted lists merge into one sorted result?
+
+Flowchart Generator · Python · Rearranging lists · Page 58 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/merge-sorted.html
+
+Compare the first unused item on each side and advance only the side that supplied the smaller value. Once either side runs out, append both remaining slices. At least one slice is empty.
+
+## Python source
+
+```python
+a, b = [1, 3, 5], [2, 3]
+i, j = 0, 0
+out = []
+while i < len(a) and j < len(b):
+    if a[i] <= b[j]:
+        out.append(a[i])
+        i += 1
+    else:
+        out.append(b[j])
+        j += 1
+print(out + a[i:] + b[j:])
+```
+
+## Checked outputs
+
+A. a, b = [1, 3, 5], [2, 3] → [1, 2, 3, 3, 5]
+B. Replace line 1 with a, b = [], [2, 4] → [2, 4]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while i < len(a) and j < len(b):    A: 4 true, 1 false    B: 0 true, 1 false
+5 · if a[i] <= b[j]:    A: 2 true, 2 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [1, 3, 5], b = [2, 3]
+Line 2    i = 0, j = 0
+Line 3    out = []
+Line 6    out = [1]
+Line 7    i = 1
+Line 9    out = [1, 2]
+Line 10    j = 1
+Line 6    out = [1, 2, 3]
+Line 7    i = 2
+Line 9    out = [1, 2, 3, 3]
+Line 10    j = 2
+
+Run B
+Line 1    a = [], b = [2, 4]
+Line 2    i = 0, j = 0
+Line 3    out = []
+
+## Related examples
+
+- [How can you group negative values before other numbers?](https://parthvevahare.github.io/Flowchart-Generator-/guides/partition-sign.html)
+- [How do you move zeros to the end in place?](https://parthvevahare.github.io/Flowchart-Generator-/guides/move-zeros.html)
+
+# How do you move zeros to the end in place?
+
+Flowchart Generator · Python · Rearranging lists · Page 59 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/move-zeros.html
+
+Use a write index for the next nonzero value. It never overtakes the reading position, so unread data stays intact. Fill the remaining positions with zeros only after the scan finishes.
+
+## Python source
+
+```python
+a = [0, 4, 0, 2]
+write = 0
+for x in a:
+    if x != 0:
+        a[write] = x
+        write += 1
+while write < len(a):
+    a[write] = 0
+    write += 1
+print(a)
+```
+
+## Checked outputs
+
+A. a = [0, 4, 0, 2] → [4, 2, 0, 0]
+B. Replace line 1 with a = [0, 0] → [0, 0]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 4 iterations    B: 2 iterations
+4 · if x != 0:    A: 2 true, 2 false    B: 0 true, 2 false
+7 · while write < len(a):    A: 2 true, 1 false    B: 2 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [0, 4, 0, 2]
+Line 2    write = 0
+Line 5    a = [4, 4, 0, 2], write = 0
+Line 6    write = 1
+Line 5    a = [4, 2, 0, 2], write = 1
+Line 6    write = 2
+Line 8    a = [4, 2, 0, 2], write = 2
+Line 9    write = 3
+Line 8    a = [4, 2, 0, 0], write = 3
+Line 9    write = 4
+
+Run B
+Line 1    a = [0, 0]
+Line 2    write = 0
+Line 8    a = [0, 0], write = 0
+Line 9    write = 1
+Line 8    a = [0, 0], write = 1
+Line 9    write = 2
+
+## Related examples
+
+- [How do two sorted lists merge into one sorted result?](https://parthvevahare.github.io/Flowchart-Generator-/guides/merge-sorted.html)
+- [How do you alternate values from unequal lists?](https://parthvevahare.github.io/Flowchart-Generator-/guides/interleave.html)
+
+# How do you alternate values from unequal lists?
+
+Flowchart Generator · Python · Rearranging lists · Page 60 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/interleave.html
+
+Walk up to the longer length and test each list independently before reading its item. Both tests can succeed in the same pass. The remaining tail continues when one side ends.
+
+## Python source
+
+```python
+a, b = [1, 2, 3], [8, 9]
+out = []
+for i in range(max(len(a), len(b))):
+    if i < len(a):
+        out.append(a[i])
+    if i < len(b):
+        out.append(b[i])
+print(out)
+```
+
+## Checked outputs
+
+A. a, b = [1, 2, 3], [8, 9] → [1, 8, 2, 9, 3]
+B. Replace line 1 with a, b = [], [8] → [8]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(max(len(a), len(b))):    A: 3 iterations    B: 1 iteration
+4 · if i < len(a):    A: 3 true, 0 false    B: 0 true, 1 false
+6 · if i < len(b):    A: 2 true, 1 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [1, 2, 3], b = [8, 9]
+Line 2    out = []
+Line 5    out = [1]
+Line 7    out = [1, 8]
+Line 5    out = [1, 8, 2]
+Line 7    out = [1, 8, 2, 9]
+Line 5    out = [1, 8, 2, 9, 3]
+
+Run B
+Line 1    a = [], b = [8]
+Line 2    out = []
+Line 7    out = [8]
+
+## Related examples
+
+- [How do you move zeros to the end in place?](https://parthvevahare.github.io/Flowchart-Generator-/guides/move-zeros.html)
+- [How does bubble sort shrink its unsorted region?](https://parthvevahare.github.io/Flowchart-Generator-/guides/bubble-sort.html)
+
+# How do you count vowels regardless of letter case?
+
+Flowchart Generator · Python · Text and character processing · Page 61 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/vowel-count.html
+
+Convert each letter to lowercase for a membership test against the five English vowel letters. Increment once per match. Spaces and punctuation follow the same skip path as consonants.
+
+## Python source
+
+```python
+text = "OrAnge"
+count = 0
+for ch in text:
+    if ch.lower() in "aeiou":
+        count += 1
+print(count)
+```
+
+## Checked outputs
+
+A. text = "OrAnge" → 3
+B. Replace line 1 with text = "rhythm" → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for ch in text:    A: 6 iterations    B: 6 iterations
+4 · if ch.lower() in "aeiou":    A: 3 true, 3 false    B: 0 true, 6 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = 'OrAnge'
+Line 2    count = 0
+Line 5    count = 1
+Line 5    count = 2
+Line 5    count = 3
+
+Run B
+Line 1    text = 'rhythm'
+Line 2    count = 0
+
+## Related examples
+
+- [Where does the common prefix of two strings end?](https://parthvevahare.github.io/Flowchart-Generator-/guides/common-prefix.html)
+- [How can a loop count words across repeated spaces?](https://parthvevahare.github.io/Flowchart-Generator-/guides/word-count.html)
+
+# How can a loop count words across repeated spaces?
+
+Flowchart Generator · Python · Text and character processing · Page 62 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/word-count.html
+
+Treat each run of non-whitespace characters as one word. Count transitions from outside to inside a word. Whitespace resets the flag, so several spaces in a row produce no extra words.
+
+## Python source
+
+```python
+text = "  red   blue "
+inside = False
+count = 0
+for ch in text:
+    if ch.isspace():
+        inside = False
+    elif not inside:
+        count += 1
+        inside = True
+print(count)
+```
+
+## Checked outputs
+
+A. text = "  red   blue " → 2
+B. Replace line 1 with text = "   " → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for ch in text:    A: 13 iterations    B: 3 iterations
+5 · if ch.isspace():    A: 6 true, 7 false    B: 3 true, 0 false
+7 · elif not inside:    A: 2 true, 5 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = '  red   blue '
+Line 2    inside = False
+Line 3    count = 0
+Line 6    inside = False
+Line 6    inside = False
+Line 8    count = 1
+Line 9    inside = True
+Line 6    inside = False
+Line 6    inside = False
+Line 6    inside = False
+Line 8    count = 2
+Line 9    inside = True
+Line 6    inside = False
+
+Run B
+Line 1    text = '   '
+Line 2    inside = False
+Line 3    count = 0
+Line 6    inside = False
+Line 6    inside = False
+Line 6    inside = False
+
+## Related examples
+
+- [How do you count vowels regardless of letter case?](https://parthvevahare.github.io/Flowchart-Generator-/guides/vowel-count.html)
+- [How can a palindrome check ignore punctuation and case?](https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html)
+
+# How can a palindrome check ignore punctuation and case?
+
+Flowchart Generator · Python · Text and character processing · Page 63 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html
+
+Keep only alphanumeric characters and convert them to lowercase. Compare the resulting string with a reversed copy. This example uses simple lowercase matching for English text.
+
+## Python source
+
+```python
+text = "Madam!"
+clean = ""
+for ch in text:
+    if ch.isalnum():
+        clean += ch.lower()
+print(clean == clean[::-1])
+```
+
+## Checked outputs
+
+A. text = "Madam!" → True
+B. Replace line 1 with text = "Code!" → False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for ch in text:    A: 6 iterations    B: 5 iterations
+4 · if ch.isalnum():    A: 5 true, 1 false    B: 4 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = 'Madam!'
+Line 2    clean = ''
+Line 5    clean = 'm'
+Line 5    clean = 'ma'
+Line 5    clean = 'mad'
+Line 5    clean = 'mada'
+Line 5    clean = 'madam'
+
+Run B
+Line 1    text = 'Code!'
+Line 2    clean = ''
+Line 5    clean = 'c'
+Line 5    clean = 'co'
+Line 5    clean = 'cod'
+Line 5    clean = 'code'
+
+## Related examples
+
+- [How can a loop count words across repeated spaces?](https://parthvevahare.github.io/Flowchart-Generator-/guides/word-count.html)
+- [How do you reverse word order without reversing letters?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-words.html)
+
+# How do you reverse word order without reversing letters?
+
+Flowchart Generator · Python · Text and character processing · Page 64 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-words.html
+
+Split on whitespace, then visit word positions from right to left. Joining with a single space normalizes repeated spaces. Each word reaches the output with its own characters in order.
+
+## Python source
+
+```python
+text = "red   blue"
+words = text.split()
+out = []
+for i in range(len(words) - 1, -1, -1):
+    out.append(words[i])
+print(" ".join(out))
+```
+
+## Checked outputs
+
+A. text = "red   blue" → blue red
+B. Replace line 1 with text = "one" → one
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for i in range(len(words) - 1, -1, -1):    A: 2 iterations    B: 1 iteration
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = 'red   blue'
+Line 2    words = ['red', 'blue']
+Line 3    out = []
+Line 5    out = ['blue']
+Line 5    out = ['blue', 'red']
+
+Run B
+Line 1    text = 'one'
+Line 2    words = ['one']
+Line 3    out = []
+Line 5    out = ['one']
+
+## Related examples
+
+- [How can a palindrome check ignore punctuation and case?](https://parthvevahare.github.io/Flowchart-Generator-/guides/text-palindrome.html)
+- [How do you find the first character that occurs once?](https://parthvevahare.github.io/Flowchart-Generator-/guides/first-unique.html)
+
+# How do you find the first character that occurs once?
+
+Flowchart Generator · Python · Text and character processing · Page 65 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/first-unique.html
+
+Scan the original string in order and check each character against the entire string. Stop on a count of one. Repeated counting is simple for short examples but can require a quadratic number of comparisons.
+
+## Python source
+
+```python
+text = "swiss"
+result = "none"
+for ch in text:
+    if text.count(ch) == 1:
+        result = ch
+        break
+print(result)
+```
+
+## Checked outputs
+
+A. text = "swiss" → w
+B. Replace line 1 with text = "aabb" → none
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for ch in text:    A: 2 iterations    B: 4 iterations
+4 · if text.count(ch) == 1:    A: 1 true, 1 false    B: 0 true, 4 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = 'swiss'
+Line 2    result = 'none'
+Line 5    result = 'w'
+
+Run B
+Line 1    text = 'aabb'
+Line 2    result = 'none'
+
+## Related examples
+
+- [How do you reverse word order without reversing letters?](https://parthvevahare.github.io/Flowchart-Generator-/guides/reverse-words.html)
+- [How do you count overlapping substring matches?](https://parthvevahare.github.io/Flowchart-Generator-/guides/substring-count.html)
+
+# How do you count overlapping substring matches?
+
+Flowchart Generator · Python · Text and character processing · Page 66 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/substring-count.html
+
+Move the starting position one character at a time, even after a match. Stop at the last position with enough characters left for the nonempty pattern. This lets two matches share characters.
+
+## Python source
+
+```python
+text, part = "aaaa", "aa"
+count = 0
+for i in range(len(text) - len(part) + 1):
+    if text[i:i + len(part)] == part:
+        count += 1
+print(count)
+```
+
+## Checked outputs
+
+A. text, part = "aaaa", "aa" → 3
+B. Replace line 1 with text, part = "ab", "abc" → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(text) - len(part) + 1):    A: 3 iterations    B: 0 iterations
+4 · if text[i:i + len(part)] == part:    A: 3 true, 0 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    part = 'aa', text = 'aaaa'
+Line 2    count = 0
+Line 5    count = 1
+Line 5    count = 2
+Line 5    count = 3
+
+Run B
+Line 1    part = 'abc', text = 'ab'
+Line 2    count = 0
+
+## Related examples
+
+- [How do you find the first character that occurs once?](https://parthvevahare.github.io/Flowchart-Generator-/guides/first-unique.html)
+- [How do you encode repeated letters as runs?](https://parthvevahare.github.io/Flowchart-Generator-/guides/run-length.html)
+
+# How do you encode repeated letters as runs?
+
+Flowchart Generator · Python · Text and character processing · Page 67 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/run-length.html
+
+Count consecutive equal letters in a nonempty string. When the letter changes, write the previous letter and count, then reset the counter. Flush the final run separately because no later change will trigger it.
+
+## Python source
+
+```python
+text = "aaabbc"
+out = ""
+count = 1
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
+        count += 1
+    else:
+        out += text[i - 1] + str(count)
+        count = 1
+out += text[-1] + str(count)
+print(out)
+```
+
+## Checked outputs
+
+A. text = "aaabbc" → a3b2c1
+B. Replace line 1 with text = "z" → z1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for i in range(1, len(text)):    A: 5 iterations    B: 0 iterations
+5 · if text[i] == text[i - 1]:    A: 3 true, 2 false    B: 0 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = 'aaabbc'
+Line 2    out = ''
+Line 3    count = 1
+Line 6    count = 2
+Line 6    count = 3
+Line 8    out = 'a3'
+Line 9    count = 1
+Line 6    count = 2
+Line 8    out = 'a3b2'
+Line 9    count = 1
+Line 10    out = 'a3b2c1'
+
+Run B
+Line 1    text = 'z'
+Line 2    out = ''
+Line 3    count = 1
+Line 10    out = 'z1'
+
+## Related examples
+
+- [How do you count overlapping substring matches?](https://parthvevahare.github.io/Flowchart-Generator-/guides/substring-count.html)
+- [How do you detect an unmatched closing parenthesis?](https://parthvevahare.github.io/Flowchart-Generator-/guides/balanced-parentheses.html)
+
+# How do you detect an unmatched closing parenthesis?
+
+Flowchart Generator · Python · Text and character processing · Page 68 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/balanced-parentheses.html
+
+Track the number of open pairs. An early negative balance means a closing parenthesis arrived without a partner, so stop immediately. Otherwise the final balance must be zero for the expression to be balanced.
+
+## Python source
+
+```python
+text = ")("
+depth = 0
+for ch in text:
+    if ch == "(":
+        depth += 1
+    elif ch == ")":
+        depth -= 1
+    if depth < 0:
+        break
+print(depth == 0)
+```
+
+## Checked outputs
+
+A. text = ")(" → False
+B. Replace line 1 with text = "(a(b))" → True
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for ch in text:    A: 1 iteration    B: 6 iterations
+4 · if ch == "(":    A: 0 true, 1 false    B: 2 true, 4 false
+6 · elif ch == ")":    A: 1 true, 0 false    B: 2 true, 2 false
+8 · if depth < 0:    A: 1 true, 0 false    B: 0 true, 6 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = ')('
+Line 2    depth = 0
+Line 7    depth = -1
+
+Run B
+Line 1    text = '(a(b))'
+Line 2    depth = 0
+Line 5    depth = 1
+Line 5    depth = 2
+Line 7    depth = 1
+Line 7    depth = 0
+
+## Related examples
+
+- [How do you encode repeated letters as runs?](https://parthvevahare.github.io/Flowchart-Generator-/guides/run-length.html)
+- [How do you choose the longest word in a sentence?](https://parthvevahare.github.io/Flowchart-Generator-/guides/longest-word.html)
+
+# How do you choose the longest word in a sentence?
+
+Flowchart Generator · Python · Text and character processing · Page 69 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/longest-word.html
+
+Split the sentence into whitespace-delimited tokens. Replace the saved token only when a longer one appears. This keeps the first token on a tie and counts punctuation as part of its token.
+
+## Python source
+
+```python
+text = "a green leaf"
+best = ""
+for word in text.split():
+    if len(word) > len(best):
+        best = word
+print(best)
+```
+
+## Checked outputs
+
+A. text = "a green leaf" → green
+B. Replace line 1 with text = "red sky" → red
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for word in text.split():    A: 3 iterations    B: 2 iterations
+4 · if len(word) > len(best):    A: 2 true, 1 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    text = 'a green leaf'
+Line 2    best = ''
+Line 5    best = 'a'
+Line 5    best = 'green'
+
+Run B
+Line 1    text = 'red sky'
+Line 2    best = ''
+Line 5    best = 'red'
+
+## Related examples
+
+- [How do you detect an unmatched closing parenthesis?](https://parthvevahare.github.io/Flowchart-Generator-/guides/balanced-parentheses.html)
+- [Where does the common prefix of two strings end?](https://parthvevahare.github.io/Flowchart-Generator-/guides/common-prefix.html)
+
+# Where does the common prefix of two strings end?
+
+Flowchart Generator · Python · Text and character processing · Page 70 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/common-prefix.html
+
+Compare aligned characters only while both positions exist. Stop at the first mismatch and slice up to that index. If the shorter string ends first, the entire shorter string is the prefix.
+
+## Python source
+
+```python
+a, b = "flowchart", "flower"
+i = 0
+while i < len(a) and i < len(b):
+    if a[i] != b[i]:
+        break
+    i += 1
+print(a[:i])
+```
+
+## Checked outputs
+
+A. a, b = "flowchart", "flower" → flow
+B. Replace line 1 with a, b = "car", "carpet" → car
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · while i < len(a) and i < len(b):    A: 5 true, 0 false    B: 3 true, 1 false
+4 · if a[i] != b[i]:    A: 1 true, 4 false    B: 0 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = 'flowchart', b = 'flower'
+Line 2    i = 0
+Line 6    i = 1
+Line 6    i = 2
+Line 6    i = 3
+Line 6    i = 4
+
+Run B
+Line 1    a = 'car', b = 'carpet'
+Line 2    i = 0
+Line 6    i = 1
+Line 6    i = 2
+Line 6    i = 3
+
+## Related examples
+
+- [How do you choose the longest word in a sentence?](https://parthvevahare.github.io/Flowchart-Generator-/guides/longest-word.html)
+- [How do you count vowels regardless of letter case?](https://parthvevahare.github.io/Flowchart-Generator-/guides/vowel-count.html)
+
+# How do you calculate a mean for a possibly empty list?
+
+Flowchart Generator · Python · Running statistics · Page 71 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/mean.html
+
+Accumulate a sum, then check the number of observations before dividing. An empty list has no arithmetic mean. A list containing a single zero has a defined mean of zero.
+
+## Python source
+
+```python
+a = [2, 3, 7]
+total = 0
+for x in a:
+    total += x
+if len(a) == 0:
+    print("undefined")
+else:
+    print(total / len(a))
+```
+
+## Checked outputs
+
+A. a = [2, 3, 7] → 4.0
+B. Replace line 1 with a = [] → undefined
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 3 iterations    B: 0 iterations
+5 · if len(a) == 0:    A: 0 true, 1 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [2, 3, 7]
+Line 2    total = 0
+Line 4    total = 2
+Line 4    total = 5
+Line 4    total = 12
+
+Run B
+Line 1    a = []
+Line 2    total = 0
+
+## Related examples
+
+- [How do you build a frequency table with fixed bins?](https://parthvevahare.github.io/Flowchart-Generator-/guides/histogram.html)
+- [Which middle values determine the median?](https://parthvevahare.github.io/Flowchart-Generator-/guides/median.html)
+
+# Which middle values determine the median?
+
+Flowchart Generator · Python · Running statistics · Page 72 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/median.html
+
+Sort a nonempty list and compute the middle index with integer division. An odd length selects a single item. An even length uses the average of that item and the one immediately before it.
+
+## Python source
+
+```python
+a = [8, 2, 3, 6]
+a = sorted(a)
+mid = len(a) // 2
+if len(a) % 2 == 1:
+    print(a[mid])
+else:
+    print((a[mid - 1] + a[mid]) / 2)
+```
+
+## Checked outputs
+
+A. a = [8, 2, 3, 6] → 4.5
+B. Replace line 1 with a = [8, 2, 4] → 4
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · if len(a) % 2 == 1:    A: 0 true, 1 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [8, 2, 3, 6]
+Line 2    a = [2, 3, 6, 8]
+Line 3    mid = 2
+
+Run B
+Line 1    a = [8, 2, 4]
+Line 2    a = [2, 4, 8]
+Line 3    mid = 1
+
+## Related examples
+
+- [How do you calculate a mean for a possibly empty list?](https://parthvevahare.github.io/Flowchart-Generator-/guides/mean.html)
+- [How do you choose a mode when frequencies tie?](https://parthvevahare.github.io/Flowchart-Generator-/guides/mode.html)
+
+# How do you choose a mode when frequencies tie?
+
+Flowchart Generator · Python · Running statistics · Page 73 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/mode.html
+
+Count the frequency of each candidate in a nonempty list. Replace the leader only when a larger frequency appears. This version resolves ties by encounter order and trades speed for a short loop.
+
+## Python source
+
+```python
+a = [2, 4, 4, 1]
+best = a[0]
+frequency = 0
+for x in a:
+    count = a.count(x)
+    if count > frequency:
+        best = x
+        frequency = count
+print(best)
+```
+
+## Checked outputs
+
+A. a = [2, 4, 4, 1] → 4
+B. Replace line 1 with a = [7, 3, 3, 7] → 7
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for x in a:    A: 4 iterations    B: 4 iterations
+6 · if count > frequency:    A: 2 true, 2 false    B: 1 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [2, 4, 4, 1]
+Line 2    best = 2
+Line 3    frequency = 0
+Line 5    count = 1
+Line 7    best = 2
+Line 8    frequency = 1
+Line 5    count = 2
+Line 7    best = 4
+Line 8    frequency = 2
+Line 5    count = 2
+Line 5    count = 1
+
+Run B
+Line 1    a = [7, 3, 3, 7]
+Line 2    best = 7
+Line 3    frequency = 0
+Line 5    count = 2
+Line 7    best = 7
+Line 8    frequency = 2
+Line 5    count = 2
+Line 5    count = 2
+Line 5    count = 2
+
+## Related examples
+
+- [Which middle values determine the median?](https://parthvevahare.github.io/Flowchart-Generator-/guides/median.html)
+- [How do weights change an average?](https://parthvevahare.github.io/Flowchart-Generator-/guides/weighted-mean.html)
+
+# How do weights change an average?
+
+Flowchart Generator · Python · Running statistics · Page 74 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/weighted-mean.html
+
+Multiply each observation by its corresponding nonnegative weight. Accumulate the products and weights separately, then divide by total weight. The lists must align and at least one weight must be positive for a defined result.
+
+## Python source
+
+```python
+a, w = [5, 9], [1, 3]
+total = 0
+weight = 0
+for i in range(len(a)):
+    total += a[i] * w[i]
+    weight += w[i]
+if weight > 0:
+    print(total / weight)
+else:
+    print("undefined")
+```
+
+## Checked outputs
+
+A. a, w = [5, 9], [1, 3] → 8.0
+B. Replace line 1 with a, w = [4, 8], [0, 0] → undefined
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for i in range(len(a)):    A: 2 iterations    B: 2 iterations
+7 · if weight > 0:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [5, 9], w = [1, 3]
+Line 2    total = 0
+Line 3    weight = 0
+Line 5    total = 5
+Line 6    weight = 1
+Line 5    total = 32
+Line 6    weight = 4
+
+Run B
+Line 1    a = [4, 8], w = [0, 0]
+Line 2    total = 0
+Line 3    weight = 0
+Line 5    total = 0
+Line 6    weight = 0
+Line 5    total = 0
+Line 6    weight = 0
+
+## Related examples
+
+- [How do you choose a mode when frequencies tie?](https://parthvevahare.github.io/Flowchart-Generator-/guides/mode.html)
+- [Why start a prefix sum list with zero?](https://parthvevahare.github.io/Flowchart-Generator-/guides/prefix-sums.html)
+
+# Why start a prefix sum list with zero?
+
+Flowchart Generator · Python · Running statistics · Page 75 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/prefix-sums.html
+
+Store the sum before any items as entry zero. Each new entry adds the next item to the previous sum. The difference of two entries then gives the sum between those two boundaries.
+
+## Python source
+
+```python
+a = [3, -1, 4]
+prefix = [0]
+for x in a:
+    prefix.append(prefix[-1] + x)
+print(prefix)
+```
+
+## Checked outputs
+
+A. a = [3, -1, 4] → [0, 3, 2, 6]
+B. Replace line 1 with a = [] → [0]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 3 iterations    B: 0 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [3, -1, 4]
+Line 2    prefix = [0]
+Line 4    prefix = [0, 3]
+Line 4    prefix = [0, 3, 2]
+Line 4    prefix = [0, 3, 2, 6]
+
+Run B
+Line 1    a = []
+Line 2    prefix = [0]
+
+## Related examples
+
+- [How do weights change an average?](https://parthvevahare.github.io/Flowchart-Generator-/guides/weighted-mean.html)
+- [How does a sliding average reuse the previous sum?](https://parthvevahare.github.io/Flowchart-Generator-/guides/moving-average.html)
+
+# How does a sliding average reuse the previous sum?
+
+Flowchart Generator · Python · Running statistics · Page 76 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/moving-average.html
+
+Add the incoming value and remove the value that just left the positive-width window. Emit an average only after a complete window exists. A short list produces an empty result.
+
+## Python source
+
+```python
+a, k = [1, 3, 5, 7], 2
+total = 0
+out = []
+for i in range(len(a)):
+    total += a[i]
+    if i >= k:
+        total -= a[i - k]
+    if i + 1 >= k:
+        out.append(total / k)
+print(out)
+```
+
+## Checked outputs
+
+A. a, k = [1, 3, 5, 7], 2 → [2.0, 4.0, 6.0]
+B. Replace line 1 with a, k = [5], 2 → []
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for i in range(len(a)):    A: 4 iterations    B: 1 iteration
+6 · if i >= k:    A: 2 true, 2 false    B: 0 true, 1 false
+8 · if i + 1 >= k:    A: 3 true, 1 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [1, 3, 5, 7], k = 2
+Line 2    total = 0
+Line 3    out = []
+Line 5    total = 1
+Line 5    total = 4
+Line 9    out = [2.0]
+Line 5    total = 9
+Line 7    total = 8
+Line 9    out = [2.0, 4.0]
+Line 5    total = 15
+Line 7    total = 12
+Line 9    out = [2.0, 4.0, 6.0]
+
+Run B
+Line 1    a = [5], k = 2
+Line 2    total = 0
+Line 3    out = []
+Line 5    total = 5
+
+## Related examples
+
+- [Why start a prefix sum list with zero?](https://parthvevahare.github.io/Flowchart-Generator-/guides/prefix-sums.html)
+- [How do you measure the longest streak of positive values?](https://parthvevahare.github.io/Flowchart-Generator-/guides/longest-streak.html)
+
+# How do you measure the longest streak of positive values?
+
+Flowchart Generator · Python · Running statistics · Page 77 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/longest-streak.html
+
+Extend the current streak on positive readings and reset it on zero or a negative reading. Keep a separate record of the longest streak so a late reset cannot erase an earlier peak.
+
+## Python source
+
+```python
+a = [1, 0, 2, 3, 4, -1]
+run = 0
+best = 0
+for x in a:
+    if x > 0:
+        run += 1
+        best = max(best, run)
+    else:
+        run = 0
+print(best)
+```
+
+## Checked outputs
+
+A. a = [1, 0, 2, 3, 4, -1] → 3
+B. Replace line 1 with a = [0, -1] → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for x in a:    A: 6 iterations    B: 2 iterations
+5 · if x > 0:    A: 4 true, 2 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [1, 0, 2, 3, 4, -1]
+Line 2    run = 0
+Line 3    best = 0
+Line 6    run = 1
+Line 7    best = 1
+Line 9    run = 0
+Line 6    run = 1
+Line 7    best = 1
+Line 6    run = 2
+Line 7    best = 2
+Line 6    run = 3
+Line 7    best = 3
+Line 9    run = 0
+
+Run B
+Line 1    a = [0, -1]
+Line 2    run = 0
+Line 3    best = 0
+Line 9    run = 0
+Line 9    run = 0
+
+## Related examples
+
+- [How does a sliding average reuse the previous sum?](https://parthvevahare.github.io/Flowchart-Generator-/guides/moving-average.html)
+- [How does Kadane’s algorithm handle an all-negative list?](https://parthvevahare.github.io/Flowchart-Generator-/guides/maximum-subarray.html)
+
+# How does Kadane’s algorithm handle an all-negative list?
+
+Flowchart Generator · Python · Running statistics · Page 78 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/maximum-subarray.html
+
+Start with the first element of a nonempty list. At each position, choose between extending the previous sum and starting again. Keeping the best nonempty sum separately preserves a negative answer when every item is negative.
+
+## Python source
+
+```python
+a = [-2, 4, -1, 3, -8]
+ending = a[0]
+best = ending
+for i in range(1, len(a)):
+    ending = max(a[i], ending + a[i])
+    best = max(best, ending)
+print(best)
+```
+
+## Checked outputs
+
+A. a = [-2, 4, -1, 3, -8] → 6
+B. Replace line 1 with a = [-4, -1, -3] → -1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · for i in range(1, len(a)):    A: 4 iterations    B: 2 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [-2, 4, -1, 3, -8]
+Line 2    ending = -2
+Line 3    best = -2
+Line 5    ending = 4
+Line 6    best = 4
+Line 5    ending = 3
+Line 6    best = 4
+Line 5    ending = 6
+Line 6    best = 6
+Line 5    ending = -2
+Line 6    best = 6
+
+Run B
+Line 1    a = [-4, -1, -3]
+Line 2    ending = -4
+Line 3    best = -4
+Line 5    ending = -1
+Line 6    best = -1
+Line 5    ending = -3
+Line 6    best = -1
+
+## Related examples
+
+- [How do you measure the longest streak of positive values?](https://parthvevahare.github.io/Flowchart-Generator-/guides/longest-streak.html)
+- [When does a reading set a new record?](https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html)
+
+# When does a reading set a new record?
+
+Flowchart Generator · Python · Running statistics · Page 79 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html
+
+Record the first observation in a nonempty series. Append later values only when they exceed the last recorded high. A tied reading keeps the current record and does not create a second entry.
+
+## Python source
+
+```python
+a = [3, 5, 5, 2, 7]
+records = [a[0]]
+for x in a:
+    if x > records[-1]:
+        records.append(x)
+print(records)
+```
+
+## Checked outputs
+
+A. a = [3, 5, 5, 2, 7] → [3, 5, 7]
+B. Replace line 1 with a = [8, 7, 6] → [8]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 5 iterations    B: 3 iterations
+4 · if x > records[-1]:    A: 2 true, 3 false    B: 0 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [3, 5, 5, 2, 7]
+Line 2    records = [3]
+Line 5    records = [3, 5]
+Line 5    records = [3, 5, 7]
+
+Run B
+Line 1    a = [8, 7, 6]
+Line 2    records = [8]
+
+## Related examples
+
+- [How does Kadane’s algorithm handle an all-negative list?](https://parthvevahare.github.io/Flowchart-Generator-/guides/maximum-subarray.html)
+- [How do you build a frequency table with fixed bins?](https://parthvevahare.github.io/Flowchart-Generator-/guides/histogram.html)
+
+# How do you build a frequency table with fixed bins?
+
+Flowchart Generator · Python · Running statistics · Page 80 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/histogram.html
+
+Allocate one counter per category. Use each category number as the index of the counter to increment. This version accepts only categories zero through three. Missing categories retain their zero counts.
+
+## Python source
+
+```python
+a = [2, 0, 3, 2]
+bins = [0, 0, 0, 0]
+for x in a:
+    bins[x] += 1
+print(bins)
+```
+
+## Checked outputs
+
+A. a = [2, 0, 3, 2] → [1, 0, 2, 1]
+B. Replace line 1 with a = [] → [0, 0, 0, 0]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 4 iterations    B: 0 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [2, 0, 3, 2]
+Line 2    bins = [0, 0, 0, 0]
+Line 4    bins = [0, 0, 1, 0], x = 2
+Line 4    bins = [1, 0, 1, 0], x = 0
+Line 4    bins = [1, 0, 1, 1], x = 3
+Line 4    bins = [1, 0, 2, 1], x = 2
+
+Run B
+Line 1    a = []
+Line 2    bins = [0, 0, 0, 0]
+
+## Related examples
+
+- [When does a reading set a new record?](https://parthvevahare.github.io/Flowchart-Generator-/guides/running-records.html)
+- [How do you calculate a mean for a possibly empty list?](https://parthvevahare.github.io/Flowchart-Generator-/guides/mean.html)
+
+# How do nested loops total a matrix?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 81 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-sum.html
+
+Visit one row at a time and add each entry to a shared accumulator. Initialize it outside both loops so earlier rows survive. Even rows of unequal length work because each row supplies its own items.
+
+## Python source
+
+```python
+a = [[1, 2], [3, 4]]
+total = 0
+for row in a:
+    for x in row:
+        total += x
+print(total)
+```
+
+## Checked outputs
+
+A. a = [[1, 2], [3, 4]] → 10
+B. Replace line 1 with a = [[], [2, 3]] → 5
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for row in a:    A: 2 iterations    B: 2 iterations
+4 · for x in row:    A: 4 iterations    B: 2 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2], [3, 4]]
+Line 2    total = 0
+Line 5    total = 1
+Line 5    total = 3
+Line 5    total = 6
+Line 5    total = 10
+
+Run B
+Line 1    a = [[], [2, 3]]
+Line 2    total = 0
+Line 5    total = 2
+Line 5    total = 5
+
+## Related examples
+
+- [How can a search leave two nested loops after one match?](https://parthvevahare.github.io/Flowchart-Generator-/guides/grid-search.html)
+- [Where should the accumulator reset for row sums?](https://parthvevahare.github.io/Flowchart-Generator-/guides/row-sums.html)
+
+# Where should the accumulator reset for row sums?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 82 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/row-sums.html
+
+Reset the sum inside the outer loop before reading a row. Append the sum after its inner loop completes. An empty row still contributes a zero, preserving the number of output entries.
+
+## Python source
+
+```python
+a = [[1, 2], [3, 4]]
+out = []
+for row in a:
+    total = 0
+    for x in row:
+        total += x
+    out.append(total)
+print(out)
+```
+
+## Checked outputs
+
+A. a = [[1, 2], [3, 4]] → [3, 7]
+B. Replace line 1 with a = [[], [5]] → [0, 5]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for row in a:    A: 2 iterations    B: 2 iterations
+5 · for x in row:    A: 4 iterations    B: 1 iteration
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2], [3, 4]]
+Line 2    out = []
+Line 4    total = 0
+Line 6    total = 1
+Line 6    total = 3
+Line 7    out = [3]
+Line 4    total = 0
+Line 6    total = 3
+Line 6    total = 7
+Line 7    out = [3, 7]
+
+Run B
+Line 1    a = [[], [5]]
+Line 2    out = []
+Line 4    total = 0
+Line 7    out = [0]
+Line 4    total = 0
+Line 6    total = 5
+Line 7    out = [0, 5]
+
+## Related examples
+
+- [How do nested loops total a matrix?](https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-sum.html)
+- [How do you total columns without transposing a matrix?](https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html)
+
+# How do you total columns without transposing a matrix?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 83 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html
+
+Allocate one counter per column of a nonempty rectangular matrix. Visit rows in order and add each item to the counter at its column index. The counters persist across the outer loop.
+
+## Python source
+
+```python
+a = [[1, 2], [3, 4]]
+totals = [0] * len(a[0])
+for row in a:
+    for j in range(len(row)):
+        totals[j] += row[j]
+print(totals)
+```
+
+## Checked outputs
+
+A. a = [[1, 2], [3, 4]] → [4, 6]
+B. Replace line 1 with a = [[2], [5], [1]] → [8]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for row in a:    A: 2 iterations    B: 3 iterations
+4 · for j in range(len(row)):    A: 4 iterations    B: 3 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2], [3, 4]]
+Line 2    totals = [0, 0]
+Line 5    j = 0, totals = [1, 0]
+Line 5    j = 1, totals = [1, 2]
+Line 5    j = 0, totals = [4, 2]
+Line 5    j = 1, totals = [4, 6]
+
+Run B
+Line 1    a = [[2], [5], [1]]
+Line 2    totals = [0]
+Line 5    j = 0, totals = [2]
+Line 5    j = 0, totals = [7]
+Line 5    j = 0, totals = [8]
+
+## Related examples
+
+- [Where should the accumulator reset for row sums?](https://parthvevahare.github.io/Flowchart-Generator-/guides/row-sums.html)
+- [How do you turn columns into rows?](https://parthvevahare.github.io/Flowchart-Generator-/guides/transpose.html)
+
+# How do you turn columns into rows?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 84 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/transpose.html
+
+Loop over column indices first, then visit every row at that column. Build a fresh output row on each outer pass. A nonempty rectangular matrix with two rows and three columns becomes three rows of two.
+
+## Python source
+
+```python
+a = [[1, 2, 3], [4, 5, 6]]
+out = []
+for j in range(len(a[0])):
+    column = []
+    for row in a:
+        column.append(row[j])
+    out.append(column)
+print(out)
+```
+
+## Checked outputs
+
+A. a = [[1, 2, 3], [4, 5, 6]] → [[1, 4], [2, 5], [3, 6]]
+B. Replace line 1 with a = [[7, 8]] → [[7], [8]]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for j in range(len(a[0])):    A: 3 iterations    B: 2 iterations
+5 · for row in a:    A: 6 iterations    B: 2 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2, 3], [4, 5, 6]]
+Line 2    out = []
+Line 4    column = []
+Line 6    column = [1]
+Line 6    column = [1, 4]
+Line 7    out = [[1, 4]]
+Line 4    column = []
+Line 6    column = [2]
+Line 6    column = [2, 5]
+Line 7    out = [[1, 4], [2, 5]]
+Line 4    column = []
+Line 6    column = [3]
+Line 6    column = [3, 6]
+Line 7    out = [[1, 4], [2, 5], [3, 6]]
+
+Run B
+Line 1    a = [[7, 8]]
+Line 2    out = []
+Line 4    column = []
+Line 6    column = [7]
+Line 7    out = [[7]]
+Line 4    column = []
+Line 6    column = [8]
+Line 7    out = [[7], [8]]
+
+## Related examples
+
+- [How do you total columns without transposing a matrix?](https://parthvevahare.github.io/Flowchart-Generator-/guides/column-sums.html)
+- [Why does the trace of a square matrix need only one loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-trace.html)
+
+# Why does the trace of a square matrix need only one loop?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 85 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-trace.html
+
+Read entries whose row and column indices match. A single counter supplies both indices, visiting the main diagonal exactly once. All other entries can change without affecting the sum.
+
+## Python source
+
+```python
+a = [[1, 8], [7, 4]]
+total = 0
+for i in range(len(a)):
+    total += a[i][i]
+print(total)
+```
+
+## Checked outputs
+
+A. a = [[1, 8], [7, 4]] → 5
+B. Replace line 1 with a = [[9]] → 9
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(a)):    A: 2 iterations    B: 1 iteration
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 8], [7, 4]]
+Line 2    total = 0
+Line 4    total = 1
+Line 4    total = 5
+
+Run B
+Line 1    a = [[9]]
+Line 2    total = 0
+Line 4    total = 9
+
+## Related examples
+
+- [How do you turn columns into rows?](https://parthvevahare.github.io/Flowchart-Generator-/guides/transpose.html)
+- [How do you sum both diagonals without counting the center twice?](https://parthvevahare.github.io/Flowchart-Generator-/guides/diagonal-sum.html)
+
+# How do you sum both diagonals without counting the center twice?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 86 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/diagonal-sum.html
+
+Use the row index for the main diagonal and its reflected index for the other diagonal of a square matrix. Add the second entry only when those indices differ. Odd sizes share a center.
+
+## Python source
+
+```python
+a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+total = 0
+for i in range(len(a)):
+    j = len(a) - 1 - i
+    total += a[i][i]
+    if i != j:
+        total += a[i][j]
+print(total)
+```
+
+## Checked outputs
+
+A. a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]] → 25
+B. Replace line 1 with a = [[1, 2], [3, 4]] → 10
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(a)):    A: 3 iterations    B: 2 iterations
+6 · if i != j:    A: 2 true, 1 false    B: 2 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+Line 2    total = 0
+Line 4    j = 2
+Line 5    total = 1
+Line 7    total = 4
+Line 4    j = 1
+Line 5    total = 9
+Line 4    j = 0
+Line 5    total = 18
+Line 7    total = 25
+
+Run B
+Line 1    a = [[1, 2], [3, 4]]
+Line 2    total = 0
+Line 4    j = 1
+Line 5    total = 1
+Line 7    total = 3
+Line 4    j = 0
+Line 5    total = 7
+Line 7    total = 10
+
+## Related examples
+
+- [Why does the trace of a square matrix need only one loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-trace.html)
+- [How many entries must a symmetry check compare?](https://parthvevahare.github.io/Flowchart-Generator-/guides/symmetric-matrix.html)
+
+# How many entries must a symmetry check compare?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 87 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/symmetric-matrix.html
+
+Compare each entry above the main diagonal with its reflected partner below it. Restrict the inner loop to columns greater than the row index. One mismatch is enough to exit both loops for a square matrix.
+
+## Python source
+
+```python
+a = [[1, 2], [2, 4]]
+ok = True
+for i in range(len(a)):
+    for j in range(i + 1, len(a)):
+        if a[i][j] != a[j][i]:
+            ok = False
+            break
+    if not ok:
+        break
+print(ok)
+```
+
+## Checked outputs
+
+A. a = [[1, 2], [2, 4]] → True
+B. Replace line 1 with a = [[1, 3], [2, 1]] → False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(a)):    A: 2 iterations    B: 1 iteration
+4 · for j in range(i + 1, len(a)):    A: 1 iteration    B: 1 iteration
+5 · if a[i][j] != a[j][i]:    A: 0 true, 1 false    B: 1 true, 0 false
+8 · if not ok:    A: 0 true, 2 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2], [2, 4]]
+Line 2    ok = True
+
+Run B
+Line 1    a = [[1, 3], [2, 1]]
+Line 2    ok = True
+Line 6    ok = False
+
+## Related examples
+
+- [How do you sum both diagonals without counting the center twice?](https://parthvevahare.github.io/Flowchart-Generator-/guides/diagonal-sum.html)
+- [Why does matrix multiplication use three loops?](https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-product.html)
+
+# Why does matrix multiplication use three loops?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 88 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-product.html
+
+Choose an output row and column with the outer loops. The innermost loop pairs one row with one column and sums their products. Use nonempty rectangular matrices where the first width equals the second height.
+
+## Python source
+
+```python
+a, b = [[1, 2], [3, 4]], [[5], [6]]
+out = []
+for row in a:
+    result = []
+    for j in range(len(b[0])):
+        total = 0
+        for k in range(len(row)):
+            total += row[k] * b[k][j]
+        result.append(total)
+    out.append(result)
+print(out)
+```
+
+## Checked outputs
+
+A. a, b = [[1, 2], [3, 4]], [[5], [6]] → [[17], [39]]
+B. Replace line 1 with a, b = [[2]], [[3, 4]] → [[6, 8]]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for row in a:    A: 2 iterations    B: 1 iteration
+5 · for j in range(len(b[0])):    A: 2 iterations    B: 2 iterations
+7 · for k in range(len(row)):    A: 4 iterations    B: 2 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2], [3, 4]], b = [[5], [6]]
+Line 2    out = []
+Line 4    result = []
+Line 6    total = 0
+Line 8    total = 5
+Line 8    total = 17
+Line 9    result = [17]
+Line 10    out = [[17]]
+Line 4    result = []
+Line 6    total = 0
+Line 8    total = 15
+Line 8    total = 39
+Line 9    result = [39]
+Line 10    out = [[17], [39]]
+
+Run B
+Line 1    a = [[2]], b = [[3, 4]]
+Line 2    out = []
+Line 4    result = []
+Line 6    total = 0
+Line 8    total = 6
+Line 9    result = [6]
+Line 6    total = 0
+Line 8    total = 8
+Line 9    result = [6, 8]
+Line 10    out = [[6, 8]]
+
+## Related examples
+
+- [How many entries must a symmetry check compare?](https://parthvevahare.github.io/Flowchart-Generator-/guides/symmetric-matrix.html)
+- [How do you flatten a list of rows in reading order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/flatten.html)
+
+# How do you flatten a list of rows in reading order?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 89 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/flatten.html
+
+Keep one output list for the entire traversal. Append items individually inside the inner loop. The outer loop handles row transitions and skips empty rows without adding placeholders.
+
+## Python source
+
+```python
+a = [[1, 2], [], [3]]
+out = []
+for row in a:
+    for x in row:
+        out.append(x)
+print(out)
+```
+
+## Checked outputs
+
+A. a = [[1, 2], [], [3]] → [1, 2, 3]
+B. Replace line 1 with a = [[], []] → []
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for row in a:    A: 3 iterations    B: 2 iterations
+4 · for x in row:    A: 3 iterations    B: 0 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 2], [], [3]]
+Line 2    out = []
+Line 5    out = [1]
+Line 5    out = [1, 2]
+Line 5    out = [1, 2, 3]
+
+Run B
+Line 1    a = [[], []]
+Line 2    out = []
+
+## Related examples
+
+- [Why does matrix multiplication use three loops?](https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-product.html)
+- [How can a search leave two nested loops after one match?](https://parthvevahare.github.io/Flowchart-Generator-/guides/grid-search.html)
+
+# How can a search leave two nested loops after one match?
+
+Flowchart Generator · Python · Matrices and nested loops · Page 90 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/grid-search.html
+
+Record the coordinates before leaving the inner loop. Test the saved row immediately afterward to decide whether to leave the outer loop too. The first match in row order wins, using zero-based coordinates.
+
+## Python source
+
+```python
+a, key = [[1, 7], [7, 2]], 7
+r, c = -1, -1
+for i in range(len(a)):
+    for j in range(len(a[i])):
+        if a[i][j] == key:
+            r, c = i, j
+            break
+    if r != -1:
+        break
+print(r, c)
+```
+
+## Checked outputs
+
+A. a, key = [[1, 7], [7, 2]], 7 → 0 1
+B. Replace line 1 with a, key = [[1], [2]], 3 → -1 -1
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(len(a)):    A: 1 iteration    B: 2 iterations
+4 · for j in range(len(a[i])):    A: 2 iterations    B: 2 iterations
+5 · if a[i][j] == key:    A: 1 true, 1 false    B: 0 true, 2 false
+8 · if r != -1:    A: 1 true, 0 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [[1, 7], [7, 2]], key = 7
+Line 2    c = -1, r = -1
+Line 6    c = 1, r = 0
+
+Run B
+Line 1    a = [[1], [2]], key = 3
+Line 2    c = -1, r = -1
+
+## Related examples
+
+- [How do you flatten a list of rows in reading order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/flatten.html)
+- [How do nested loops total a matrix?](https://parthvevahare.github.io/Flowchart-Generator-/guides/matrix-sum.html)
+
+# How does a sentinel end a sequence of inputs?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 91 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/sentinel-sum.html
+
+Test for the reserved stop value before adding each item. A break leaves the loop immediately, excluding both the sentinel and anything after it. Use this convention only if minus one is reserved.
+
+## Python source
+
+```python
+a = [3, 4, -1, 8]
+total = 0
+for x in a:
+    if x == -1:
+        break
+    total += x
+print(total)
+```
+
+## Checked outputs
+
+A. a = [3, 4, -1, 8] → 7
+B. Replace line 1 with a = [-1, 8] → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 3 iterations    B: 1 iteration
+4 · if x == -1:    A: 1 true, 2 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [3, 4, -1, 8]
+Line 2    total = 0
+Line 6    total = 3
+Line 6    total = 7
+
+Run B
+Line 1    a = [-1, 8]
+Line 2    total = 0
+
+## Related examples
+
+- [How does a greedy algorithm break a number into units?](https://parthvevahare.github.io/Flowchart-Generator-/guides/greedy-change.html)
+- [Where does continue send a loop that skips invalid readings?](https://parthvevahare.github.io/Flowchart-Generator-/guides/continue-filter.html)
+
+# Where does continue send a loop that skips invalid readings?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 92 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/continue-filter.html
+
+Send negative readings directly to the next iteration. Valid values reach the append step, including zero. In a for loop the iterator advances even when the rest of the body is skipped.
+
+## Python source
+
+```python
+a = [-1, 0, 4, -2]
+valid = []
+for x in a:
+    if x < 0:
+        continue
+    valid.append(x)
+print(valid)
+```
+
+## Checked outputs
+
+A. a = [-1, 0, 4, -2] → [0, 4]
+B. Replace line 1 with a = [-2, -3] → []
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for x in a:    A: 4 iterations    B: 2 iterations
+4 · if x < 0:    A: 2 true, 2 false    B: 2 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [-1, 0, 4, -2]
+Line 2    valid = []
+Line 6    valid = [0]
+Line 6    valid = [0, 4]
+
+Run B
+Line 1    a = [-2, -3]
+Line 2    valid = []
+
+## Related examples
+
+- [How does a sentinel end a sequence of inputs?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sentinel-sum.html)
+- [How do you cap retries while allowing early success?](https://parthvevahare.github.io/Flowchart-Generator-/guides/bounded-retry.html)
+
+# How do you cap retries while allowing early success?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 93 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/bounded-retry.html
+
+Count each attempt before testing its result. Break as soon as an attempt succeeds, otherwise continue up to the limit or the end of the available results. A success beyond the cap is ignored.
+
+## Python source
+
+```python
+results = [False, True, False]
+tries = 0
+done = False
+while tries < 3 and tries < len(results):
+    tries += 1
+    if results[tries - 1]:
+        done = True
+        break
+print(tries, done)
+```
+
+## Checked outputs
+
+A. results = [False, True, False] → 2 True
+B. Replace line 1 with results = [False, False, False, True] → 3 False
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+4 · while tries < 3 and tries < len(results):    A: 2 true, 0 false    B: 3 true, 1 false
+6 · if results[tries - 1]:    A: 1 true, 1 false    B: 0 true, 3 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    results = [False, True, False]
+Line 2    tries = 0
+Line 3    done = False
+Line 5    tries = 1
+Line 5    tries = 2
+Line 7    done = True
+
+Run B
+Line 1    results = [False, False, False, True]
+Line 2    tries = 0
+Line 3    done = False
+Line 5    tries = 1
+Line 5    tries = 2
+Line 5    tries = 3
+
+## Related examples
+
+- [Where does continue send a loop that skips invalid readings?](https://parthvevahare.github.io/Flowchart-Generator-/guides/continue-filter.html)
+- [How can Python represent a post-test loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/repeat-until.html)
+
+# How can Python represent a post-test loop?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 94 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/repeat-until.html
+
+Enter an unconditional loop and test the exit condition after the update. The body runs once even if the starting value already meets the target. The break provides the exit from the loop.
+
+## Python source
+
+```python
+x = 0
+while True:
+    x += 2
+    if x >= 5:
+        break
+print(x)
+```
+
+## Checked outputs
+
+A. x = 0 → 6
+B. Replace line 1 with x = 6 → 8
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+2 · while True:    A: 3 true, 0 false    B: 1 true, 0 false
+4 · if x >= 5:    A: 1 true, 2 false    B: 1 true, 0 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    x = 0
+Line 3    x = 2
+Line 3    x = 4
+Line 3    x = 6
+
+Run B
+Line 1    x = 6
+Line 3    x = 8
+
+## Related examples
+
+- [How do you cap retries while allowing early success?](https://parthvevahare.github.io/Flowchart-Generator-/guides/bounded-retry.html)
+- [How do you wrap a position around a circular list?](https://parthvevahare.github.io/Flowchart-Generator-/guides/cycle-index.html)
+
+# How do you wrap a position around a circular list?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 95 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/cycle-index.html
+
+Add each signed movement to the current zero-based position and reduce it modulo the positive list size. Moving left from zero wraps to the last position. Large moves can cross the boundary repeatedly.
+
+## Python source
+
+```python
+moves = [4, 3, -1]
+position = 0
+for move in moves:
+    position = (position + move) % 5
+print(position)
+```
+
+## Checked outputs
+
+A. moves = [4, 3, -1] → 1
+B. Replace line 1 with moves = [-1] → 4
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for move in moves:    A: 3 iterations    B: 1 iteration
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    moves = [4, 3, -1]
+Line 2    position = 0
+Line 4    position = 4
+Line 4    position = 2
+Line 4    position = 1
+
+Run B
+Line 1    moves = [-1]
+Line 2    position = 0
+Line 4    position = 4
+
+## Related examples
+
+- [How can Python represent a post-test loop?](https://parthvevahare.github.io/Flowchart-Generator-/guides/repeat-until.html)
+- [How does a two-state switch respond to events?](https://parthvevahare.github.io/Flowchart-Generator-/guides/toggle.html)
+
+# How does a two-state switch respond to events?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 96 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/toggle.html
+
+Invert the stored Boolean only when a press arrives. Ignored events preserve the previous state. Starting from off, an even number of presses returns the switch to off.
+
+## Python source
+
+```python
+events = ["press", "wait", "press"]
+on = False
+for event in events:
+    if event == "press":
+        on = not on
+print(on)
+```
+
+## Checked outputs
+
+A. events = ["press", "wait", "press"] → False
+B. Replace line 1 with events = ["press", "wait"] → True
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for event in events:    A: 3 iterations    B: 2 iterations
+4 · if event == "press":    A: 2 true, 1 false    B: 1 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    events = ['press', 'wait', 'press']
+Line 2    on = False
+Line 5    on = True
+Line 5    on = False
+
+Run B
+Line 1    events = ['press', 'wait']
+Line 2    on = False
+Line 5    on = True
+
+## Related examples
+
+- [How do you wrap a position around a circular list?](https://parthvevahare.github.io/Flowchart-Generator-/guides/cycle-index.html)
+- [How do you count upward threshold crossings?](https://parthvevahare.github.io/Flowchart-Generator-/guides/threshold-crossing.html)
+
+# How do you count upward threshold crossings?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 97 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/threshold-crossing.html
+
+Compare each reading with its predecessor. Count only transitions from below the threshold to at least the threshold. Consecutive readings at the threshold describe one arrival, and the first reading has no predecessor.
+
+## Python source
+
+```python
+a = [3, 5, 5, 2, 6]
+count = 0
+for i in range(1, len(a)):
+    if a[i - 1] < 5 and a[i] >= 5:
+        count += 1
+print(count)
+```
+
+## Checked outputs
+
+A. a = [3, 5, 5, 2, 6] → 2
+B. Replace line 1 with a = [5, 6, 7] → 0
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for i in range(1, len(a)):    A: 4 iterations    B: 2 iterations
+4 · if a[i - 1] < 5 and a[i] >= 5:    A: 2 true, 2 false    B: 0 true, 2 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    a = [3, 5, 5, 2, 6]
+Line 2    count = 0
+Line 5    count = 1
+Line 5    count = 2
+
+Run B
+Line 1    a = [5, 6, 7]
+Line 2    count = 0
+
+## Related examples
+
+- [How does a two-state switch respond to events?](https://parthvevahare.github.io/Flowchart-Generator-/guides/toggle.html)
+- [How does a stack handle removal when empty?](https://parthvevahare.github.io/Flowchart-Generator-/guides/stack-operations.html)
+
+# How does a stack handle removal when empty?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 98 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/stack-operations.html
+
+Push ordinary values onto the end of a list. Treat the reserved word pop as a removal request and check the stack first. A successful removal takes the most recently added value.
+
+## Python source
+
+```python
+events = [2, 4, "pop"]
+stack = []
+for event in events:
+    if event == "pop":
+        if len(stack) > 0:
+            stack.pop()
+    else:
+        stack.append(event)
+print(stack)
+```
+
+## Checked outputs
+
+A. events = [2, 4, "pop"] → [2]
+B. Replace line 1 with events = ["pop", 7] → [7]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for event in events:    A: 3 iterations    B: 2 iterations
+4 · if event == "pop":    A: 1 true, 2 false    B: 1 true, 1 false
+5 · if len(stack) > 0:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    events = [2, 4, 'pop']
+Line 2    stack = []
+Line 8    stack = [2]
+Line 8    stack = [2, 4]
+Line 6    stack = [2]
+
+Run B
+Line 1    events = ['pop', 7]
+Line 2    stack = []
+Line 8    stack = [7]
+
+## Related examples
+
+- [How do you count upward threshold crossings?](https://parthvevahare.github.io/Flowchart-Generator-/guides/threshold-crossing.html)
+- [How does a queue preserve arrival order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/queue-operations.html)
+
+# How does a queue preserve arrival order?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 99 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/queue-operations.html
+
+Append arrivals at the end and remove the first item on a serve event when the queue has entries. The reserved word serve represents an action. Removing from the front shifts the remaining list items.
+
+## Python source
+
+```python
+events = [2, 4, "serve"]
+queue = []
+for event in events:
+    if event == "serve":
+        if len(queue) > 0:
+            queue.pop(0)
+    else:
+        queue.append(event)
+print(queue)
+```
+
+## Checked outputs
+
+A. events = [2, 4, "serve"] → [4]
+B. Replace line 1 with events = ["serve", 7] → [7]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for event in events:    A: 3 iterations    B: 2 iterations
+4 · if event == "serve":    A: 1 true, 2 false    B: 1 true, 1 false
+5 · if len(queue) > 0:    A: 1 true, 0 false    B: 0 true, 1 false
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    events = [2, 4, 'serve']
+Line 2    queue = []
+Line 8    queue = [2]
+Line 8    queue = [2, 4]
+Line 6    queue = [4]
+
+Run B
+Line 1    events = ['serve', 7]
+Line 2    queue = []
+Line 8    queue = [7]
+
+## Related examples
+
+- [How does a stack handle removal when empty?](https://parthvevahare.github.io/Flowchart-Generator-/guides/stack-operations.html)
+- [How does a greedy algorithm break a number into units?](https://parthvevahare.github.io/Flowchart-Generator-/guides/greedy-change.html)
+
+# How does a greedy algorithm break a number into units?
+
+Flowchart Generator · Python · Loop exits and state changes · Page 100 of 100
+Source: https://parthvevahare.github.io/Flowchart-Generator-/guides/greedy-change.html
+
+Visit positive unit sizes in descending order. Integer division gives the number of whole units that fit and the remainder becomes the next input. Including one guarantees an exact result. Arbitrary unit systems may need fewer pieces with another strategy.
+
+## Python source
+
+```python
+amount = 26
+counts = []
+for unit in [10, 5, 1]:
+    counts.append(amount // unit)
+    amount %= unit
+print(counts)
+```
+
+## Checked outputs
+
+A. amount = 26 → [2, 1, 1]
+B. Replace line 1 with amount = 0 → [0, 0, 0]
+
+## Decisions and loops
+
+Counts show how often a test was true or false, or how many times a for loop entered its body. A break can leave a loop without a final false test.
+
+3 · for unit in [10, 5, 1]:    A: 3 iterations    B: 3 iterations
+
+## Trace
+
+The trace lists assignments and list updates in order. Line numbers refer to the source above. Loop variables advance implicitly.
+
+Run A
+Line 1    amount = 26
+Line 2    counts = []
+Line 4    counts = [2]
+Line 5    amount = 6
+Line 4    counts = [2, 1]
+Line 5    amount = 1
+Line 4    counts = [2, 1, 1]
+Line 5    amount = 0
+
+Run B
+Line 1    amount = 0
+Line 2    counts = []
+Line 4    counts = [0]
+Line 5    amount = 0
+Line 4    counts = [0, 0]
+Line 5    amount = 0
+Line 4    counts = [0, 0, 0]
+Line 5    amount = 0
+
+## Related examples
+
+- [How does a queue preserve arrival order?](https://parthvevahare.github.io/Flowchart-Generator-/guides/queue-operations.html)
+- [How does a sentinel end a sequence of inputs?](https://parthvevahare.github.io/Flowchart-Generator-/guides/sentinel-sum.html)

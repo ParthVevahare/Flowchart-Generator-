@@ -139,3 +139,41 @@ test('graph execution matches source for all tested branch and loop outcomes',()
    assert.deepEqual(actual,expected,'output order at input '+input);assert.equal(returned,result,'return at input '+input);
  }
 });
+test('long linear flows use ordered columns without changing statements or paths',async()=>{
+ const g=main('int main(){'+Array.from({length:22},(_,i)=>'printf("line '+i+'");').join('')+'return 0;}');
+ const folded=await FG.layout(g),single=await FG.layout(g,{foldLong:false});
+ assert.ok(folded.height<single.height*.7);
+ assert.ok(folded.width>single.width);
+ assert.deepEqual(folded.nodes.map(n=>n.t),single.nodes.map(n=>n.t));
+ assert.deepEqual(folded.edges.map(e=>[e.source,e.target]),g.edges.map(e=>[e.source,e.target]));
+ for(const edge of folded.edges){
+  const a=folded.nodes.find(n=>n.id===edge.source),b=folded.nodes.find(n=>n.id===edge.target);
+  assert.equal(edge.points[0].y,a.y+a.height);
+  assert.equal(edge.points.at(-1).y,b.y);
+  assert.ok(b.y>a.y||b.x>a.x);
+  for(let i=1;i<edge.points.length;i++){
+   const p=edge.points[i-1],q=edge.points[i];
+   assert.ok(p.x===q.x||p.y===q.y);
+   for(const n of folded.nodes){
+    assert.ok(Math.max(p.x,q.x)<=n.x||Math.min(p.x,q.x)>=n.x+n.width||
+     Math.max(p.y,q.y)<=n.y||Math.min(p.y,q.y)>=n.y+n.height);
+   }
+  }
+ }
+});
+test('wide characters and comma-separated arguments wrap within the text budget',async()=>{
+ const r=await FG.layout(main('int main(){printf("'+ '漢'.repeat(40)+'");return 0;}'));
+ const n=r.nodes.find(n=>n.k==='out');
+ assert.ok(n.lines.length>=3&&n.width<360);
+ assert.equal(n.lines.join('').match(/漢/g).length,40);
+ const call=await FG.layout(main('int main(){compute(firstAmount,secondAmount,thirdAmount,fourthAmount);return 0;}'));
+ const lines=call.nodes.find(n=>n.t.includes('compute')).lines;
+ assert.ok(lines.length>=2);
+ assert.ok(lines[0].endsWith(','));
+});
+test('parallel switch cases keep source order',async()=>{
+ const g=main('int main(){int n=0;switch(n){case 1:return 90;case 2:return 80;case 3:return 70;case 4:return 60;case 5:return 50;default:return 0;}}');
+ const r=await FG.layout(g);
+ const labels=r.edges.filter(e=>e.label).sort((a,b)=>a.labelPosition.x-b.labelPosition.x);
+ assert.deepEqual(labels.map(e=>e.label),['case 1','case 2','case 3','case 4','case 5','default']);
+});

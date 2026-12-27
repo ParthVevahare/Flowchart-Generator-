@@ -280,7 +280,7 @@ html[data-theme=dark]{--syntax-keyword:#c4a5ff;--syntax-string:#a8d594;--syntax-
     <div class="editor-bottom"><div class="editor-action"><button class="pri" id="go"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-flow"/></svg><span>Generate Flowchart</span></button><button id="view-flowchart" type="button" aria-controls="stage" hidden>View flowchart</button><span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div><details class="support-note"><summary>Supported syntax</summary><p id="editor-help">Tab and Shift+Tab move between controls. Ctrl/Command + ] inserts four spaces. Functions, assignments, input/output, conditions, loops, and C/Java switch statements. Unsupported syntax gets a line-specific error. Syntax checks do not execute your program or check variable types.</p></details></div>
   </section>
   <section class="card" id="pane" aria-labelledby="diagram-title">
-    <div class="panel-heading"><div><div class="panel-title"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-flow"/></svg><h2 id="diagram-title">Program flowchart</h2></div></div><div class="dd"><button id="exm" aria-expanded="false" aria-controls="mn"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-export"/></svg><span>Export</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-chevron"/></svg></button><div class="menu" id="mn" role="group" aria-label="Export options"><button id="ePng"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download PNG</span><small>This page</small></button><button id="eSvg"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download SVG</span><small>This page</small></button><button id="eA4"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Print PDF</span><small>A4 · All pages</small></button><button id="ePdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download PDF</span><small>Natural size</small></button><button id="cp"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-copy"/></svg><span>Copy image</span></button><button id="sh"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-share"/></svg><span>Share</span></button></div></div></div>
+    <div class="panel-heading"><div><div class="panel-title"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-flow"/></svg><h2 id="diagram-title">Program flowchart</h2></div></div><div class="dd"><button id="exm" aria-expanded="false" aria-controls="mn"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-export"/></svg><span>Export</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-chevron"/></svg></button><div class="menu" id="mn" role="group" aria-label="Export options"><button id="ePng"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download PNG</span><small>This page</small></button><button id="eSvg"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download SVG</span><small>This page</small></button><button id="eA4"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Print PDF</span><small>A4 · Auto orientation</small></button><button id="ePdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download PDF</span><small>Natural size</small></button><button id="cp"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-copy"/></svg><span>Copy image</span></button><button id="sh"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-share"/></svg><span>Share</span></button></div></div></div>
     <div class="diagram-toolbar" role="toolbar" aria-label="Flowchart tools"><div class="toolbar-group" role="group" aria-label="Diagram settings and explanations"><button id="diagram-settings-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="diagram-settings"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-filter"/></svg><span>Settings</span></button><button id="xp" aria-expanded="false" aria-controls="exp"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-algorithm"/></svg><span>Algorithm</span></button><button id="pcb" aria-expanded="false" aria-controls="ps"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-code"/></svg><span>Read pseudocode</span></button></div><div class="toolbar-group view-controls" role="group" aria-label="Canvas view"><button id="zo" class="icon-only" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-minus"/></svg></button><output id="zoom-level" aria-label="Zoom level">100%</output><button id="zi" class="icon-only" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-plus"/></svg></button><span class="divider" aria-hidden="true"></span><button id="fit" class="icon-only" aria-label="Fit" title="Fit entire flowchart"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-fit"/></svg></button><button id="fs" class="icon-only" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-expand"/></svg></button></div></div>
     <div id="page-nav" hidden>
       <div id="function-page" role="tablist" aria-label="Functions"></div>
@@ -307,12 +307,13 @@ html[data-theme=dark]{--syntax-keyword:#c4a5ff;--syntax-string:#a8d594;--syntax-
     <label class="settings-check"><input id="setting-optimizeCommon" type="checkbox"><span><strong class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-group"/></svg>Group simple statements</strong><small>Combine adjacent assignments into a single node. Calls and branches stay separate.</small></span></label>
     <label class="settings-check"><input id="setting-decorateLabels" type="checkbox"><span><strong class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-label"/></svg>Decorate edge labels</strong><small>Put branch labels in a pill for extra contrast.</small></span></label></fieldset>
     <fieldset><legend>Rendering</legend><div class="settings-grid">
-      <label class="settings-field"><span class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-palette"/></svg>Diagram theme</span><select id="setting-theme"><option value="classic">Classic</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="monochrome">Monochrome · print</option><option value="dark">Dark</option></select></label>
+      <label class="settings-field"><span class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-palette"/></svg>Diagram theme</span><select id="setting-theme"><option value="classic">Classic</option><option value="academic">Academic · black ink</option><option value="handwritten">Handwritten · ruled paper</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="monochrome">Monochrome · print</option><option value="dark">Dark</option></select></label>
       <label class="settings-field"><span class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-direction"/></svg>Direction</span><select id="setting-direction"><option value="DOWN">Top to bottom ↓</option><option value="RIGHT">Left to right →</option><option value="UP">Bottom to top ↑</option><option value="LEFT">Right to left ←</option></select></label>
       <label class="settings-field"><span class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-width"/></svg>Width scale</span><input id="setting-widthScale" type="number" min="0.7" max="2" step="0.1" inputmode="decimal" aria-describedby="settings-error"><small>0.7–2× · node width and text wrapping.</small></label>
       <label class="settings-field"><span class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-height"/></svg>Height scale</span><input id="setting-heightScale" type="number" min="0.7" max="2" step="0.1" inputmode="decimal" aria-describedby="settings-error"><small>0.7–2× · minimum node height.</small></label>
       <label class="settings-field"><span class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-font"/></svg>Font size</span><input id="setting-fontSize" type="number" min="10" max="24" step="0.5" inputmode="decimal" aria-describedby="settings-error"><small>10–24 px · diagrams retain natural proportions.</small></label>
-    </div><label class="settings-check"><input id="setting-compact" type="checkbox"><span><strong class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-compact"/></svg>Compact layout</strong><small>Reduce space between nodes while preserving readable text.</small></span></label></fieldset>
+    </div><label class="settings-check"><input id="setting-foldLong" type="checkbox"><span><strong class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-direction"/></svg>Wrap long sequences into columns</strong><small>Read down each column, then follow the arrow to the next. Applies to straight top-to-bottom flows.</small></span></label>
+    <label class="settings-check"><input id="setting-compact" type="checkbox"><span><strong class="setting-label"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-setting-compact"/></svg>Compact layout</strong><small>Reduce space between nodes while preserving readable text.</small></span></label></fieldset>
     <p id="settings-error" role="alert" hidden></p>
   </div>
   <div class="settings-actions"><button id="settings-reset" type="button">Reset to defaults</button><div><button id="settings-cancel" type="button">Cancel</button><button id="settings-apply" type="submit" class="pri">Apply settings</button></div></div>
@@ -335,8 +336,8 @@ html[data-theme=dark]{--syntax-keyword:#c4a5ff;--syntax-string:#a8d594;--syntax-
 <script src="code-colors.js?v=923a24621561"></script>
 <script src="vendor/elk.bundled.js?v=cbf61b0182e9"></script>
 <script src="guide-examples.js?v=b8a03b8c3968"></script>
-<script src="diagram-settings.js?v=7070afa10fb4"></script>
-<script src="flowchart.js?v=15aab963dba6"></script>
+<script src="diagram-settings.js?v=bf5fc2e24fc7"></script>
+<script src="flowchart.js?v=8f66232b81c1"></script>
 <script src="diagram-export.js?v=4c1dfdcb97e3"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -650,8 +651,25 @@ function pd(p){p=p.filter((q,i)=>!i||q[0]!=p[i-1][0]||q[1]!=p[i-1][1]);let d=`M$
 for(let i=1;i<p.length-1;i++){const a=p[i-1],b=p[i],c=p[i+1],r=Math.min(9,Math.hypot(b[0]-a[0],b[1]-a[1])/2,Math.hypot(c[0]-b[0],c[1]-b[1])/2),v=u([b[0]-a[0],b[1]-a[1]]),w=u([c[0]-b[0],c[1]-b[1]]);d+=`L${b[0]-v[0]*r},${b[1]-v[1]*r}Q${b},${b[0]+w[0]*r},${b[1]+w[1]*r}`}return d+`L${p[p.length-1]}`}
 function pill(t,x,y,options,palette){
   const size=Math.max(10.5,options.fontSize*.84),w=Array.from(t).length*size+16,h=size+10;
-  const decoration=options.decorateLabels?`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="8.5" fill="${palette.pill}" stroke="${palette.pillBorder}"/>`:'';
+  const decoration=options.decorateLabels&&options.theme!=='academic'?`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="8.5" fill="${palette.pill}" stroke="${palette.pillBorder}"/>`:`<rect x="${x-w/2+3}" y="${y-h/2}" width="${w-6}" height="${h}" fill="${palette.background}"/>`;
   return`${decoration}<text x="${x}" y="${y+size*.35}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${palette.muted}" font-family="system-ui,sans-serif">${esc(t)}</text>`;
+}
+// Bow the stroke slightly between anchors. Keep every corner and port fixed.
+function inkShape(n){
+  const {x,y,w,h,cx}=n,cy=y+h/2;
+  if(n.k==='term'){
+    const r=Math.min(h/2,w/2);
+    return `<path d="M${x+r} ${y} Q${cx} ${y+1.5} ${x+w-r} ${y} a${r} ${h/2} 0 0 1 0 ${h} Q${cx} ${y+h-2} ${x+r} ${y+h} a${r} ${h/2} 0 0 1 0 ${-h}Z"/>`;
+  }
+  const slant=['in','out'].includes(n.k)?16:0;
+  const pts=n.k==='dec'?[[cx,y],[x+w,cy],[cx,y+h],[x,cy]]:
+    [[x+slant,y],[x+w,y],[x+w-slant,y+h],[x,y+h]];
+  let d='M'+pts[0];
+  pts.forEach(([ax,ay],i)=>{
+    const [bx,by]=pts[(i+1)%4],bend=Math.sin(x+y+i*8)*1.8;
+    d+=`Q${(ax+bx)/2+bend},${(ay+by)/2-bend} ${bx},${by}`;
+  });
+  return `<path d="${d}Z" stroke-linejoin="round"/>`;
 }
 function drawN(n,options,palette){
   const cy=n.y+n.h/2,role=n.k==='in'||n.k==='out'?'io':n.k==='brk'||n.k==='cnt'?'jump':n.k;
@@ -661,6 +679,8 @@ function drawN(n,options,palette){
   else if(n.k==='dec')sh=`<polygon points="${n.cx},${y} ${x+w},${cy} ${n.cx},${y+h} ${x},${cy}" stroke-linejoin="round"/>`;
   else if(n.k==='in'||n.k==='out')sh=`<polygon points="${x+16},${y} ${x+w},${y} ${x+w-16},${y+h} ${x},${y+h}" stroke-linejoin="round"/>`;
   else sh=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`;
+  if(options.theme==='handwritten')sh=inkShape(n);
+  if(options.theme==='academic'&&n.k!=='term')sh=sh.replace('rx="2"','rx="0"');
   const ex=n.k==='call'?`<path d="M${x+10} ${y}V${y+h}M${x+w-10} ${y}V${y+h}" stroke="${s}" stroke-width="1.2"/>`:'';
   const lh=n.lineHeight||LH,y0=cy-(n.L.length-1)*lh/2+options.fontSize*.32;
   const tx=n.L.map((l,i)=>`<tspan x="${n.cx}" y="${y0+i*lh}">${esc(l)}</tspan>`).join('');
@@ -691,22 +711,36 @@ async function buildProgram(program,preferences) {
     const placed=await FlowGraph.layout(f,options);
     panels.push({...placed,panelW:Math.max(280,placed.width+24),panelH:placed.height+72});
   }
-  const defs='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="'+palette.edge+'"/></marker></defs>';
+  const hand=options.theme==='handwritten';
+  const paper=hand?'<pattern id="rules" width="12" height="24" patternUnits="userSpaceOnUse"><path d="M0 23.5H12" stroke="#cfdeed" stroke-width=".75"/></pattern>':'';
+  const defs='<defs>'+paper+'<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="'+palette.edge+'"/></marker></defs>';
   const pages=panels.map((p,i)=>{
     const characters=Array.from(p.heading),maxTitle=Math.max(12,Math.floor((p.panelW-32)/14));
     // Budget a full font-size per character, including wide glyphs such as W.
     // The full signature remains in the title; visible text stays in its panel.
     const heading=esc(characters.length>maxTitle?characters.slice(0,maxTitle-1).join('')+'…':p.heading);
     const label=p.initialization?'INITIALIZATION':p.isEntry?'PROGRAM ENTRY':!graph.entry&&i===0?'FUNCTION ROOT (NO ENTRY POINT)':'FUNCTION DEFINITION';
-    const edges=p.edges.map(e=>'<path data-edge="'+e.id+'" d="'+pd(e.points.map(q=>[q.x,q.y]))+'" fill="none" stroke="'+palette.edge+'" stroke-width="1.5" marker-end="url(#ar)"/>').join('');
+    // A parallelogram meets its horizontal centreline 8px inside its box.
+    const ioNodes=new Set(p.nodes.filter(n=>n.k==='in'||n.k==='out').map(n=>n.id));
+    function connector(e){
+      const points=e.points.map(q=>[q.x,q.y]);
+      for(const [id,i,j] of [[e.source,0,1],[e.target,points.length-1,points.length-2]]){
+        const end=points[i],adjacent=points[j];
+        if(ioNodes.has(id)&&end[1]===adjacent[1])end[0]+=8*Math.sign(end[0]-adjacent[0]);
+      }
+      return pd(points);
+    }
+    const edges=p.edges.map(e=>'<path data-edge="'+e.id+'" d="'+connector(e)+'" fill="none" stroke="'+palette.edge+'" stroke-width="1.5" marker-end="url(#ar)"/>').join('');
     const labels=p.edges.filter(e=>e.label).map(e=>{const l=e.labelPosition;return l?pill(e.displayLabel,l.x+l.width/2,l.y+l.height/2,options,palette):'';}).join('');
     const nodes=p.nodes.map(n=>{
       const refs=n.calls.filter(name=>names.has(name));callCount+=refs.length;
       const reference=refs.map(name=>'<g data-call="'+esc(p.name+'->'+name)+'"><title>'+esc('Calls '+name+'(); execution resumes here after the helper returns.')+'</title></g>').join('');
       return '<g data-node="'+n.id+'" data-kind="'+n.k+'"><title>'+esc(n.t+' (line '+n.line+')')+'</title>'+reference+drawN({...n,L:n.lines,w:n.width,h:n.height,cx:n.x+n.width/2},options,palette)+'</g>';
     }).join('');
-    const section=`<g data-function="${esc(p.name)}">
-      <rect width="${p.panelW}" height="${p.panelH}" fill="${palette.background}"/>
+    const font=hand?' font-family="Segoe Print, Bradley Hand, Comic Sans MS, cursive"':'';
+    const ruling=hand?`<rect width="${p.panelW}" height="${p.panelH}" fill="url(#rules)"/><path d="M7 0V${p.panelH}" stroke="#e9b8b0"/>`:'';
+    const section=`<g data-function="${esc(p.name)}"${font}>
+      <rect width="${p.panelW}" height="${p.panelH}" fill="${palette.background}"/>${ruling}
       <text x="16" y="39" font-size="18" font-weight="700" fill="${palette.text}"><title>${esc(p.heading)}</title>${heading}</text>
       <g font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="${palette.muted}">
         <text x="16" y="13" letter-spacing=".7">${label}</text>

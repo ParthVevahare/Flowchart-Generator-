@@ -6,8 +6,12 @@
   'use strict';
   const key='flowchart:diagram-settings:v1';
   const defaults=Object.freeze({trueLabel:'Yes',falseLabel:'No',optimizeCommon:true,decorateLabels:true,
-    theme:'classic',widthScale:1,heightScale:1,direction:'DOWN',fontSize:12.5,compact:false});
+    theme:'classic',widthScale:1,heightScale:1,direction:'DOWN',fontSize:12.5,compact:false,foldLong:true});
   const palettes=Object.freeze({
+    academic:{background:'#ffffff',panel:'#ffffff',border:'#111111',text:'#000000',muted:'#111111',edge:'#000000',pill:'#ffffff',pillBorder:'#000000',
+      ...Object.fromEntries(['start','stop','p','call','io','dec','ret','jump'].map(k=>[k,['#ffffff','#000000']]))},
+    handwritten:{background:'#fffdf5',panel:'#fffdf5',border:'#9aafca',text:'#19396b',muted:'#32517b',edge:'#234b84',pill:'#fffdf5',pillBorder:'#6382ab',
+      start:['#e5f4e8','#27614d'],stop:['#fbe6df','#913f39'],p:['#fffdf5','#234b84'],call:['#f2efff','#60518c'],io:['#ebf6ff','#234b84'],dec:['#fff5c8','#80561c'],ret:['#fffdf5','#234b84'],jump:['#fffdf5','#234b84']},
     classic:{background:'#ffffff',panel:'#fafbff',border:'#e2e8f0',text:'#0f172a',muted:'#475569',edge:'#64748b',pill:'#ffffff',pillBorder:'#cbd5e1',
       start:['#edf6f0','#82a68e'],stop:['#f0f2f6','#9ca7b8'],p:['#eef3fa','#8ca6c9'],call:['#efedfb','#8d82ce'],io:['#eef7f5','#80aaa0'],dec:['#faf5e9','#c5ad76'],ret:['#f6f3ee','#b8a78c'],jump:['#f1f3f6','#9ba7b8']},
     ocean:{background:'#f4faff',panel:'#ffffff',border:'#bfd9ed',text:'#123247',muted:'#3c5e76',edge:'#446c89',pill:'#e5f4ff',pillBorder:'#8ab9d8',
@@ -29,7 +33,8 @@
       theme:Object.hasOwn(palettes,v.theme)?v.theme:defaults.theme,
       widthScale:number('widthScale',.7,2),heightScale:number('heightScale',.7,2),
       direction:['DOWN','UP','RIGHT','LEFT'].includes(v.direction)?v.direction:defaults.direction,
-      fontSize:number('fontSize',10,24),compact:typeof v.compact==='boolean'?v.compact:defaults.compact};
+      fontSize:number('fontSize',10,24),foldLong:typeof v.foldLong==='boolean'?v.foldLong:defaults.foldLong,
+      compact:typeof v.compact==='boolean'?v.compact:defaults.compact};
   }
   function load(storage){try{return normalize(JSON.parse(storage.getItem(key)));}catch(e){return normalize(null);}}
   function save(storage,value){try{storage.setItem(key,JSON.stringify(normalize(value)));return true;}catch(e){return false;}}

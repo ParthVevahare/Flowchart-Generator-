@@ -182,28 +182,104 @@
     const ordered=entry?[entry,...fns.filter(f=>f!==entry)]:fns;
     return{entry:entry?.name||null,functions:ordered.map(f=>buildFunction(f,program,f===entry,names,options))};
   }
-  function wrap(text,limit){
+  // Use the same font budget for wrapping and sizing, including wide glyphs.
+  function advance(c,hand){
+    if(c.codePointAt(0)>127)return 1.1;
+    return hand?(/[MW@%#&]/.test(c)?1.2:.79):.65;
+  }
+  function wrap(text,budget,hand){
     const lines=[];
     for(const row of text.split('\n')){
-      let rest=Array.from(row);
-      while(rest.length>limit){
-        let cut=rest.lastIndexOf(' ',limit);if(cut<limit/3)cut=limit;
-        lines.push(rest.slice(0,cut).join(''));rest=rest.slice(cut);if(rest[0]===' ')rest.shift();
+      const chars=Array.from(row);
+      if(!chars.length)lines.push('');
+      for(let start=0;start<chars.length;){
+        let end=start,width=0,cut=0;
+        while(end<chars.length&&width+advance(chars[end],hand)<=budget+.001){
+          const c=chars[end++];
+          width+=advance(c,hand);
+          // Prefer argument and expression boundaries over splitting identifiers.
+          if(width>=budget*.42&&(/[ ,;]/.test(c)||/[+*/=|&-]/.test(c)&&!/[=|&+>-]/.test(chars[end]||'')))cut=end;
+        }
+        if(end<chars.length&&cut)end=cut;
+        lines.push(chars.slice(start,end).join('').trimEnd());
+        start=end;
       }
-      lines.push(rest.join(''));
     }
     return lines;
   }
   function geometry(n,options){
-    const decision=n.k==='dec',io=n.k==='in'||n.k==='out',fontSize=options.fontSize;
-    const lineHeight=17*fontSize/12.5,scale=fontSize/12.5;
-    const lines=wrap(n.t,Math.max(12,Math.floor((decision?22:36)*options.widthScale)));
-    // Fallback fonts can use a full em for CJK/emoji. Counting every glyph as
-    // a narrow Latin monospace character lets translated strings escape nodes.
-    const textWidth=Math.max(...lines.map(l=>Array.from(l).reduce((w,c)=>w+(c.codePointAt(0)>127?1.05:.65),0)))*fontSize;
+    const decision=n.k==='dec',io=n.k==='in'||n.k==='out',fontSize=options.fontSize,hand=options.theme==='handwritten';
+    const lineHeight=(hand?22:17)*fontSize/12.5,scale=fontSize/12.5;
+    const lines=wrap(n.t,Math.max(12,Math.floor((decision?21:34)*options.widthScale))*.65,hand);
+    const textWidth=Math.max(...lines.map(l=>Array.from(l).reduce((w,c)=>w+advance(c,hand),0)))*fontSize;
     return{...n,lines,fontSize,lineHeight,
       width:decision?Math.max(172*options.widthScale,textWidth*2+36*scale):Math.max(130*options.widthScale,textWidth+(io?64:40)*scale),
       height:decision?Math.max(90*options.heightScale,lines.length*lineHeight*2+34*scale):Math.max(44*options.heightScale,lines.length*lineHeight+28*scale)};
+  }
+  // Only fold a verified linear path. Each column reads top-to-bottom.
+  // The connector back to the top runs in a dedicated gutter.
+  function columns(graph,nodes,outgoing,gap){
+    if(nodes.length<12||graph.edges.length!==nodes.length-1||
+       nodes.some(n=>n.k==='dec')||graph.edges.some(e=>e.label))return;
+    const byId=new Map(nodes.map(n=>[n.id,n])),order=[];
+    for(let id=graph.entry;id;){
+      const edges=outgoing.get(id);
+      if(edges.length>1||order.length>=nodes.length)return;
+      order.push(byId.get(id));id=edges[0]?.target;
+    }
+    if(order.length!==nodes.length)return;
+    const gutter=52,margin=26;
+    const total=order.reduce((sum,n)=>sum+n.height+gap,0);
+    const widest=Math.max(...nodes.map(n=>n.width));
+    const count=Math.min(8,Math.floor(nodes.length/5),Math.round(Math.sqrt(total/(1.35*(widest+gutter)))));
+    if(count<2)return;
+    const gutters=new Map();
+    let x=margin,height=0,index=0,remaining=total;
+    for(let col=0;col<count;col++){
+      const target=remaining/(count-col),group=[];
+      let used=0;
+      while(index<order.length-(count-col-1)){
+        const next=order[index],size=next.height+gap;
+        if(group.length&&col<count-1&&used+size/2>target)break;
+        group.push(next);used+=size;index++;
+      }
+      remaining-=used;
+      const width=Math.max(...group.map(n=>n.width));
+      let y=margin;
+      for(const n of group){n.x=x+(width-n.width)/2;n.y=y;y+=n.height+gap;}
+      gutters.set(group.at(-1).id,x+width+gutter/2);
+      height=Math.max(height,y-gap+margin);
+      x+=width+gutter;
+    }
+    const edges=graph.edges.map(e=>{
+      const a=byId.get(e.source),b=byId.get(e.target);
+      const start={x:a.x+a.width/2,y:a.y+a.height},end={x:b.x+b.width/2,y:b.y};
+      const points=[start];
+      if(end.y<start.y){
+        const mid=gutters.get(a.id);
+        points.push({x:start.x,y:start.y+17},{x:mid,y:start.y+17},{x:mid,y:9},{x:end.x,y:9});
+      }
+      return {...e,feedback:false,points:[...points,end]};
+    });
+    return {...graph,nodes,edges,width:x-gutter+margin,height};
+  }
+  // Count interior crossings, excluding branches sharing a junction.
+  function crossings(layout){
+    const horizontal=[],vertical=[];
+    for(const edge of layout.edges){
+      const s=edge.sections[0],pts=[s.startPoint,...(s.bendPoints||[]),s.endPoint];
+      for(let i=1;i<pts.length;i++){
+        const a=pts[i-1],b=pts[i];
+        (a.y===b.y?horizontal:vertical).push({a,b,edge});
+      }
+    }
+    let count=0;
+    for(const h of horizontal)for(const v of vertical){
+      if(h.edge===v.edge)continue;
+      if(v.a.x>Math.min(h.a.x,h.b.x)&&v.a.x<Math.max(h.a.x,h.b.x)&&
+         h.a.y>Math.min(v.a.y,v.b.y)&&h.a.y<Math.max(v.a.y,v.b.y))count++;
+    }
+    return count;
   }
   let engine;
   async function layout(graph,preferences){
@@ -216,7 +292,13 @@
       engine=new ELKClass();
     }
     const nodes=graph.nodes.map(n=>geometry(n,options)),byId=new Map(nodes.map(n=>[n.id,n]));
-    const outgoing=new Map(nodes.map(n=>[n.id,graph.edges.filter(e=>e.source===n.id)]));
+    const outgoing=new Map(nodes.map(n=>[n.id,[]]));
+    for(const e of graph.edges)outgoing.get(e.source).push(e);
+    const gap=options.compact?22:nodes.length>=12?27:34;
+    if(options.foldLong&&options.direction==='DOWN'){
+      const folded=columns(graph,nodes,outgoing,gap);
+      if(folded)return folded;
+    }
     const active=new Set(),seen=new Set(),feedback=new Set();
     function visit(id){
       seen.add(id);active.add(id);
@@ -237,19 +319,42 @@
       return{id:e.id,sources:[back?e.target+'_'+(e.source===e.target?ports.incoming:ports.back):e.source+'_'+from],targets:[back?e.source+'_'+ports.back:e.target+'_'+ports.incoming],
         ...(label?{labels:[{id:e.id+'_label',text:label,width:Math.max(32,Array.from(label).length*labelSize+16),height:labelSize+12}]}:{})};
     });
-    const result=await engine.layout({id:'root',layoutOptions:{
+    const layoutOptions={
       'elk.algorithm':'layered','elk.direction':options.direction,'elk.edgeRouting':'ORTHOGONAL',
       'elk.padding':'[top=20,left=24,bottom=20,right=24]',
-      'elk.spacing.nodeNode':String(options.compact?22:36),'elk.layered.spacing.nodeNodeBetweenLayers':String(options.compact?28:48),
-      'elk.spacing.edgeNode':'18','elk.spacing.edgeEdge':'12',
+      'elk.spacing.nodeNode':String(options.compact?22:32),'elk.layered.spacing.nodeNodeBetweenLayers':String(gap),
+      'elk.spacing.edgeNode':'16','elk.spacing.edgeEdge':'12',
+      'elk.layered.spacing.edgeNodeBetweenLayers':'14',
+      'elk.layered.spacing.edgeEdgeBetweenLayers':'12',
+      'elk.layered.crossingMinimization.strategy':'LAYER_SWEEP',
       'elk.layered.considerModelOrder.strategy':'NODES_AND_EDGES',
       'elk.layered.nodePlacement.bk.fixedAlignment':'BALANCED',
+      'elk.layered.crossingMinimization.forceNodeModelOrder':String(nodes.some(n=>n.switch)),
       'elk.randomSeed':'7'
-    },children,edges});
+    };
+    // ELK can attach coordinates to its input. Keep candidate routes independent.
+    const route=opts=>engine.layout({id:'root',layoutOptions:opts,
+      children:children.map(node=>({...node,ports:node.ports.map(port=>({...port}))})),
+      edges:edges.map(edge=>({...edge,...(edge.labels?{labels:edge.labels.map(l=>({...l}))}:{})}))});
+    let result=await route(layoutOptions);
+    // Bound the extra layout pass to small, genuinely crossed diagrams.
+    if(edges.length<=100&&nodes.some(n=>n.k==='dec')){
+      const before=crossings(result);
+      if(before){
+        const alternative=await route({...layoutOptions,
+          'elk.layered.considerModelOrder.strategy':'NONE',
+          'elk.layered.crossingMinimization.greedySwitch.type':'TWO_SIDED',
+          'elk.layered.thoroughness':'12','elk.randomSeed':'23'});
+        if(crossings(alternative)<before)result=alternative;
+      }
+    }
     const placed=result.children.map(n=>({...byId.get(n.id),x:n.x,y:n.y}));
     const routed=result.edges.map((e,i)=>{
       const s=e.sections?.[0];if(!s)throw new Error('Layout engine did not route an execution path');
-      const points=[s.startPoint,...(s.bendPoints||[]),s.endPoint];
+      // Remove subpixel floating-point noise from orthogonal segments.
+      const points=[s.startPoint,...(s.bendPoints||[]),s.endPoint].map(({x,y})=>({
+        x:Math.round(x*1e6)/1e6,y:Math.round(y*1e6)/1e6
+      }));
       if(feedback.has(e.id))points.reverse();
       return{...graph.edges[i],displayLabel:Settings.displayLabel(graph.edges[i],options),feedback:feedback.has(e.id),points,labelPosition:e.labels?.[0]};
     });

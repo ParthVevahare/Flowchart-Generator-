@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src blob: 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Shared diagram · Flowchart Generator</title>
+<link rel="icon" href="assets/logo-light.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#192239;font:14px/1.5 system-ui;display:grid;height:100dvh;grid-template-rows:auto 1fr}
+header{display:flex;gap:12px;align-items:center;padding:14px 20px;background:white;border-bottom:1px solid #dde3ee;flex-wrap:wrap}
+header img{width:32px}header a{margin-left:auto;color:#4c45be;font-weight:600}
+main{display:grid;place-items:center;min-height:0;overflow:auto;padding:16px;background:radial-gradient(#d9dfeb 1px,transparent 1px) 0 0/20px 20px}
+#diagram{box-shadow:0 4px 20px #14204212;max-height:100%;max-width:100%;object-fit:contain}
+main{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+main.large{display:block;text-align:center}main.large #diagram{max-height:none;max-width:none}
+button{border:1px solid #d7ddeb;background:white;padding:7px 12px;cursor:pointer;border-radius:8px;color:#343c50}
+[hidden]{display:none}
+</style>
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header><img alt="" src="assets/logo-light.svg"><strong>Read-only diagram</strong><button id="zoom" hidden>Actual size</button><a href="./">Open generator</a></header>
+<main><p id="message" role="status">Opening diagram…</p><img alt="Shared flowchart" id="diagram" hidden></main>
+</body></html>

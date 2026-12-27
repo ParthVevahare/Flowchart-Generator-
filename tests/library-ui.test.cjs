@@ -178,3 +178,28 @@ test('account creation records the choice only on submission and can retry a fai
   await p.locator('#cloud-create').click();await p.locator('#cloud-signup').waitFor({state:'hidden'});
   assert.equal(await p.evaluate(()=>localStorage.getItem('preference-alice')),'false');
 });
+test('saved diagram history is opt-in and isolated by program and account',async t=>{
+ const p=await open(t);p.setDefaultTimeout(7000);
+ await login(p,false);
+ const program=async n=>{
+  if(!await p.isVisible('#library-panel'))await p.click('#library-toggle');
+  await p.fill('#library-search','Program '+n);
+  await p.getByRole('button',{name:'Open Program '+n,exact:true}).click();
+  await p.waitForFunction(x=>document.getElementById('program-title').value==='Program '+x,n);
+ };
+ await program(200);
+ await p.click('#history-open');await p.check('.keep-versions input');await p.click('#modal-close');
+ await p.fill('#ta','int main(){return 81234;}');await p.click('#program-save');
+ await p.waitForFunction(()=>document.getElementById('cloud-status').textContent==='Saved to cloud');
+ await p.fill('#ta','int main(){return 123;}');await p.click('#program-save');
+ await p.waitForFunction(()=>document.getElementById('cloud-status').textContent==='Saved to cloud');
+ await program(201);await p.click('#history-open');
+ assert.doesNotMatch(await p.textContent('#modal-content'),/81234/);
+ assert.equal(await p.isChecked('.keep-versions input'),false);
+ await p.click('#modal-close');await program(200);await p.click('#history-open');
+ assert.match(await p.textContent('#modal-content'),/81234/);
+ await p.evaluate(()=>window.changeAccount('bob'));
+ assert.ok(await p.isHidden('#studio-modal'));
+ await p.click('#library-close');await p.click('#history-open');
+ assert.doesNotMatch(await p.textContent('#modal-content'),/81234/);
+});

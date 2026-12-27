@@ -17,9 +17,12 @@ for(const [i,lang] of ['c','c','c','python','python','java'].entries()) {
     const program=parse(EX[i],lang);
     assert.ok(program.fns.length);
     assert.ok(pseudo(program).length>20);
-    const unified=await buildProgram(program);
-    assert.equal((unified.inner.match(/data-function=/g)||[]).length,program.fns.length);
-    assert.ok(!/NaN|Infinity/.test(unified.inner));
+    const {pages}=await buildProgram(program);
+    assert.equal(pages.length,program.fns.length);
+    for(const page of pages){
+      assert.equal((page.inner.match(/data-function=/g)||[]).length,1);
+      assert.doesNotMatch(page.inner,/NaN|Infinity/);
+    }
   });
 }
 const valid=[
@@ -51,9 +54,9 @@ int main(void) {
   return 0;
 }`,'c');
   const chart=await buildProgram(program);
-  assert.match(chart.inner,/data-call="main-&gt;advance"/);
-  assert.match(chart.inner,/node-&gt;value/);
-  assert.doesNotMatch(chart.inner,/typedef struct Node/);
+  assert.match(chart.pages[0].inner,/data-call="main-&gt;advance"/);
+  assert.match(chart.pages[0].inner,/node-&gt;value/);
+  assert.doesNotMatch(chart.pages[0].inner,/typedef struct Node/);
   assert.match(pseudo(program),/DECLARE first : Node/);
 });
 
@@ -130,8 +133,8 @@ test('callback members named like built-ins or helpers avoid false chart links',
   const chart=await buildProgram(parse(`int run(int n) { return n; }
 struct Ops { int (*printf)(int); int (*run)(int); };
 int main(void) { struct Ops ops = { .printf = run, .run = run }; ops.printf(3); int (*run)(int) = ops.run; return run(ops.run(1)); }`,'c'));
-  assert.doesNotMatch(chart.inner,/Output:|data-call="main-&gt;run"/);
-  assert.match(chart.inner,/ops\.printf/);
+  assert.doesNotMatch(chart.pages[0].inner,/Output:|data-call="main-&gt;run"/);
+  assert.match(chart.pages[0].inner,/ops\.printf/);
 });
 test('deeply nested named aggregate members validate within the parser limits',()=>{
   const members=Array.from({length:40}).reduce(text=>'struct { '+text+' } nested;', 'int value;');
@@ -172,21 +175,21 @@ test('HTML has no Question Bank or emoji',()=>{
   assert.doesNotMatch(html,/Question\s*Bank|PracticeBank|practice-room|practice-data/i);
   assert.doesNotMatch(html,/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/u);
 });
-test('all functions share one chart with explicit call links',async()=>{
+test('each function has its own page with explicit call links',async()=>{
   const p=parse('int twice(int n){return n*2;} int main(){int n=twice(4);printf("%d",n);return 0;}','c');
   const chart=await buildProgram(p);
-  assert.equal(chart.functionCount,2);
-  assert.match(chart.inner,/data-function="main"/);
-  assert.match(chart.inner,/data-function="twice"/);
-  assert.match(chart.inner,/data-call="main-&gt;twice"/);
+  assert.equal(chart.pages.length,2);
+  assert.match(chart.pages[0].inner,/data-function="main"/);
+  assert.match(chart.pages[1].inner,/data-function="twice"/);
+  assert.match(chart.pages[0].inner,/data-call="main-&gt;twice"/);
   assert.equal(chart.callCount,1);
   assert.equal(p.fns[0].body[0].k,'p','renderer must not mutate the parser AST');
 });
 test('recursive functions render once and link back to themselves',async()=>{
   const chart=await buildProgram(parse('int factorial(int n){if(n<=1)return 1;return n*factorial(n-1);} int main(){int x=factorial(5);return 0;}','c'));
-  assert.equal(chart.functionCount,2);
+  assert.equal(chart.pages.length,2);
   assert.equal(chart.callCount,2);
-  assert.match(chart.inner,/data-call="factorial-&gt;factorial"/);
+  assert.match(chart.pages[1].inner,/data-call="factorial-&gt;factorial"/);
 });
 test('function names inside strings do not create call links',async()=>{
   const chart=await buildProgram(parse('void helper(){} int main(){printf("helper()");return 0;}','c'));
@@ -194,8 +197,8 @@ test('function names inside strings do not create call links',async()=>{
 });
 test('definitions alone are not mislabeled as an executed Python program',async()=>{
   const chart=await buildProgram(parse('def main():\n    print("hello")','python'));
-  assert.match(chart.inner,/FUNCTION ROOT \(NO ENTRY POINT\)/);
-  assert.doesNotMatch(chart.inner,/PROGRAM ENTRY/);
+  assert.match(chart.pages[0].inner,/FUNCTION ROOT \(NO ENTRY POINT\)/);
+  assert.doesNotMatch(chart.pages[0].inner,/PROGRAM ENTRY/);
 });
 test('function count and deeply nested expressions have explicit limits',()=>{
   assert.throws(()=>parse(Array.from({length:21},(_,i)=>'void f'+i+'(){}').join(' '),'c'),e=>/20 functions/.test(e.m));
@@ -212,8 +215,8 @@ for (const [language, source] of require('./fixtures/advanced.cjs')) {
   test('advanced program produces all three outputs for ' + language, async () => {
     const program = parse(source, language);
     const chart = await buildProgram(program);
-    assert.match(chart.inner, /data-function=/);
-    assert.doesNotMatch(chart.inner, /NaN|Infinity/);
+    assert.match(chart.pages[0].inner, /data-function=/);
+    assert.doesNotMatch(chart.pages[0].inner, /NaN|Infinity/);
     assert.ok(pseudo(program).includes('RETURN'));
     for (const fn of program.fns) {
       assert.ok(vm.runInContext('algorithmFor', context)(fn, program, false).steps.length);
@@ -342,8 +345,8 @@ test('async loop break bypasses else and generator expression remains lazy sourc
 test('JDBC fields and nested resources reach every generator',async()=>{
   const source=fs.readFileSync(path.join(__dirname,'fixtures/JdbcExample.java'),'utf8');
   const program=parse(source,'java'),chart=await buildProgram(program);
-  assert.match(chart.inner,/rs.next/);
-  assert.match(chart.algText,/executeUpdate/);
+  assert.match(chart.pages[0].inner,/rs.next/);
+  assert.match(chart.pages[0].algText,/executeUpdate/);
   assert.match(pseudo(program),/close rs/i);
   assert.match(pseudo(program),/jdbc:example:demo/);
 });

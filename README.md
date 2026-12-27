@@ -16,7 +16,7 @@ Use Node.js 24.12+ for the full suite. Run `npm ci`, `npm test`, `npm run test:u
 
 - Paste code or choose an example, open **Language and examples** (the sliders button) when needed, and choose **Generate Flowchart** (Ctrl/Cmd + Enter).
 - The source editor colors keywords, strings, comments, numbers and function names for C/C++, Python and Java. Highlighting follows the selected or detected language and adapts to light/dark mode. Editing and copying preserve the exact original source.
-- The complete program appears on one naturally sized canvas. Its entry point and helper functions each have a labeled section. Calls to known helpers use subprocess shapes; hover over a node for its call references. `RETURN` resumes at the calling step. Recursive functions are drawn once, and helper references are not drawn as execution paths between functions.
+- Each function gets its own naturally sized page, starting with the entry point when present. Use the function picker or arrows to switch pages. PDF includes every page. PNG, SVG and the algorithm follow the selected function. Pseudocode covers the whole program. Calls to known helpers use subprocess shapes; hover over a node for its call references. `RETURN` resumes at the calling step. Recursive functions are drawn once, and helper references are not drawn as execution paths between functions.
 - Zoom, fit, pan, or enter fullscreen. When the canvas has keyboard focus, use `+`/`-` to zoom, `0` to fit, and arrow keys to pan.
 - Algorithm and pseudocode panels cover all functions. Export the complete chart as SVG, PNG, or PDF.
 - Exports follow the diagram’s natural proportions with no fixed A4 frame. SVG keeps full vector dimensions; PNG renders at up to 300 DPI within browser memory limits (8,192 pixels per side and 24 million pixels); PDF uses a custom page matching the diagram. Large diagrams retain their natural text size; use SVG for full detail beyond raster limits.
@@ -62,7 +62,7 @@ Requires Node.js 22 or later for the dependency-free regression suite:
 node --test tests/core.test.cjs
 ```
 
-Run `npm test` for the full core, graph and library checks. The suite covers all built-in examples, valid and invalid syntax, language detection, control-flow context, combined function charts, recursive calls, renderer isolation from the parsed program, branch joins, nested transfers, switch fallthrough, graph/source execution comparisons and layout geometry.
+Run `npm test` for the full core, graph and library checks. The suite covers all built-in examples, valid and invalid syntax, language detection, control-flow context, separate function pages, recursive calls, renderer isolation from the parsed program, branch joins, nested transfers, switch fallthrough, graph/source execution comparisons and layout geometry.
 
 ## Generation pipeline
 

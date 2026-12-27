@@ -346,7 +346,7 @@ test('long function headings stay inside their natural diagram sections',async t
  const p=await open(t),name='W'.repeat(45);
  await p.locator('#ta').fill('int '+name+'(){return 1;}int main(){return 0;}');await p.locator('#go').click();
  await p.waitForFunction(()=>document.getElementById('chart-state').textContent==='Program mapped');
- await p.selectOption('#function-page','1');
+ await p.getByRole('tab').nth(1).click();
  const bounds=await p.evaluate(()=>[...document.querySelectorAll('#stage [data-function]')].map(g=>{
    const rect=g.querySelector('rect').getBBox(),title=g.querySelector('text').getBBox();
    return{left:title.x,right:title.x+title.width,width:rect.width};
@@ -416,7 +416,7 @@ test('JDBC example generates class initialization, resource cleanup and an SVG d
   await page.locator('#go').click();
   await page.waitForFunction(()=>document.querySelector('#chart-state').textContent==='Program mapped');
   assert.equal(await page.locator('#vp [data-function]').count(),1);
-  assert.equal(await page.locator('#function-page option').count(),2);
+  assert.equal(await page.locator('#function-page button').count(),2);
   assert.match(await page.locator('#exb').textContent(),/close rs/i);
   assert.match(await page.locator('#psb').textContent(),/SQLException/);
   await page.locator('#exm').click();
@@ -440,6 +440,12 @@ test('function navigation isolates images and PDF includes every page in entry o
   await p.waitForSelector('#function-page');
   assert.ok(await p.isDisabled('#prev-page'));
   assert.equal(await p.getAttribute('#vp [data-function]','data-function'),'main');
+  const tabs=p.getByRole('tab');
+  assert.equal(await tabs.count(),2);
+  await tabs.first().press('ArrowRight');
+  assert.equal(await tabs.last().getAttribute('aria-selected'),'true');
+  await tabs.last().press('Home');
+  assert.equal(await tabs.first().getAttribute('aria-selected'),'true');
   await p.click('#next-page');
   assert.ok(await p.isDisabled('#next-page'));
   assert.equal(await p.getAttribute('#vp [data-function]','data-function'),'twice');
@@ -460,6 +466,16 @@ test('function navigation isolates images and PDF includes every page in entry o
   assert.equal(result.formats.length,2);
   assert.deepEqual(result.formats,result.expected);
   assert.deepEqual(result.images,result.expected);
+  await p.click('#exm');
+  const printDownload=p.waitForEvent('download');
+  await p.click('#eA4');
+  assert.equal((await printDownload).suggestedFilename(),'program-A4.pdf');
+  const print=await p.evaluate(()=>({formats,images}));
+  assert.deepEqual(print.formats,[[210,297],[210,297]]);
+  print.images.forEach(([w,h],i)=>{
+    assert.ok(w<=186.001&&h<=273.001);
+    assert.ok(Math.abs(w/h-result.expected[i][0]/result.expected[i][1])<1e-6);
+  });
   await p.fill('#ta','int main(){}');
   assert.ok(await p.isHidden('#page-nav'));
 });

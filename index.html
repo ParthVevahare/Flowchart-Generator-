@@ -1055,19 +1055,17 @@ ta.onkeydown=e=>{
 };
 function apply(){if(vp)vp.setAttribute('transform',`translate(${V.x} ${V.y}) scale(${V.k})`);$('zoom-level').textContent=Math.round(V.k*100)+'%'}
 const VIEW_MIN=.0001,VIEW_MAX=16;
-function positionChart(minScale){
+function fit(){
   const c=charts[cur];if(!c)return;
   const r=stage.getBoundingClientRect();if(r.width<=0||r.height<=0)return;
   const padding=Math.min(16,Math.max(8,Math.min(r.width,r.height)*.02));
   const scaleToFit=Math.min((r.width-2*padding)/c.b.w,(r.height-2*padding)/c.b.h);
-  const k=Math.min(VIEW_MAX,Math.max(minScale,scaleToFit));
+  const k=Math.min(VIEW_MAX,Math.max(VIEW_MIN,scaleToFit));
   V.k=k;
   V.x=Math.max(padding,(r.width-c.b.w*k)/2)-c.b.x*k;
   V.y=Math.max(padding,(r.height-c.b.h*k)/2)-c.b.y*k;
   apply();
 }
-function fit(){positionChart(VIEW_MIN);}
-function showReadableView(){positionChart(charts.length>1 ? .72 : 1);}
 function zoomAt(cx,cy,f){const r=stage.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,nk=Math.min(VIEW_MAX,Math.max(VIEW_MIN,V.k*f));V.x=px-(px-V.x)*nk/V.k;V.y=py-(py-V.y)*nk/V.k;V.k=nk;apply()}
 const chartTools=['zo','zi','fit','xp','pcb','exm','ePng','eSvg','eA4','ePdf','cp','sh','cpa','cpp'];
 function setChartTools(enabled){
@@ -1101,7 +1099,7 @@ function show(i,description) {
   $('next-page').disabled=i===charts.length-1;
   const imageLabel=charts.length===1?'Complete program flowchart':c.disp+' flowchart, page '+(i+1)+' of '+charts.length;
   stage.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(imageLabel)}" aria-describedby="chart-description" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"><desc id="chart-description">${esc(description)}</desc><g id="vp"><rect width="${c.W}" height="${c.H}" fill="${c.background||'#fff'}"/>${c.inner}</g></svg>`;
-  vp=$('vp');$('exb').innerHTML=c.ex;setChartTools(true);$('cpa').disabled=!c.algText;showReadableView();
+  vp=$('vp');$('exb').innerHTML=c.ex;setChartTools(true);$('cpa').disabled=!c.algText;fit();
 }
 function showErr(e,hint){
 const m=e&&e.m?e.m:'Unexpected error: '+(e&&e.message||e);
@@ -1203,8 +1201,8 @@ $('exs').onchange=e=>{
 $('zi').onclick=()=>{const r=stage.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.25)};
 $('zo').onclick=()=>{const r=stage.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,.8)};$('fit').onclick=fit;
 $('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('pane').requestFullscreen&&$('pane').requestFullscreen();
-document.addEventListener('fullscreenchange',showReadableView);
-window.addEventListener('resize',showReadableView);
+document.addEventListener('fullscreenchange',fit);
+window.addEventListener('resize',fit);
 function pnl(id,btn){
   const panel=$(id),wasOpen=panel.style.display==='block';
   ['exp','ps'].forEach(key=>$(key).style.display='none');

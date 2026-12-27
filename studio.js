@@ -183,7 +183,7 @@ window.Studio=(()=>{
     ta.parentElement.classList.remove('matched');
   }
   function invalidated(){
-    pointers.clear();gesture=null;stage.classList.remove('dragging');
+    gesture?.preview?.clear();pointers.clear();gesture=null;stage.classList.remove('dragging');
     editTicket++;clearTimeout(autoTimer);stopTrace(false);
     if(modal.open&&modalOwner!=='offline')modal.close();
     data=null;source='';language='';undo=[];back=[];editing=false;
@@ -249,7 +249,7 @@ window.Studio=(()=>{
     const entry=back.pop();if(!entry)return;
     show(entry.index);if(entry.id)selectNode(entry.id,true);
   };
-  function selectNode(id,focus=false,fromCode=false){
+  function selectNode(id,focus=false,fromCode=false,keepView=false){
     const n=model()?.nodes.find(n=>n.id===id);
     if(!n)return;
     resetSelection();selected=id;nodeElement(id)?.classList.add('node-selected');
@@ -266,6 +266,7 @@ window.Studio=(()=>{
         if(i>=0&&i!==cur)$('call-destinations').append(action('Open '+call+' →',()=>visit(i)));
       }
     }
+    if(keepView)return;
     if(!open&&!trace&&V.k<1){
       const c=charts[cur];
       if(c.H*V.k<=stage.clientHeight+65&&c.W*V.k<=stage.clientWidth+1)fit();
@@ -397,15 +398,30 @@ window.Studio=(()=>{
     if(editing){editHint();if(id)selectNode(id);}
   }
   $('studio-edit').onclick=toggleEdit;
-  function commit(layout,id){
+  function replacePage(index,page,move){
+    const before=charts[index],keepView=!!move&&index===cur;
+    if(keepView){
+      // Layout coordinates are normalized to new bounds on each move.
+      // Cancel that shift, including changes to the page's centering margin.
+      const a=before.layout.nodes.find(n=>n.id===move.id);
+      const b=page.layout.nodes.find(n=>n.id===move.id);
+      V.x+=(before.offset.x+a.x+move.dx-page.offset.x-b.x)*V.k;
+      V.y+=(before.offset.y+a.y+move.dy-page.offset.y-b.y)*V.k;
+    }
+    charts=charts.slice();charts[index]=page;data.pages=charts;
+    show(index,undefined,keepView);
+  }
+  function commit(layout,id,move){
     const page=data.makePage(layout,cur);
-    undo.push({index:cur,page:charts[cur]});if(undo.length>30)undo.shift();
-    charts=charts.slice();charts[cur]=page;data.pages=charts;
-    show(cur);selectNode(id);fit();
+    undo.push({index:cur,page:charts[cur],move});if(undo.length>30)undo.shift();
+    replacePage(cur,page,move);
+    selectNode(id,false,false,!!move);
   }
   $('node-undo').onclick=()=>{
     const last=undo.pop();if(!last)return;
-    editTicket++;charts=charts.slice();charts[last.index]=last.page;data.pages=charts;show(last.index);
+    editTicket++;
+    const m=last.move;
+    replacePage(last.index,last.page,m&&{id:m.id,dx:-m.dx,dy:-m.dy});
   };
   function rename(){
     const page=charts[cur],id=selected;
@@ -438,6 +454,36 @@ window.Studio=(()=>{
   // Pointer capture keeps drags continuous when the pointer leaves the canvas.
   // Never let a pointer that panned, pinched or cancelled turn into a click.
   const pointers=new Map();let gesture=null;
+  function dragPreview({page,id}){
+    const node=nodeElement(id),route=DiagramEdit.previewDrag(page.layout,id);
+    const links=new Map();
+    for(const edge of page.layout.edges){
+      if(edge.source!==id&&edge.target!==id)continue;
+      const path=vp.querySelector('[data-edge="'+edge.id+'"]');
+      const label=vp.querySelector('[data-edge-label="'+edge.id+'"]');
+      links.set(edge.id,{path,original:path.getAttribute('d'),label,pos:edge.labelPosition});
+    }
+    let frame=0,dx,dy;
+    function paint(){
+      frame=0;
+      node.setAttribute('transform','translate('+dx+' '+dy+')');
+      for(const edge of route(dx,dy)){
+        const {path,label,pos}=links.get(edge.id),next=edge.labelPosition;
+        path.setAttribute('d',page.connector(edge));
+        if(label&&next)label.setAttribute('transform','translate('+(next.x-pos.x)+' '+(next.y-pos.y)+')');
+      }
+    }
+    return {
+      update(x,y){dx=x;dy=y;if(!frame)frame=requestAnimationFrame(paint);},
+      clear(){
+        cancelAnimationFrame(frame);
+        node.removeAttribute('transform');
+        for(const {path,original,label} of links.values()){
+          path.setAttribute('d',original);label?.removeAttribute('transform');
+        }
+      }
+    };
+  }
   stage.addEventListener('selectstart',e=>e.preventDefault());
   stage.addEventListener('dragstart',e=>e.preventDefault());
   stage.onpointerdown=e=>{
@@ -449,7 +495,7 @@ window.Studio=(()=>{
     if(pointers.size===1){
       gesture={id,x:e.clientX,y:e.clientY,moved:false,page:charts[cur],drag:editing&&id};
     }else if(gesture){
-      nodeElement(gesture.id)?.removeAttribute('transform');gesture.moved=true;gesture.drag=false;
+      gesture.preview?.clear();gesture.preview=null;gesture.moved=true;gesture.drag=false;
     }
   };
   stage.onpointermove=e=>{
@@ -461,7 +507,8 @@ window.Studio=(()=>{
     if(pointers.size===1){
       if(gesture.drag){
         const dx=(x-gesture.x)/V.k,dy=(y-gesture.y)/V.k;
-        nodeElement(gesture.id)?.setAttribute('transform','translate('+dx+' '+dy+')');
+        gesture.preview??=dragPreview(gesture);
+        gesture.preview.update(dx,dy);
       }else{V.x+=x-old.x;V.y+=y-old.y;apply();}
     }else if(pointers.size===2){
       const other=[...pointers].find(([k])=>k!==e.pointerId)[1];
@@ -474,12 +521,13 @@ window.Studio=(()=>{
     if(!pointers.delete(e.pointerId)||pointers.size)return;
     const end=gesture;gesture=null;stage.classList.remove('dragging');
     if(!end||end.page!==charts[cur])return;
-    if(end.drag)nodeElement(end.id)?.removeAttribute('transform');
+    end.preview?.clear();
     if(e.type!=='pointerup'||trace)return;
     if(!end.moved&&Math.hypot(e.clientX-end.x,e.clientY-end.y)>=4)return;
     if(end.moved){
       if(end.drag){
-        try{commit(DiagramEdit.move(end.page.layout,end.id,(e.clientX-end.x)/V.k,(e.clientY-end.y)/V.k),end.id);}
+        const id=end.id,dx=(e.clientX-end.x)/V.k,dy=(e.clientY-end.y)/V.k;
+        try{commit(DiagramEdit.move(end.page.layout,id,dx,dy),id,{id,dx,dy});}
         catch(err){toast(err.message);}
       }
       return;
@@ -517,6 +565,7 @@ window.Studio=(()=>{
     pause();trace=null;frame=0;
     $('trace').hidden=true;$('playback').hidden=true;$('trace-values').replaceChildren();
     $('trace-message').textContent='';$('trace-input').value='';
+    $('trace-error').textContent='';$('trace-output').textContent='';
     $('trace-stack').hidden=true;$('trace-stack').textContent='';
     $('simulate').setAttribute('aria-expanded','false');
     stage.querySelectorAll('.edge-active').forEach(e=>e.classList.remove('edge-active'));
@@ -533,15 +582,15 @@ window.Studio=(()=>{
     if(row.edge)vp.querySelector('[data-edge="'+row.edge+'"]')?.classList.add('edge-active');
     $('trace-seek').value=frame;
     const stack=$('trace-stack');
-    stack.hidden=row.stack.length===1;
+    stack.hidden=charts.length===1;
     stack.textContent=row.stack.join('  →  ');
     stack.title=stack.textContent;
     $('trace-count').textContent=(frame+1)+' / '+trace.rows.length;
     $('trace-prev').disabled=frame===0;$('trace-next').disabled=frame===trace.rows.length-1;
     const last=frame===trace.rows.length-1;
     const caption='L'+row.line+' · '+row.statement.replaceAll('\n',' · ')+(row.note?' → '+row.note:'');
-    $('trace-message').textContent=last&&trace.error?trace.error:caption;
-    $('trace-message').classList.toggle('studio-error',last&&!!trace.error);
+    $('trace-message').textContent=caption;
+    $('trace-output').textContent=last?trace.output:'';
     const values=$('trace-values');values.replaceChildren();
     for(const [name,v] of row.vars){
       const chip=el('code',name+' = '+(v===undefined?'—':String(v)));
@@ -561,9 +610,9 @@ window.Studio=(()=>{
     resetSelection();trace={rows:[]};
     $('trace').hidden=false;$('simulate').setAttribute('aria-expanded','true');
     $('trace-message').classList.remove('studio-error');
-    const entry=charts.find(c=>c.isEntry)||charts[cur];
+    const entry=charts.find(c=>c.isEntry);
     $('trace-message').textContent=data.advanced?'Simulation doesn’t support this syntax.':
-      'Start at '+entry.name;
+      entry?'Program · '+entry.name+'()':'No entry point · Running '+charts[cur].name+'() only';
     $('trace-run').disabled=!!data.advanced;
     $('trace-table').disabled=true;
     $('trace-input').focus({preventScroll:true});fit();
@@ -579,20 +628,20 @@ window.Studio=(()=>{
     $('trace-table').disabled=!trace.rows.length;
     $('trace-seek').max=Math.max(0,trace.rows.length-1);
     $('trace-values').replaceChildren();resetSelection();
+    $('trace-output').textContent='';
+    $('trace-error').textContent=trace.error?(trace.rows.length?'Trace stopped · ':'')+trace.error:'';
+    $('trace').scrollTop=0;
     if(trace.rows.length){
       if(cur!==index)show(index);
       renderFrame(0);fit();
     }else{
-      $('trace-message').textContent=trace.error||'No steps to show.';
-      $('trace-message').classList.add('studio-error');
-    }
-    if(trace.error&&trace.rows.length){
-      $('trace-message').textContent='Partial trace · '+trace.error;
-      $('trace-message').classList.add('studio-error');
+      $('trace-message').textContent=trace.error?'':'No steps to show.';
+      $('trace-stack').hidden=true;
     }
   };
   $('trace-input').oninput=()=>{
-    if(!trace?.rows.length)return;
+    if(!trace?.rows.length&&!trace?.error)return;
+    $('trace-error').textContent='';$('trace-output').textContent='';
     pause();trace={rows:[]};resetSelection();
     stage.querySelectorAll('.edge-active').forEach(e=>e.classList.remove('edge-active'));
     $('trace-stack').hidden=true;$('playback').hidden=true;$('trace-values').replaceChildren();

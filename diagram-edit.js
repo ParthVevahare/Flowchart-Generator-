@@ -49,11 +49,12 @@
     }
     return candidates.sort((a,b)=>b.len-a.len)[0]?.candidate;
   }
-  function route(edge,old,updated,boxes){
+  function route(edge,old,updated,boxes,preview=false){
     const [a,s]=endpoints(old.get(edge.source),updated.get(edge.source),edge.points[0]);
     const [b,t]=endpoints(old.get(edge.target),updated.get(edge.target),edge.points.at(-1));
     const xs=new Set([(s.x+t.x)/2,s.x,t.x]),ys=new Set([(s.y+t.y)/2,s.y,t.y]);
-    for(const box of boxes){
+    // Limit the search during a drag. The drop still checks every route.
+    if(!preview||boxes.length<=40)for(const box of boxes){
       xs.add(box.x-8);xs.add(box.x+box.width+8);
       ys.add(box.y-8);ys.add(box.y+box.height+8);
     }
@@ -75,8 +76,30 @@
     }
     for(const x of xs)attempt([point(x,s.y),point(x,t.y)]);
     for(const y of ys)attempt([point(s.x,y),point(t.x,y)]);
+    if(!best&&preview){
+      // While crossing an obstacle keep both arrow ends attached.
+      const points=[a,s,point((s.x+t.x)/2,s.y),point((s.x+t.x)/2,t.y),t,b];
+      return {...edge,points,labelPosition:edge.labelPosition&&labelOn(points,edge.labelPosition,[])};
+    }
     if(!best)throw Error('No clear connector here. Try moving closer or to the other side.');
     return {...edge,points:best.points,labelPosition:best.labelPosition};
+  }
+  function previewDrag(layout,id){
+    const old=new Map(layout.nodes.map(n=>[n.id,n])),updated=new Map(old);
+    const node=old.get(id),fixed=[],connected=[];
+    for(const edge of layout.edges)(edge.source===id||edge.target===id?connected:fixed).push(edge);
+    const obstacles=layout.nodes.filter(n=>n!==node).map(n=>pad(n,5));
+    for(const e of fixed)if(e.labelPosition)obstacles.push(pad(e.labelPosition,2));
+    return (dx,dy)=>{
+      const moved={...node,x:node.x+dx,y:node.y+dy};
+      updated.set(id,moved);
+      const boxes=[...obstacles,pad(moved,5)];
+      return connected.map(e=>{
+        const result=route(e,old,updated,boxes,true);
+        if(result.labelPosition)boxes.push(pad(result.labelPosition,2));
+        return result;
+      });
+    };
   }
   function move(layout,id,dx,dy){
     if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.max(Math.abs(dx),Math.abs(dy))>20000)throw Error('Move closer to the diagram.');
@@ -109,5 +132,5 @@
     return {...layout,width,height,panelW:Math.max(280,width+24),panelH:height+72,
       nodes:nodes.map(shift),edges:edges.map(e=>({...e,points:e.points.map(shift),labelPosition:e.labelPosition&&shift(e.labelPosition)}))};
   }
-  return {move};
+  return {move,previewDrag};
 });

@@ -208,3 +208,64 @@ test('live generation and diagram editing can be toggled without stale traces',a
  await ready(p);assert.ok(await p.isHidden('#selection-bar'));assert.ok(await p.isHidden('#page-nav'));
  assert.equal(await p.getAttribute('#studio-edit','aria-pressed'),'false');
 });
+test('live arrows track a zoomed drag and dropping or undoing keeps the viewport stable',async t=>{
+ const p=await open(t);await generate(p);
+ await p.click('#studio-edit');await p.click('#zi');await p.click('#zi');
+ await p.locator('#stage > svg').evaluate(svg=>Promise.all(svg.getAnimations().map(a=>a.finished)));
+ const node=shape(p,'out'),fixed=shape(p,'call');
+ const snapshot=async()=>p.evaluate(()=>{
+   const id=stage.querySelector('[data-kind="out"]').dataset.node;
+   const edges=charts[cur].layout.edges.filter(e=>e.source===id||e.target===id);
+   return {zoom:V.k,paths:edges.map(e=>vp.querySelector('[data-edge="'+e.id+'"]').getAttribute('d'))};
+ });
+ const a=await node.boundingBox(),b=await fixed.boundingBox(),before=await snapshot();
+ assert.ok(before.paths.length>=2);
+ const x=a.x+a.width/2,y=a.y+a.height/2;
+ await p.mouse.move(x,y);await p.mouse.down();
+ for(const dx of [-60,-155]){
+   await p.mouse.move(x+dx,y+3,{steps:5});
+   await p.waitForFunction(dx=>Math.abs((document.querySelector('#stage [data-kind="out"]').transform.baseVal[0]?.matrix.e??0)*V.k-dx)<1,dx);
+   const now=await snapshot();
+   assert.ok(now.paths.every((d,i)=>d!==before.paths[i]));
+   assert.equal(now.zoom,before.zoom);
+ }
+ await p.mouse.up();
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1,a+' vs '+b);
+ const dropped=await node.boundingBox();
+ near(dropped.x+dropped.width/2,x-155);near(dropped.y+dropped.height/2,y+3);
+ near((await fixed.boundingBox()).x,b.x);near((await fixed.boundingBox()).y,b.y);
+ assert.equal((await snapshot()).zoom,before.zoom);
+ await p.click('#node-undo');
+ near((await node.boundingBox()).x,a.x);near((await node.boundingBox()).y,a.y);
+ assert.deepEqual(await snapshot(),before);
+});
+test('running from the helper tab traces the program and explains missing array inputs',async t=>{
+ const p=await open(t);
+ await generate(p,[
+   'void process(int *a, int n, int *total){',
+   '  *total = 0;',
+   '  for(int i=0;i<n;i++) *total = *total + *(a+i);',
+   '}',
+   'int main(){',
+   '  int a[100], n, i, total;',
+   '  scanf("%d", &n);',
+   '  for(i=0;i<n;i++) scanf("%d", &a[i]);',
+   '  process(a,n,&total);',
+   '  printf("%d", total);',
+   '  return 0;',
+   '}'
+ ].join('\n'));
+ await p.click('#function-page > :last-child');await p.click('#simulate');
+ await p.fill('#trace-input','3, 4, 5');await p.click('#trace-run');
+ assert.match(await p.textContent('#trace-error'),/main.*Line 8.*input 4.*a\[2\]/);
+ await p.click('#trace-next');assert.ok(await p.isVisible('#trace-error'));
+ await p.fill('#trace-input','3, 4, 5, -2');await p.click('#trace-run');
+ assert.equal(await p.textContent('#trace-error'),'');
+ assert.equal(await p.getAttribute('#vp [data-function]','data-function'),'main');
+ await p.click('#trace-table');
+ await p.locator('#modal-content tbody tr').filter({hasText:'ENTER process'}).locator('button').click();
+ assert.match(await p.textContent('#trace-stack'),/main.*process/);
+ await p.click('#trace-table');
+ await p.locator('#modal-content tbody tr').last().locator('button').click();
+ assert.equal(await p.textContent('#trace-output'),'7');
+});

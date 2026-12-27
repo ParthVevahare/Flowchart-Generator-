@@ -73,9 +73,42 @@
     if(typeof v!=='number')fail('Expected a number.');
     return v;
   }
+
+  // References point only into the interpreter's local maps and bounded arrays.
+  class Reference {
+    constructor(name,store,index=0){
+      this.name=name;this.store=store;this.index=index;
+      const length=Array.isArray(store)?store.length:1;
+      if(!Number.isSafeInteger(index)||index<0||index>=length)
+        fail(name+'['+index+'] is outside the valid range 0–'+(length-1)+'.');
+    }
+    at(delta){return new Reference(this.name,this.store,this.index+numeric(delta));}
+    get target(){return Array.isArray(this.store)?this.name+'['+this.index+']':this.name;}
+    peek(){return Array.isArray(this.store)?this.store[this.index]:this.store.get(this.name);}
+    read(){
+      const v=this.peek();
+      if(v===undefined)fail('No value for '+this.target+'.');
+      return v;
+    }
+    write(v){
+      if(!Number.isSafeInteger(v))fail('Expected an integer for '+this.target+'.');
+      if(Array.isArray(this.store))this.store[this.index]=v;
+      else this.store.set(this.name,v);
+    }
+    summary(){
+      if(!Array.isArray(this.store))return '&'+this.name+' → '+(this.peek()??'—');
+      const items=this.store.slice();
+      while(items.length&&items.at(-1)===undefined)items.pop();
+      return '['+items.map(x=>x??'—').join(', ')+']';
+    }
+  }
+  function reference(v){
+    if(!(v instanceof Reference))fail('Expected a pointer to an integer or array.');
+    return v;
+  }
   function tokens(text){
     if(text.length>2000)fail('Expression is too long to simulate.');
-    const re=/\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\*\*|\/\/|==|!=|<=|>=|&&|\|\||[()\[\].:,+*\/%!<>-]))/y;
+    const re=/\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\*\*|\/\/|==|!=|<=|>=|&&|\|\||[()\[\].:,&+*\/%!<>-]))/y;
     let i=0;const out=[];
     text=text.trim();
     while(i<text.length){
@@ -102,6 +135,10 @@
   }
   const precedence=new Map([['in',3],['not in',3],['or',1],['||',1],['and',2],['&&',2],['==',3],['!=',3],['<',4],['>',4],['<=',4],['>=',4],['+',5],['-',5],['*',6],['/',6],['//',6],['%',6],['**',8]]);
   function binary(op,a,b,lang){
+    if(a instanceof Reference||b instanceof Reference){
+      if(a instanceof Reference&&['+','-'].includes(op))return a.at(op==='+'?b:-numeric(b));
+      fail('Unsupported pointer operation '+op+'.');
+    }
     const decimal=a instanceof DecimalValue||b instanceof DecimalValue;
     if(decimal){
       if(op==='and')return truth(a)?b:a;
@@ -165,6 +202,17 @@
       if(!t)fail('Missing expression.');
       if(t==='['&&lang==='python'){v=bounded(argsUntil(']',active));}
       else if(t==='('){v=expr(1,active);expect(')');}
+      else if(lang==='c'&&t==='&'){
+        const name=list[pos++];
+        if(active&&!vars.has(name))fail('Unknown variable '+name+'.');
+        if(list[pos]==='['){
+          pos++;const index=expr(1,active);expect(']');
+          if(active)v=reference(vars.get(name)).at(index);
+        }else if(active)v=new Reference(name,vars);
+      }else if(lang==='c'&&t==='*'){
+        const pointer=expr(7,active);
+        if(active)v=reference(pointer).read();
+      }
       else if(['!','not','-','+'].includes(t)){
         const a=expr(t==='not'?3:7,active);
         if(active){
@@ -184,6 +232,10 @@
           v=vars.get(t);
         }
       }else fail('Unsupported token '+t);
+      if(lang==='c'&&list[pos]==='['){
+        pos++;const index=expr(1,active);expect(']');
+        if(active)v=reference(v).at(index).read();
+      }
       while(lang==='python'&&(list[pos]==='['||list[pos]==='.')){
         if(list[pos++]==='.'){
           const name=list[pos++];expect('(');
@@ -226,8 +278,8 @@
     const rows=[],values=String(input).trim().split(/[\s,]+/).filter(Boolean);
     let current=null,steps=0,read=0,output='',snapshotSize=0;
     const compiled=new Map(),stack=[];
-    function take(type='int'){
-      if(read>=values.length)fail('Add a value for input '+(read+1)+' and run again.');
+    function take(type='int',target=''){
+      if(read>=values.length)fail('Missing input '+(read+1)+(target?' for '+target:'')+'. Add it and run again.');
       const raw=values[read++];
       if(type==='str')return scalar(raw);
       if(!/^-?\d+(\.\d+)?$/.test(raw))fail('Only numeric inputs are supported here.');
@@ -241,7 +293,12 @@
       const params=graph.isEntry?[]:split(graph.params||'').map(s=>s.match(/[A-Za-z_]\w*$/)?.[0]);
       if(!depth)args=params.map(()=>take());
       if(args.length!==params.length||params.includes(undefined))fail('Unsupported parameters in '+graph.name+'.');
-      params.forEach((k,i)=>vars.set(k,args[i]));
+      const declarations=split(graph.params||'');
+      params.forEach((k,i)=>{
+        if(lang==='c'&&declarations[i].includes('*')&&!(args[i] instanceof Reference))
+          fail(graph.name+' needs a pointer for '+k+'. Call it from main().');
+        vars.set(k,args[i]);
+      });
       if(!compiled.has(graph)){
         const byId=new Map(graph.nodes.map(n=>[n.id,n])),out=new Map(graph.nodes.map(n=>[n.id,[]]));
         for(const e of graph.edges)out.get(e.source).push(e);
@@ -305,6 +362,23 @@
         const declaration=/^(?:Declare\s+)?(?:(?:final|const|unsigned|signed|static)\s+)*(?:int|long|short|bool|boolean|String|string|char)\s+/;
         const declared=declaration.test(s);s=s.replace(declaration,'');
         for(const part of split(s)){
+          if(lang==='c'){
+            const array=declared&&part.match(/^(\w+)\s*\[\s*(.+?)\s*\]$/);
+            if(array){
+              const size=value(array[2]);
+              if(!Number.isSafeInteger(size)||size<1||size>256)fail('Array length must be 1–256.');
+              vars.set(array[1],new Reference(array[1],Array(size).fill(undefined)));
+              continue;
+            }
+            const write=!declared&&part.match(/^(\*\s*.+?|\w+\s*\[.+\])\s*(\+=|-=|\*=|\/=|%=|=(?!=))\s*(.+)$/);
+            if(write){
+              const [,lhs,op,rhs]=write;
+              const dest=reference(value(lhs.startsWith('*')?lhs.slice(1):'&'+lhs));
+              const result=value(rhs);
+              dest.write(op==='='?result:binary(op[0],dest.read(),result,lang));
+              continue;
+            }
+          }
           if(declared&&/^\w+$/.test(part)){vars.set(part,undefined);continue;}
           const inc=part.match(/^(?:(\+\+|--)(\w+)|(\w+)(\+\+|--))$/);
           if(inc){const k=inc[2]||inc[3];vars.set(k,scalar(numeric(value(k))+((inc[1]||inc[4])==='++'?1:-1)));continue;}
@@ -360,7 +434,7 @@
       }
       function record(n,statement,line,edge,note='',written=''){
         if(vars.size>60)fail('Too many variables to display.');
-        const snapshot=Array.from(vars,([k,v])=>[k,Array.isArray(v)?display(bounded(v)):v instanceof DecimalValue?display(v):v]);
+        const snapshot=Array.from(vars,([k,v])=>[k,v instanceof Reference?v.summary():Array.isArray(v)?display(bounded(v)):v instanceof DecimalValue?display(v):v]);
         snapshotSize+=JSON.stringify(snapshot).length+statement.length;
         if(snapshotSize>1500000)fail('Dry run table is too large.');
         rows.push({index,id:n.id,line,statement,vars:snapshot,edge:edge?.id,note,written,depth,stack:stack.slice()});
@@ -386,12 +460,17 @@
           }
           case 'in':{
             for(const part of split(n.t.replace(/^Input:\s*/,''))){
+              if(lang==='c'&&/^\w+\s*\[.+\]$/.test(part)){
+                const dest=reference(value('&'+part));
+                const v=take('int',dest.target);dest.write(v);note+=dest.target+' = '+v+' ';
+                continue;
+              }
               const match=part.match(/^(\w+)(?: \((?:int|float)\))?$/);
               if(!match)fail('Unsupported input target.');
               const s=n.statements[0];
               const type=s.pk==='read'?(s.pc||'str'):'int';
               if(!['int','float','str'].includes(type))fail('Unsupported input conversion.');
-              const v=take(type);vars.set(match[1],v);note+=match[1]+' = '+v+' ';
+              const v=take(type,match[1]);vars.set(match[1],v);note+=match[1]+' = '+v+' ';
             }
             break;
           }
@@ -426,10 +505,11 @@
       stack.pop();return returned;
     }
     try{
-      const result=execute(start,[],0);
+      const entry=graphs.findIndex(g=>g.isEntry);
+      const result=execute(entry<0?start:entry,[],0);
       return {rows,result,output};
     }catch(err){
-      return {rows,output,error:(current?'Line '+current.line+' · ':'')+(err instanceof RangeError?'Expression is too complex.':err.message)};
+      return {rows,output,error:(stack.length?stack.join(' → ')+' · ':'')+(current?.line?'Line '+current.line+' · ':'')+(err instanceof RangeError?'Expression is too complex.':err.message)};
     }
   }
   return {run,limit};

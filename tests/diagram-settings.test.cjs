@@ -53,10 +53,10 @@ test('rendered settings apply labels, font and theme without changing algorithms
  assert.ok(settings);
  const program=parse(source),plain=await ctx.api.buildProgram(program);
  const chart=await ctx.api.buildProgram(program,{theme:'dark',fontSize:20,trueLabel:'<True & safe>',falseLabel:'False',decorateLabels:false,optimizeCommon:false});
- assert.ok(chart.inner.includes('&lt;True &amp; safe&gt;'));assert.ok(!chart.inner.includes('<True & safe>'));
- assert.match(chart.inner,/font-size="20"/);assert.equal(chart.background,settings.palettes.dark.background);
- assert.equal(chart.algText,plain.algText);assert.equal(chart.settings.fontSize,20);
- assert.ok(!chart.inner.includes('rx="8.5"'),'plain labels have no pill');
+ assert.ok(chart.pages[0].inner.includes('&lt;True &amp; safe&gt;'));assert.ok(!chart.pages[0].inner.includes('<True & safe>'));
+ assert.match(chart.pages[0].inner,/font-size="20"/);assert.equal(chart.pages[0].background,settings.palettes.dark.background);
+ assert.equal(chart.pages[0].algText,plain.pages[0].algText);assert.equal(chart.pages[0].settings.fontSize,20);
+ assert.ok(!chart.pages[0].inner.includes('rx="8.5"'),'plain labels have no pill');
 });
 test('compact layout reduces whitespace without resizing text',async()=>{
  const graph=FG.build(parse(source)).functions[0];
@@ -67,5 +67,5 @@ test('compact layout reduces whitespace without resizing text',async()=>{
 test('long programs retain natural font size instead of shrinking into A4',async()=>{
  const program=parse('int main(){'+Array.from({length:50},(_,i)=>'printf("step '+i+'");').join('')+'return 0;}');
  const chart=await ctx.api.buildProgram(program);
- assert.equal(chart.contentScale,1);assert.ok(chart.H>1123);assert.ok(chart.W!==794);
+ assert.equal(chart.pages[0].contentScale,1);assert.ok(chart.pages[0].H>1123);assert.ok(chart.pages[0].W!==794);
 });

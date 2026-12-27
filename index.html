@@ -130,6 +130,9 @@ VisitCounter.start({"ns": "parthvevahare-flowchart", "key": "visits", "fallbackT
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx)}body{height:100dvh;padding:0 24px 20px;display:flex;flex-direction:column;gap:18px}button,select,textarea{font:inherit}button,select{border:1px solid var(--bd);background:var(--surface);color:var(--tx);border-radius:8px;min-height:34px;padding:7px 11px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:550;transition:border-color .15s}button:hover{background:var(--soft);border-color:#c4cbd8}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}button.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:650}button.pri:hover{background:#4843b8}button.on{background:var(--accent-soft);color:var(--ac);border-color:transparent}.icon{width:16px;height:16px;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.icon-library{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}.icon-only{width:34px;padding:7px}select{max-width:100%;min-width:0;font-size:12px;cursor:pointer}
 .app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;min-height:82px;border-bottom:1px solid var(--bd)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;color:var(--ac);background:var(--surface);border:1px solid var(--bd);box-shadow:0 2px 3px #20293904}.brand-mark .icon{width:22px;height:22px}h1{font-size:19px;line-height:1.25;letter-spacing:-.6px;margin:0;font-weight:650}.brand-caption{color:var(--mu);font-size:11px;margin-top:3px}.header-actions{display:flex;gap:18px;align-items:center}.vc{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mu)}.vc[hidden]{display:none}.vc .icon{width:14px;height:14px}#th{background:transparent}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(330px,38%) minmax(0,1fr);gap:18px}.card{border:1px solid var(--bd);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;box-shadow:0 3px 12px #20293903}.panel-heading{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--bd);flex:none}.panel-title{display:flex;align-items:center;gap:8px}.panel-title>.icon{color:var(--ac);width:17px;height:17px}h2{font-size:14px;letter-spacing:-.15px;font-weight:650;margin:0}.panel-description{font-size:11px;color:var(--mu);margin:4px 0 0}.quiet{border-color:transparent;background:transparent;color:var(--mu)}.editor-settings{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;padding:13px 20px;border-bottom:1px solid var(--bd);background:var(--soft);flex:none}.field{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:600;letter-spacing:.35px;color:var(--mu)}.field select{width:100%;background:var(--surface);font-weight:400;letter-spacing:0}.ed{flex:1;min-height:0;display:flex;overflow:hidden;font:12.5px/22px ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--editor)}#g{padding:17px 10px 17px 14px;text-align:right;min-width:43px;color:var(--mu);overflow:hidden;user-select:none;background:var(--editor)}#g div{height:22px}#g .e{background:#fff1f0;color:#c43830;border-radius:3px}#ta{flex:1;min-width:0;width:100%;resize:none;outline:0;border:0;margin:0;padding:17px 18px 17px 8px;font:inherit;white-space:pre;tab-size:4;background:var(--editor);color:var(--tx);caret-color:var(--ac)}#ta::selection{background:#dcdafa}#ta::placeholder{color:var(--mu)}#ta:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}.editor-bottom{max-height:45%;overflow:auto;border-top:1px solid var(--bd);padding:16px 20px 13px;flex:none}.editor-action{display:flex;gap:12px;align-items:center}.editor-action #go{flex:1;min-height:42px;font-size:12px}.shortcut{font-size:10px;white-space:nowrap;color:var(--mu)}kbd{font:10px system-ui;border:1px solid var(--bd);border-radius:4px;padding:2px 4px;background:var(--soft)}.support-note{font-size:10px;color:var(--mu);margin-top:11px}.support-note summary{cursor:pointer}.support-note p{margin:6px 0 0;line-height:1.7}#err{display:none;margin:12px 16px 0;border:1px solid #f4c8c4;background:#fff5f4;color:#a52e25;border-radius:8px;padding:10px 12px;font-size:11px;line-height:1.7;max-height:min(180px,25%);overflow:auto;flex:none}
+#page-nav:not([hidden]){display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--soft);border-bottom:1px solid var(--bd);font-size:12px;color:var(--mu)}
+#function-page{flex:1;min-width:0;width:0;font-size:13px}
+#page-nav button{padding:4px 10px;font-size:16px}
 #pane{position:relative}.diagram-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--bd);flex:none;flex-wrap:wrap}.toolbar-group{display:flex;align-items:center;gap:4px}.toolbar-group button{border-color:transparent;background:transparent;min-height:30px;padding:5px 8px;font-size:11px}.toolbar-group button:hover{background:var(--soft)}.toolbar-group button.on{background:var(--accent-soft)}.view-controls{margin-left:auto}.view-controls .icon-only{width:28px;padding:5px}#zoom-level{width:40px;text-align:center;font-size:10px;color:var(--mu);font-variant-numeric:tabular-nums}.divider{width:1px;height:18px;background:var(--bd);margin:0 5px}#stage{position:relative;flex:1;min-height:180px;touch-action:none;cursor:grab;overflow:hidden;background:radial-gradient(var(--dot) .8px,transparent .8px) 0 0/18px 18px}#stage:active{cursor:grabbing}#stage>svg{width:100%;height:100%;display:block}.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--mu);font-size:12px;text-align:center;padding:24px;pointer-events:none}.empty .icon{width:32px;height:32px;color:#b1b6ca}.empty strong{font-size:13px;font-weight:550;color:var(--tx)}.empty span{font-size:11px;max-width:260px}.canvas-footer{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);padding:10px 16px;min-height:39px;flex:none;font-size:10px;color:var(--mu)}#chart-state{font-weight:550;color:var(--tx)}#chips{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--mu);padding:9px 16px;border-top:1px solid var(--bd);background:var(--soft);min-height:34px;flex:none}#chips:empty{display:none}.chip{white-space:nowrap}.chip strong{font-weight:550;color:var(--tx)}#ld{position:absolute;inset:0;z-index:5;background:var(--surface);opacity:.92;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:12px;color:var(--mu)}#ld[hidden]{display:none}.sp{width:26px;height:26px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.dd{position:relative}#exm{font-size:11px}#exm .icon:last-child{width:11px;height:11px}.menu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:8;min-width:180px;flex-direction:column;gap:2px;padding:5px;background:var(--surface);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px #20293914}.menu.open{display:flex}.menu button{border:0;justify-content:flex-start;background:transparent;font-size:11px}.menu button:hover{background:var(--soft)}
 #pane:has(#xp.on,#pcb.on) #stage{min-height:min(180px,32%)}
 #exp,#ps{display:none;min-height:0;max-height:38%;overflow:auto;border-top:1px solid var(--bd);padding:14px 20px;background:var(--soft);font-size:12px;line-height:1.75;flex:0 1 auto}#exh,#psh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-14px;background:var(--soft);padding:4px 0 10px}#exh button,#psh button{font-size:10px;padding:4px 8px;min-height:28px}#ps-title{font:inherit;font-weight:700;margin:0}
@@ -242,6 +245,12 @@ html[data-theme=dark]{--syntax-keyword:#c4a5ff;--syntax-string:#a8d594;--syntax-
   <section class="card" id="pane" aria-labelledby="diagram-title">
     <div class="panel-heading"><div><div class="panel-title"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-flow"/></svg><h2 id="diagram-title">Program flowchart</h2></div></div><div class="dd"><button id="exm" aria-expanded="false" aria-controls="mn"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-export"/></svg><span>Export</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-chevron"/></svg></button><div class="menu" id="mn" role="group" aria-label="Export options"><button id="ePng"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download PNG</span></button><button id="eSvg"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download SVG</span></button><button id="ePdf"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-download"/></svg><span>Download PDF</span></button><button id="cp"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-copy"/></svg><span>Copy image</span></button><button id="sh"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-share"/></svg><span>Share</span></button></div></div></div>
     <div class="diagram-toolbar" role="toolbar" aria-label="Flowchart tools"><div class="toolbar-group" role="group" aria-label="Diagram settings and explanations"><button id="diagram-settings-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="diagram-settings"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-filter"/></svg><span>Settings</span></button><button id="xp" aria-expanded="false" aria-controls="exp"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-algorithm"/></svg><span>Algorithm</span></button><button id="pcb" aria-expanded="false" aria-controls="ps"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-code"/></svg><span>Read pseudocode</span></button></div><div class="toolbar-group view-controls" role="group" aria-label="Canvas view"><button id="zo" class="icon-only" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-minus"/></svg></button><output id="zoom-level" aria-label="Zoom level">100%</output><button id="zi" class="icon-only" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-plus"/></svg></button><span class="divider" aria-hidden="true"></span><button id="fit" class="icon-only" aria-label="Fit" title="Fit entire flowchart"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-fit"/></svg></button><button id="fs" class="icon-only" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-expand"/></svg></button></div></div>
+    <div id="page-nav" hidden>
+      <button id="prev-page" aria-label="Previous function">←</button>
+      <label for="function-page">Function</label>
+      <select id="function-page" aria-label="Function page"></select>
+      <button id="next-page" aria-label="Next function">→</button>
+    </div>
     <div id="stage" role="region" tabindex="0" aria-label="Flowchart canvas. Use plus or minus to zoom, zero to fit, and arrow keys to pan."><div class="empty"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-flow"/></svg><strong>Your program, mapped out.</strong><span>Generate a flowchart to see the complete control flow here.</span></div></div>
     <div id="exp"><div id="exh"><b>Program algorithm</b><button id="cpa" class="icon-only" aria-label="Copy algorithm" title="Copy algorithm"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-copy"/></svg></button></div><div id="exb"></div></div>
     <section id="ps" aria-labelledby="ps-title"><div id="psh"><h3 id="ps-title" tabindex="-1">Program pseudocode</h3><button id="cpp" class="icon-only" aria-label="Copy pseudocode" title="Copy pseudocode"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-copy"/></svg></button></div><pre id="psb" tabindex="0" aria-label="Pseudocode text"></pre></section>
@@ -645,19 +654,9 @@ async function buildProgram(program,preferences) {
     const placed=await FlowGraph.layout(f,options);
     panels.push({...placed,panelW:Math.max(280,placed.width+24),panelH:placed.height+94});
   }
-  // Pack function panels compactly without imposing a paper size.
-  // This packs definitions into a page instead of an arbitrarily wide strip.
-  const minW=Math.max(...panels.map(p=>p.panelW)),maxW=panels.reduce((v,p)=>v+p.panelW+24,0);
-  let best;
-  for(let limit=minW;limit<=maxW+120;limit+=120){
-    let x=0,y=0,rowH=0,width=0;const positions=[];
-    for(const p of panels){if(x&&x+p.panelW>limit){y+=rowH+28;x=0;rowH=0;}positions.push({x,y});width=Math.max(width,x+p.panelW);x+=p.panelW+24;rowH=Math.max(rowH,p.panelH);}
-    const height=y+rowH,score=width*(height+60)+.25*Math.pow(width-height,2);
-    if(!best||score<best.score)best={positions,width,height,score};
-  }
   const defs='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="'+palette.edge+'"/></marker></defs>';
-  const sections=panels.map((p,i)=>{
-    const pos=best.positions[i],characters=Array.from(p.heading),maxTitle=Math.max(12,Math.floor((p.panelW-32)/14));
+  const pages=panels.map((p,i)=>{
+    const characters=Array.from(p.heading),maxTitle=Math.max(12,Math.floor((p.panelW-32)/14));
     // Budget a full font-size per character, including wide glyphs such as W.
     // The full signature remains in the title; visible text stays in its panel.
     const heading=esc(characters.length>maxTitle?characters.slice(0,maxTitle-1).join('')+'…':p.heading);
@@ -669,16 +668,21 @@ async function buildProgram(program,preferences) {
       const reference=refs.map(name=>'<g data-call="'+esc(p.name+'->'+name)+'"><title>'+esc('Calls '+name+'(); execution resumes here after the helper returns.')+'</title></g>').join('');
       return '<g data-node="'+n.id+'" data-kind="'+n.k+'"><title>'+esc(n.t+' (line '+n.line+')')+'</title>'+reference+drawN({...n,L:n.lines,w:n.width,h:n.height,cx:n.x+n.width/2},options,palette)+'</g>';
     }).join('');
-    return '<g data-function="'+esc(p.name)+'" transform="translate('+pos.x+' '+(pos.y+40)+')"><rect width="'+p.panelW+'" height="'+p.panelH+'" rx="12" fill="'+palette.panel+'" stroke="'+palette.border+'"/><text x="16" y="25" font-size="14" font-weight="700" fill="'+palette.text+'" font-family="system-ui,sans-serif"><title>'+esc(p.heading)+'</title>'+heading+'</text><text x="16" y="43" font-size="10" fill="'+palette.muted+'" font-family="system-ui,sans-serif">'+label+'</text><g transform="translate('+((p.panelW-p.width)/2)+' 58)">'+edges+nodes+labels+'</g></g>';
-  }).join('');
-  const contentW=best.width,contentH=best.height+60,frame=FlowGraph.diagramFrame(contentW,contentH);
-  const ordered=graph.functions.map(g=>program.fns.find(f=>f.name===g.name));
-  const explanations=ordered.map((f,i)=>({f,...explain(f,program,i===0)}));
-  const content='<text x="0" y="22" fill="'+palette.text+'" font-size="18" font-weight="700" font-family="system-ui,sans-serif">Program flowchart</text>'+sections;
-  return {settings:options,background:palette.background,name:'program',disp:'Program flowchart',fname:'program',W:frame.width,H:frame.height,b:{x:0,y:0,w:frame.width,h:frame.height},
-    inner:fitFunctionHeadings(defs+'<g transform="translate('+frame.x+' '+frame.y+') scale('+frame.scale+')">'+content+'</g>'),
-    ex:explanations.map(e=>'<section class="function-algorithm"><h3>'+esc(e.f.disp||e.f.name+'()')+'</h3>'+e.html+'</section>').join(''),
-    algText:explanations.every(e=>e.text)?explanations.map(e=>e.text).join('\n\n'):null,functionCount:ordered.length,callCount,graph,layout:panels,contentScale:frame.scale};
+    const section='<g data-function="'+esc(p.name)+'" transform="translate(0 40)"><rect width="'+p.panelW+'" height="'+p.panelH+'" rx="12" fill="'+palette.panel+'" stroke="'+palette.border+'"/><text x="16" y="25" font-size="14" font-weight="700" fill="'+palette.text+'" font-family="system-ui,sans-serif"><title>'+esc(p.heading)+'</title>'+heading+'</text><text x="16" y="43" font-size="10" fill="'+palette.muted+'" font-family="system-ui,sans-serif">'+label+'</text><g transform="translate('+((p.panelW-p.width)/2)+' 58)">'+edges+nodes+labels+'</g></g>';
+    const frame=FlowGraph.diagramFrame(p.panelW,p.panelH+60);
+    const f=program.fns.find(f=>f.name===p.name),algorithm=explain(f,program,i===0);
+    const title=panels.length===1?'Program flowchart':'Flowchart '+(i+1)+' of '+panels.length;
+    const content='<text x="0" y="22" fill="'+palette.text+'" font-size="18" font-weight="700" font-family="system-ui,sans-serif">'+title+'</text>'+section;
+    return {
+      settings:options,background:palette.background,name:p.name,disp:p.heading,
+      fname:panels.length===1?'program':(i+1)+'-'+p.name.replace(/[^a-zA-Z0-9_.-]/g,'_'),
+      W:frame.width,H:frame.height,b:{x:0,y:0,w:frame.width,h:frame.height},contentScale:frame.scale,
+      inner:fitFunctionHeadings(defs+'<g transform="translate('+frame.x+' '+frame.y+') scale('+frame.scale+')">'+content+'</g>'),
+      ex:'<section class="function-algorithm"><h3>'+esc(f.disp||f.name+'()')+'</h3>'+algorithm.html+'</section>',
+      algText:algorithm.text
+    };
+  });
+  return {pages,callCount};
 }
 
 /* ---------- academic algorithm writer ----------
@@ -1026,6 +1030,7 @@ function setChartTools(enabled){
   $('view-flowchart').hidden=!enabled;
 }
 function invalidate(message='Ready to generate') {
+  $('page-nav').hidden=true;$('function-page').replaceChildren();
   generation++;charts=[];cur=0;vp=null;V={k:1,x:0,y:0};
   stage.innerHTML='<div class="empty">'+icon('flow')+'<strong>Your program, mapped out.</strong><span>Generate a flowchart to see the complete control flow here.</span></div>';
   $('chips').innerHTML='';$('exb').innerHTML='';$('psb').textContent='';
@@ -1036,7 +1041,11 @@ function invalidate(message='Ready to generate') {
 }
 function show(i,description) {
   cur=i;const c=charts[i];
-  stage.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Complete program flowchart" aria-describedby="chart-description" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"><desc id="chart-description">${esc(description)}</desc><g id="vp"><rect width="${c.W}" height="${c.H}" fill="${c.background||'#fff'}"/>${c.inner}</g></svg>`;
+  $('function-page').selectedIndex=i;
+  $('prev-page').disabled=i===0;
+  $('next-page').disabled=i===charts.length-1;
+  const imageLabel=charts.length===1?'Complete program flowchart':c.disp+' flowchart, page '+(i+1)+' of '+charts.length;
+  stage.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(imageLabel)}" aria-describedby="chart-description" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"><desc id="chart-description">${esc(description)}</desc><g id="vp"><rect width="${c.W}" height="${c.H}" fill="${c.background||'#fff'}"/>${c.inner}</g></svg>`;
   vp=$('vp');$('exb').innerHTML=c.ex;setChartTools(true);$('cpa').disabled=!c.algText;showReadableView();
 }
 function showErr(e,hint){
@@ -1060,7 +1069,7 @@ function gen() {
       const preferences={...diagramPreferences};
       const program=parse(source,LG),chart=await buildProgram(program,preferences);
       if(ticket!==generation)return;
-      charts=[chart];
+      charts=chart.pages;
       const count={conditions:0,loops:0};
       program.fns.forEach(f=>walk(f.body,n=>{if(n.k==='if'||n.k==='sw')count.conditions++;if(['while','do','for'].includes(n.k))count.loops++;}));
       const conditions=count.conditions+' condition'+(count.conditions===1?'':'s');
@@ -1068,7 +1077,14 @@ function gen() {
       const sections=program.fns.length+' section'+(program.fns.length===1?'':'s');
       $('chips').innerHTML=[LN2[LG],'Natural size',program.fns.length+' function'+(program.fns.length===1?'':'s'),chart.callCount+' call link'+(chart.callCount===1?'':'s'),conditions,loops].map(t=>'<span class="chip">'+esc(t)+'</span>').join('');
       const description=`${LN2[LG]} control flow: ${sections}, ${conditions}, ${loops}. Use Read pseudocode for the steps in text.`;
-      $('psb').textContent=pseudo(program);show(0,description);
+      $('psb').textContent=pseudo(program);
+      const picker=$('function-page');
+      charts.forEach((page,i)=>picker.add(new Option((i+1)+' / '+charts.length+' · '+page.disp,String(i))));
+      $('page-nav').hidden=charts.length===1;
+      picker.onchange=()=>show(picker.selectedIndex,description);
+      $('prev-page').onclick=()=>show(cur-1,description);
+      $('next-page').onclick=()=>show(cur+1,description);
+      show(0,description);
       $('chart-state').textContent='Program mapped';
     } catch(e) {
       if(ticket!==generation)return;
@@ -1155,17 +1171,22 @@ pts.set(e.pointerId,[e.clientX,e.clientY])};
 stage.onpointerup=stage.onpointercancel=e=>pts.delete(e.pointerId);
 /* ---------- export ---------- */
 function svgStr(){return DiagramExport.svg(charts[cur]);}
-function canvas(cb){
-  const chart=charts[cur];if(!chart)return toast('Generate a flowchart first');
+async function rasterize(chart){
   const im=new Image();
-  im.onload=()=>{
-    if(charts[cur]!==chart)return toast('Code changed. Generate again before exporting.');
-    const size=DiagramExport.rasterSize(chart),c=document.createElement('canvas');c.width=size.width;c.height=size.height;
-    const context=c.getContext('2d');if(!context)return toast('Image export is unavailable in this browser');
-    context.drawImage(im,0,0,c.width,c.height);cb(c,size);
-  };
-  im.onerror=()=>toast('Export failed. Please try again.');
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(DiagramExport.svg(chart,true));
+  await im.decode();
+  const size=DiagramExport.rasterSize(chart),c=document.createElement('canvas');
+  c.width=size.width;c.height=size.height;
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return {c,size};
+}
+async function canvas(cb){
+  const chart=charts[cur];if(!chart)return toast('Generate a flowchart first');
+  try{
+    const {c,size}=await rasterize(chart);
+    if(charts[cur]!==chart)return toast('Chart changed. Please export again.');
+    await cb(c,size);
+  }catch(e){toast('Export failed. Please try again.');}
 }
 let DLC=null;try{window.claude&&claude.use('downloads').then(d=>DLC=d,()=>{})}catch(e){}
 async function dl(data,name){if(DLC){try{await DLC.save({filename:name,data});toast('Saved '+name)}catch(e){if(e.code!='declined')toast('Download failed: '+(e.message||e.code))}return}
@@ -1191,12 +1212,21 @@ $('ePdf').onclick=async()=>{
   const chart=charts[cur];if(!chart)return toast('Generate a flowchart first');if(pdfBusy)return;
   pdfBusy=true;$('ePdf').disabled=true;$('ePdf').setAttribute('aria-busy','true');$('ePdf').querySelector('span').textContent='Loading PDF…';toast('Loading PDF export…');
   try{
-    const library=await loadPdfLibrary();if(charts[cur]!==chart)return toast('Code changed. Generate again before exporting.');
-    canvas(c=>{
-      if(charts[cur]!==chart)return toast('Code changed. Generate again before exporting.');
-      try{const page=DiagramExport.pdfPage(chart),p=new library.jsPDF({orientation:page.orientation,unit:'mm',format:[page.width,page.height],compress:true});p.addImage(c.toDataURL('image/png'),'PNG',0,0,page.width,page.height);dl(p.output('blob'),chart.fname+'-flowchart.pdf');toast('PDF ready');}catch(e){toast('PDF export failed. Please try again.');}
-    });
-  }catch(e){toast('PDF library could not load. Please try again.');}
+    const pages=charts,library=await loadPdfLibrary();
+    let pdf;
+    for(const pageChart of pages){
+      if(charts!==pages)return toast('Code changed. Generate again before exporting.');
+      const {c}=await rasterize(pageChart);
+      if(charts!==pages)return toast('Code changed. Generate again before exporting.');
+      const {width,height,orientation}=DiagramExport.pdfPage(pageChart),format=[width,height];
+      if(pdf)pdf.addPage(format,orientation);
+      else pdf=new library.jsPDF({orientation,unit:'mm',format,compress:true});
+      pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,width,height);
+      c.width=c.height=0;
+    }
+    await dl(pdf.output('blob'),'program-flowchart.pdf');
+    toast('PDF ready');
+  }catch(e){toast('PDF export failed. Please try again.');}
   finally{pdfBusy=false;$('ePdf').disabled=!charts.length;$('ePdf').setAttribute('aria-busy','false');$('ePdf').querySelector('span').textContent='Download PDF';}
 };
 const copyTxt=()=>cpt(svgStr(),'Image copy unavailable — SVG code copied');

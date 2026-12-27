@@ -77,7 +77,7 @@ test('large fonts reserve enough node width for non-Latin output strings',async 
  const result=await p.evaluate(async()=>{
    const source='int main(){printf("'+ '漢字'.repeat(18)+'");return 0;}';
    const chart=await buildProgram(parse(source,'c'),{fontSize:24,widthScale:2});
-   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.innerHTML=chart.inner;document.body.appendChild(svg);
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.innerHTML=chart.pages[0].inner;document.body.appendChild(svg);
    try{return [...svg.querySelectorAll('[data-node]')].map(node=>{
      const shape=node.querySelector(':scope > g > rect, :scope > g > polygon').getBBox(),text=node.querySelector(':scope > text').getBBox();
      return {kind:node.dataset.kind,left:text.x,right:text.x+text.width,nodeLeft:shape.x,nodeRight:shape.x+shape.width};

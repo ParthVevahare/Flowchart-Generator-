@@ -229,3 +229,7 @@ html[data-theme=dark] #generator #exm{background:#5b56d6}
 @media(max-width:420px){#pane #chart-state{flex-shrink:1}}
 #pane .canvas-footer .view-controls{margin-left:auto}
 #pane #canvas-frame:has(.dragging){cursor:grabbing}
+
+#trace-output:empty,#trace-error:empty{display:none}
+#trace-error{margin-top:6px;font-weight:600;overflow-wrap:anywhere}
+#trace-output{margin:6px 0 0;padding:6px 8px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;max-height:6em;overflow:auto}

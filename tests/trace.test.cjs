@@ -89,3 +89,36 @@ test('container expansion is bounded and early values stay immutable',()=>{
  assert.match(run('a = [0] * 10000000','python').error,/limit/i);
  assert.match(run('a = []\na.append(a)','python').error,/nesting limit/);
 });
+test('C arrays, indexed scanf and caller-owned outputs work across frames',()=>{
+ const src=[
+   'void stats(int *arr,int n,int *low,int *sum){',
+   '  *low=*arr; *sum=0;',
+   '  for(int i=0;i<n;i++){',
+   '    if(*(arr+i)<*low) *low=*(arr+i);',
+   '    *sum=*sum+*(arr+i);',
+   '  }',
+   '}',
+   'int main(){',
+   '  int data[5],n,i,low,sum;',
+   '  scanf("%d",&n);',
+   '  for(i=0;i<n;i++)scanf("%d",&data[i]);',
+   '  stats(data,n,&low,&sum);',
+   '  printf("%d %d",low,sum);',
+   '  return 0;',
+   '}'
+ ].join('\n');
+ const g=graphs(src,'c');
+ for(const [input,expected] of [['4 8 3 -7 5','-7 9'],['1 0','0 0'],['5 -1 -1 -1 -1 -1','-1 -5']]){
+   const r=Trace.run(g,'c',input,1);
+   assert.equal(r.error,undefined);assert.equal(r.output,expected);
+   assert.equal(r.rows[0].stack.join(','),'main');
+   assert.ok(r.rows.some(row=>row.stack.join(',')==='main,stats'));
+   assert.equal(Object.fromEntries(r.rows.at(-1).vars).sum,Number(expected.split(' ')[1]));
+   assert.equal(Object.fromEntries(r.rows[1].vars).data,'[]');
+ }
+ assert.match(Trace.run(g,'c','3, 5').error,/main.*Line 11.*input 3.*data\[1\]/);
+ assert.match(Trace.run(g,'c','6 1 2 3 4 5 6').error,/data\[5\].*range/);
+ assert.match(Trace.run(g,'c','0').error,/main.*stats.*Line 2.*data\[0\]/);
+ assert.match(run('int main(){int a[2];a[-1]=1;}').error,/range/);
+ assert.match(run('int main(){int x[99999999];}').error,/length/);
+});

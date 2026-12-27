@@ -64,7 +64,7 @@ test('cancel, Escape, reset, validation and focus work at narrow and short sizes
 });
 test('every setting has an accessible label and a relevant decorative SVG',async t=>{
  const p=await open(t);await p.locator('#diagram-settings-open').click();
- for(const name of ['trueLabel','falseLabel','optimizeCommon','decorateLabels','theme','direction','widthScale','heightScale','fontSize','compact']){
+ for(const name of ['trueLabel','falseLabel','optimizeCommon','decorateLabels','theme','direction','widthScale','heightScale','fontSize','compact','foldLong']){
    const label=p.locator('label').filter({has:p.locator('#setting-'+name)});
    assert.equal(await label.count(),1,name+' has a label');
    assert.equal(await label.locator('svg[aria-hidden="true"]').count(),1,name+' has a decorative icon');
@@ -93,4 +93,29 @@ test('settings remain usable with invalid code and blocked storage',async t=>{
  assert.equal(await p.locator('#stage [data-node]').count(),0);
  await p.locator('#ta').fill('int main(){return 0;}');await p.locator('#go').click();await p.waitForFunction(()=>document.getElementById('chart-state').textContent==='Program mapped');
  assert.equal(await p.locator('#stage #vp > rect').getAttribute('fill'),'#f4faff');
+});
+test('academic and handwritten themes preserve chart contents in exported SVG',async t=>{
+ const p=await open(t);
+ const getNodes=()=>p.locator('#vp [data-node] title').allTextContents();
+ const nodes=await getNodes();
+ for(const theme of ['academic','handwritten']){
+  await p.click('#diagram-settings-open');
+  await p.selectOption('#setting-theme',theme);
+  await p.uncheck('#setting-foldLong');
+  await p.click('#settings-apply');
+  await p.waitForFunction(t=>charts[0]?.settings.theme===t,theme);
+  assert.deepEqual(await getNodes(),nodes);
+  const svg=await p.evaluate(()=>svgStr());
+  if(theme==='academic'){
+   assert.match(svg,/stroke="#000000"/);
+   assert.doesNotMatch(svg,/rules|Segoe Print/);
+  }else{
+   assert.match(svg,/Segoe Print/);
+   assert.match(svg,/url\(#rules\)/);
+  }
+ }
+ await p.reload();
+ await p.click('#diagram-settings-open');
+ assert.equal(await p.inputValue('#setting-theme'),'handwritten');
+ assert.equal(await p.isChecked('#setting-foldLong'),false);
 });

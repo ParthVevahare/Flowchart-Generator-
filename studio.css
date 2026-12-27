@@ -38,7 +38,7 @@ body.workspace-layout{padding-inline:clamp(12px,1.6vw,30px)}
 #lang-info{font-weight:650;color:var(--tx);padding-right:10px;border-right:1px solid var(--bd)}
 #generator #studio-live{margin-left:auto;font-size:12px;min-height:28px;padding:3px 9px;gap:5px;border-color:transparent;color:var(--mu)}
 #generator #studio-live .icon{width:14px;height:14px}
-#generator #studio-live[aria-pressed=true],#generator #simulate[aria-expanded=true]{color:var(--work-green);background:var(--work-mint)}
+#generator #studio-live[aria-pressed=true]{color:var(--work-green);background:var(--work-mint)}
 #editor .editor-action #go{font-size:14px;min-height:44px;border-radius:9px}
 #editor .support-note{margin-top:8px;font-size:12px}
 #editor .shortcut kbd{font-size:11px}
@@ -46,9 +46,8 @@ body.workspace-layout{padding-inline:clamp(12px,1.6vw,30px)}
 #pane .panel-heading>div:first-child button,#call-back{padding:5px;color:var(--mu);border:0;background:none}
 #pane .panel-heading>div:first-child button:hover,#call-back:hover{color:var(--ac)}
 #pane .diagram-actions{margin-left:auto}
-#generator #call-map{background:none;border-color:transparent;color:var(--mu)}
-#generator #call-map:hover{background:var(--soft);color:var(--tx)}
-#generator #simulate{color:var(--work-green);border-color:color-mix(in srgb,var(--work-green) 23%,var(--surface));background:var(--work-mint)}
+#generator :is(#call-map,#simulate){background:none;border-color:transparent;color:var(--mu)}
+#generator :is(#call-map,#simulate):hover{background:var(--soft);color:var(--tx)}
 #generator #simulate .icon{width:15px;height:15px;fill:currentColor}
 #generator #exm{background:var(--ac);color:#fff;border:1px solid transparent;min-height:36px;padding-inline:13px}
 #generator #exm:hover{background:#4944be}
@@ -219,7 +218,6 @@ html[data-theme=dark] #generator #exm{background:#5b56d6}
 #pane #selection-bar{overflow:hidden}
 #pane #trace-message{font:13px/1.5 var(--mono)}
 #pane .view-controls{box-shadow:0 2px 10px #1d2f5010;position:relative}
-#generator #pane #simulate[aria-expanded=true]{color:var(--work-green);background:var(--work-mint);box-shadow:inset 0 0 0 1px var(--work-green)}
 @media(max-width:460px){
  #trace-speed{min-width:52px;max-width:56px;padding:2px}
  #trace #trace-count{font-size:11px}

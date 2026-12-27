@@ -121,11 +121,11 @@ window.Studio=(()=>{
   }
   function history(){
     const root=openModal('Version history','history');
-    root.append(el('p','Keep up to 24 versions here. Restoring updates the editor and follows its normal autosave settings.'));
+    root.append(el('p','Restoring replaces your current code. Autosave still applies.'));
     const label=el('label',undefined,'keep-versions'),check=el('input');
     check.type='checkbox';check.checked=remember;
     label.append(check,' Keep history for this program on this device');
-    root.append(label,el('p','Off by default. Local copies can remain after sign-out. Turn this off to remove them. Avoid shared devices.'));
+    root.append(label,el('p','Copies stay on this device after sign-out. Turn this off to delete them.'));
     check.onchange=()=>{
       if(check.checked){remember=true;saveVersions();check.checked=remember;}
       else try{localStorage.removeItem(versionKey);remember=false;}
@@ -139,7 +139,7 @@ window.Studio=(()=>{
       versions=[];saveVersions();history();
     });
     clear.disabled=!versions.length;tools.append(store,clear);root.append(tools);
-    if(!versions.length)root.append(el('p','Generate a chart or save a version to start your history.'));
+    if(!versions.length)root.append(el('p','No versions yet.'));
     for(const version of versions){
       const item=el('details',undefined,'history-version');
       const summary=el('summary',version.kind+' · '+version.time.toLocaleString()+' · '+version.text.split('\n').length+' lines');
@@ -335,7 +335,6 @@ window.Studio=(()=>{
   // Accessible call graph: a row is a caller and its direct outgoing links.
   $('call-map').onclick=()=>{
     const root=openModal('Function map','calls');
-    root.append(el('p','Choose a function to jump to its diagram. Arrows show direct calls.'));
     const diagram=el('div',undefined,'call-picture');
     root.append(diagram);
     drawCalls(diagram,data).catch(()=>diagram.remove());
@@ -388,7 +387,7 @@ window.Studio=(()=>{
   // Each edit replaces a page object. Pending downloads can detect a stale page.
   function editHint(){
     $('selection-bar').hidden=false;
-    $('selection-text').textContent='Drag a shape to move it or select one to edit its label.';
+    $('selection-text').textContent='Drag to move · Click to edit';
     $('node-label').hidden=true;$('node-undo').hidden=false;$('node-undo').disabled=!undo.length;
   }
   function toggleEdit(){
@@ -414,7 +413,7 @@ window.Studio=(()=>{
     const root=openModal('Edit diagram label','label');
     const input=el('textarea');input.rows=3;input.value=n.t;input.maxLength=360;input.id='node-input';
     const label=el('label','Display text');label.htmlFor=input.id;
-    root.append(el('p','This changes the diagram and its exports only. Labels reflow this page. Generate restores the original layout and wording.'),label,input);
+    root.append(el('p','Regenerating resets diagram edits.'),label,input);
     const tools=el('div',undefined,'studio-row');
     const original=model().nodes.find(n=>n.id===id).t;
     const reset=action('Original wording',()=>{input.value=original;});
@@ -563,8 +562,8 @@ window.Studio=(()=>{
     $('trace').hidden=false;$('simulate').setAttribute('aria-expanded','true');
     $('trace-message').classList.remove('studio-error');
     const entry=charts.find(c=>c.isEntry)||charts[cur];
-    $('trace-message').textContent=data.advanced?'Simulation is unavailable for this advanced syntax. Diagrams and exports still work.':
-      'Starts at '+entry.name+'. Enter values in order, separated by commas. Leave blank if none.';
+    $('trace-message').textContent=data.advanced?'Simulation doesn’t support this syntax.':
+      'Start at '+entry.name;
     $('trace-run').disabled=!!data.advanced;
     $('trace-table').disabled=true;
     $('trace-input').focus({preventScroll:true});fit();
@@ -598,7 +597,7 @@ window.Studio=(()=>{
     stage.querySelectorAll('.edge-active').forEach(e=>e.classList.remove('edge-active'));
     $('trace-stack').hidden=true;$('playback').hidden=true;$('trace-values').replaceChildren();
     $('trace-table').disabled=true;$('trace-message').classList.remove('studio-error');
-    $('trace-message').textContent='Choose Run to trace the new inputs.';
+    $('trace-message').textContent='Run again to update.';
   };
   $('trace-next').onclick=()=>{pause();renderFrame(frame+1);};
   $('trace-prev').onclick=()=>{pause();renderFrame(frame-1);};
@@ -615,7 +614,6 @@ window.Studio=(()=>{
   $('trace-table').onclick=()=>{
     pause();
     const root=openModal('Dry run table','table');
-    root.append(el('p','Select a step to jump to it. Highlighted values changed in this function. A dash marks an unassigned variable.'));
     if(trace.error)root.append(el('p','Partial trace · '+trace.error,'studio-error'));
     const wrap=el('div',undefined,'table-wrap'),table=el('table'),head=el('thead'),header=el('tr');
     const names=[...new Set(trace.rows.flatMap(row=>row.vars.map(([k])=>k)))];
@@ -626,7 +624,9 @@ window.Studio=(()=>{
     trace.rows.forEach((row,index)=>{
       const tr=el('tr'),step=el('td');
       if(frame===index)tr.className='current';
-      step.append(action(String(index+1),()=>{modal.close();renderFrame(index);}));
+      const jump=action(String(index+1),()=>{modal.close();renderFrame(index);});
+      jump.title='Go to step '+(index+1);
+      step.append(jump);
       const fn=el('td',charts[row.index].name);
       fn.title=row.stack.join(' → ');
       tr.append(step,fn,el('td',row.line),el('td',row.statement));
@@ -634,6 +634,7 @@ window.Studio=(()=>{
       if(columns){
         for(const name of columns){
           const value=values.get(name),cell=el('td',values.has(name)?String(value??'—'):'');
+          if(values.has(name)&&value==null)cell.title='Unassigned';
           if(value!==undefined&&previous?.get(name)!==value)cell.className='value-change';
           tr.append(cell);
         }
@@ -658,7 +659,7 @@ window.Studio=(()=>{
   $('snapshot-open').onclick=async()=>{
     const page=charts[cur];if(!page)return;
     const root=openModal('Read-only diagram link','link');
-    root.append(el('p','This link contains a snapshot of this page, including visible code, names and values. Anyone with the link can see it. Only share material you intend others to read.'));
+    root.append(el('p','Anyone with the link can see this diagram, including visible code, names and values.'));
     if(!window.CompressionStream||!/^https?:$/.test(location.protocol)){
       root.append(el('p','Open the hosted workspace in a modern browser to create links.'));return;
     }
@@ -686,7 +687,7 @@ window.Studio=(()=>{
   };
   $('offline-open').onclick=()=>{
     const root=openModal('Offline access','offline');
-    root.append(el('p','Save the generator on this device for offline use. The editor, simulator, diagrams and image exports work locally. Cloud files, sign-in and the PDF library need a connection.'));
+    root.append(el('p','Sign-in, cloud files and PDF exports need an internet connection.'));
     const status=el('p',navigator.onLine?'Online':'Offline');
     root.append(status);
     if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){

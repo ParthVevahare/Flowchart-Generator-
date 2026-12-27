@@ -13,9 +13,11 @@
   }
   function editorData(){return {title:$('program-title').value,language:$('lang').value,sourceCode:$('ta').value,description:$('program-description').value,tags:$('program-tags').value.split(',').map(t=>t.trim()).filter(Boolean),favorite:$('program-favorite').checked,deleted:false};}
   function setEditor(d){
+    window.Studio?.documentChanged(session?.uid,session?.id);
     $('ta').value=d.sourceCode;$('lang').value=d.language;$('program-title').value=d.title;
     $('program-description').value=d.description;$('program-tags').value=(d.tags||[]).join(', ');$('program-favorite').checked=d.favorite;
     clearReset();clearError();gut();invalidate('Program opened. Generate to update.');
+    if(session)window.Studio?.saved(session.uid,{...d,id:session.id});
   }
   function rememberGuest(){
     guest={...guest,sourceCode:$('ta').value,language:$('lang').value};const value={data:{...guest},modifiedAt:Date.now()};
@@ -39,7 +41,7 @@
   function attach(d,recovery=null){
     session?.close();const token=epoch,journal=new CodeLibraryDrafts();
     session=new core.SaveSession({uid:user.uid,id:d.id,data:recovery?.data||d,revision:recovery?.revision??d.revision,mutationId:recovery?.mutationId,recovered:!!recovery,store:client.store,drafts:recovery?journal.forRecovery(recovery):journal,
-      onStatus:(s,e)=>{if(token===epoch)status(s,e);},onSaved:record=>{if(token===epoch){updateRow(record);renderRecovery(token).catch(e=>message(e.message,true));}}});
+      onStatus:(s,e)=>{if(token===epoch)status(s,e);},onSaved:record=>{if(token===epoch){window.Studio?.saved(user.uid,record);updateRow(record);renderRecovery(token).catch(e=>message(e.message,true));}}});
     setEditor(session.data);$('cloud-editor').hidden=false;
     status(recovery?'Recovered local draft. Save now to sync.':'saved');showPanel(false);$('program-title').focus();
   }

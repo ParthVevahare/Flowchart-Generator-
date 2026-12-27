@@ -20,8 +20,29 @@ Use Node.js 24.12+ for the full suite. Run `npm ci`, `npm test`, `npm run test:u
 - In **Settings → Diagram theme**, choose **Academic** for plain black ink or **Handwritten** for curved strokes and ruled paper. Handwriting uses the device's available cursive fonts. Both styles apply to the preview and exported files.
 - **Wrap long sequences into columns** is enabled by default for eligible straight-line top-to-bottom flows of at least 12 nodes. Follow the arrows down each column, then across to the next. Disable the setting for a single column. Decisions and loops retain their connected layouts. A4 orientation follows each page's proportions.
 - Zoom, fit, pan, or enter fullscreen. When the canvas has keyboard focus, use `+`/`-` to zoom, `0` to fit, and arrow keys to pan.
-- Exports follow the diagram’s natural proportions with no fixed A4 frame. SVG keeps full vector dimensions; PNG renders at up to 300 DPI within browser memory limits (8,192 pixels per side and 24 million pixels); PDF uses a custom page matching the diagram. Large diagrams retain their natural text size; use SVG for full detail beyond raster limits.
+- SVG keeps the original vectors. PNG renders at up to 300 DPI within browser memory limits (8,192 pixels per side and 24 million pixels). Both PDF options use raster images. Use SVG for the finest detail.
 - Editing or resetting code invalidates the previous result and disables export until the next successful generation.
+
+### Interactive workspace
+
+- Drag the divider to resize the source panel. Double-click to reset, or focus it and use arrow keys. Collapse the editor with the split-panel button. Use Page Up and Page Down to move between functions in fullscreen.
+- Turn **Live** on to generate 750 ms after typing stops. Source changes invalidate the previous result immediately. The splitter, live setting, mini-map and collapsed state are stored locally.
+- Click a source line or diagram node to see its counterpart. On the canvas, use the bracket keys to select nodes, Enter to follow a call, and Escape to clear. Dragging pans without selecting text. The mini-map supports click and drag navigation.
+- **Functions** shows direct calls. Click a function to jump there, then use the back arrow. A selected call also has an Open button.
+- **Edit** lets you drag nodes, change labels and undo up to 30 changes. A move is rejected when the router cannot find a clear path. Label changes reflow that page. These are visual edits for the current diagram and exports. Regeneration clears them and leaves the original source in charge of simulation and explanations.
+- **History** tracks up to 24 generated or saved versions of the open document. It is temporary by default. Keeping copies on this device is opt-in per program and limited to 450,000 source characters. Copies may remain after signing out. Turn off local history to remove the stored copies. Restoring a library version follows normal autosave behavior.
+
+### Simulation
+
+Choose **Simulate**, enter input values separated by commas or whitespace, and press **Run**. Play, step or drag the timeline. **Table** shows variable snapshots, decisions and output. Click a row number to revisit a step. Each call has its own local variables.
+
+The simulator walks the original control-flow graph with a restricted expression interpreter. It supports common integer programs, comparisons, basic I/O, loops, switch, direct calls, recursion and a subset of Python lists and strings. It does not run native code or provide full language semantics. It does not model C memory, type overflow, Python imports, arbitrary classes or advanced parser constructs. A run stops at 800 graph nodes, 24 call frames or the data limits. Unsupported operations may produce a partial trace. Check a real compiler or interpreter for authoritative results.
+
+### Sharing and offline use
+
+**Export → Read-only link** creates a snapshot of the active page. The compressed SVG is in the URL fragment. It can contain sensitive diagram labels. Anyone with the link can read it, and copies cannot be recalled. The viewer uses a passive image and needs a modern browser with gzip support. For oversized links use Download SVG or PNG.
+
+On HTTPS or localhost choose **Offline → Save for offline use**. The service worker caches an allowlist of public app files for this project only. The editor, generator, simulator and image exports work without the network. Sign-in, cloud sync and the on-demand PDF library need connectivity. Run `npm run version:assets` after editing workspace assets to refresh the offline manifest.
 
 ## Supported syntax
 
